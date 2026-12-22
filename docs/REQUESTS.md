@@ -1,0 +1,25 @@
+# REQUESTS - owner's ledger (never drop an item)
+
+Status: [ ] planned · [~] in progress · [x] done · [!] limited (see note)
+
+## Core
+- [ ] R1 Native Android app; central home-screen widget of favourite people (Kotlin widget + JS-wrapped WebView management UI).
+- [ ] R2 Unlimited favourites, scrollable; contact photo if exists, else chosen avatar (custom avatar pack).
+- [ ] R3 ChatGPT prompts for logo, avatars, animations (docs/prompts/, PENDING_CHATGPT_PROMPTS.md).
+- [ ] R4 Very beautiful, very easy management; consistent design language.
+- [ ] R5 Per-person quick actions: call, WhatsApp chat/call/video, SMS, e-mail; per-person default + alternatives.
+- [ ] R6 In-app: management, settings, global search, views, colours, backgrounds.
+- [ ] R7 High security/privacy (no INTERNET permission by default, encrypted store, optional biometric lock).
+- [ ] R8 GitHub Actions build; repo ohadsam/my_man.
+- [ ] R9 Copy release-checklist + app-development skills from other repos, specialised here.
+
+## Added in message 2
+- [ ] R10 Multiple widgets, each with its own design; manage them.
+- [ ] R11 Export / import, share, and device-to-device migration of contacts, favourites, settings, widgets.
+- [ ] R12 Several favourite groups (family, friends, work...), navigable: tabs inside widget or collapse/expand (group-by).
+- [ ] R13 Search in widget: typed or voice; "call Moshe" understood and executed from favourites.
+- [ ] R14 Driving mode: large, minimal, voice-first.
+- [ ] R15 Auto update check + download/install updates from our GitHub releases.
+- [ ] R16 Published in the store OS APPs & Downs (catalog entry, kept current each release).
+- [!] R17 Truecaller integration - no public API: see ARCHITECTURE decision D5.
+- [!] R18 Per-person indicators: missed call / SMS / WhatsApp message waiting - see decision D4.
