@@ -1,10 +1,10 @@
-// Entry point: renders the (skeleton) home screen and registers the service worker.
-import { h, setChildren } from './util.js';
+// Entry point: loads the store, renders the home screen, registers the service worker.
 import { t, LANG } from './i18n.js';
-import { APP_VERSION } from './appVersion.js';
+import { initStore } from './store.js';
+import { renderHome } from './ui/home.js';
 document.documentElement.lang = LANG;
 document.documentElement.dir = LANG === 'he' ? 'rtl' : 'ltr';
-setChildren(document.getElementById('app'), h('main', { class: 'home' },
-  h('h1', {}, t('appName')), h('p', {}, t('tagline')), h('p', { class: 'soon' }, t('soon')),
-  h('p', { class: 'ver' }, `${t('version')} ${APP_VERSION}`)));
+document.title = t('appName');
+initStore({ family: t('g.family'), friends: t('g.friends'), work: t('g.work') });
+renderHome(document.getElementById('app'));
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

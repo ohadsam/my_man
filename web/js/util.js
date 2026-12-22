@@ -6,3 +6,12 @@ export function h(tag, props = {}, ...kids) {
   return el;
 }
 export function setChildren(el, ...kids) { el.textContent = ''; el.append(...kids.flat().filter((k) => k != null)); }
+/** Opens a modal <dialog> built by build(close); resolves when closed. Esc / backdrop click closes it. Restores focus. */
+export function openDialog(label, build) {
+  const prev = document.activeElement; const d = h('dialog', { class: 'sheet', 'aria-label': label });
+  const close = () => { d.close(); };
+  d.append(build(close));
+  d.addEventListener('close', () => { d.remove(); prev?.focus?.(); });
+  d.addEventListener('click', (e) => { if (e.target === d) close(); });
+  document.body.append(d); d.showModal(); return d;
+}

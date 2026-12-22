@@ -1,0 +1,86 @@
+// Dialogs: person form (add/edit), burger menu for one person, group manager.
+import { h, openDialog } from '../util.js';
+import { t } from '../i18n.js';
+import { icon } from '../icons.js';
+import { avatarImg } from './avatar.js';
+import { AVATAR_IDS, GROUP_COLORS, availableActions, addPerson, updatePerson, removePerson, movePerson, addGroup, updateGroup, deleteGroup, moveGroup } from '../model.js';
+import { update } from '../store.js';
+
+const groupName = (g) => g.name;
+function button(label, onClick, cls = 'btn', ic) { const b = h('button', { type: 'button', class: cls }, ic ? icon(ic) : null, h('span', {}, label)); b.addEventListener('click', onClick); return b; }
+const field = (label, input) => h('label', { class: 'field' }, h('span', {}, label), input);
+
+export function personForm(state, person, defaults = {}) {
+  return openDialog(person ? t('edit') : t('add'), (close) => {
+    const name = h('input', { type: 'text', maxlength: 60, autocomplete: 'off', value: person?.name ?? '' });
+    const phone = h('input', { type: 'tel', maxlength: 24, dir: 'ltr', autocomplete: 'off', value: person?.phones[0] ?? '' });
+    const email = h('input', { type: 'email', maxlength: 120, dir: 'ltr', autocomplete: 'off', value: person?.emails[0] ?? '' });
+    const group = h('select', {}, state.groups.map((g) => h('option', { value: g.id }, groupName(g))));
+    group.value = person?.group ?? defaults.group ?? state.groups[0].id;
+    let avatar = person?.avatar ?? 'adult-neutral';
+    const grid = h('div', { class: 'avatar-grid', role: 'radiogroup', 'aria-label': t('avatar') });
+    for (const id of AVATAR_IDS) {
+      const r = h('button', { type: 'button', class: 'avatar-opt', role: 'radio', 'aria-checked': String(id === avatar), 'aria-label': id.replaceAll('-', ' ') }, avatarImg(id));
+      r.addEventListener('click', () => { avatar = id; for (const o of grid.children) o.setAttribute('aria-checked', String(o === r)); });
+      grid.append(r);
+    }
+    const err = h('p', { class: 'err', role: 'alert' });
+    const form = h('form', { class: 'form' }, h('h2', {}, person ? t('edit') : t('add')),
+      field(t('name'), name), field(t('phone'), phone), field(t('email'), email), field(t('group'), group), h('p', { class: 'lbl' }, t('avatar')), grid, err,
+      h('div', { class: 'row-end' }, button(t('cancel'), close, 'btn ghost'), h('button', { type: 'submit', class: 'btn primary' }, t('save'))));
+    form.addEventListener('submit', (e) => {
+      e.preventDefault(); if (!name.value.trim()) { err.textContent = t('needName'); name.focus(); return; }
+      const data = { name: name.value, phones: phone.value ? [phone.value] : [], emails: email.value ? [email.value] : [], group: group.value, avatar };
+      update((s) => (person ? updatePerson(s, person.id, { ...data, phones: merge(person.phones, data.phones), emails: merge(person.emails, data.emails) }) : addPerson(s, data)));
+      close();
+    });
+    queueMicrotask(() => name.focus()); return form;
+  });
+}
+const merge = (old, first) => (first.length ? [first[0], ...old.slice(1).filter((x) => x !== first[0])] : old.slice(1));
+
+/** Burger menu for one person: default action, move to group, edit, remove. Each choice applies immediately. */
+export function personMenu(state, person) {
+  return openDialog(person.name, (close) => {
+    const acts = availableActions(person);
+    const actionList = h('div', { class: 'choices', role: 'radiogroup', 'aria-label': t('defaultAction') }, acts.map((a) => {
+      const b = h('button', { type: 'button', class: 'choice', role: 'radio', 'aria-checked': String(a === person.action) }, icon('check'), h('span', {}, t('a.' + a)));
+      b.addEventListener('click', () => { update((s) => updatePerson(s, person.id, { action: a })); close(); }); return b;
+    }));
+    const groups = h('div', { class: 'choices' }, state.groups.filter((g) => g.id !== person.group).map((g) => {
+      const b = h('button', { type: 'button', class: 'choice' }, h('span', { class: `dot c-${g.color}` }), h('span', {}, groupName(g)));
+      b.addEventListener('click', () => { update((s) => movePerson(s, person.id, g.id)); close(); }); return b;
+    }));
+    return h('div', { class: 'menu' }, h('h2', {}, person.name),
+      h('p', { class: 'lbl' }, t('defaultAction')), actionList,
+      state.groups.length > 1 ? [h('p', { class: 'lbl' }, t('moveTo')), groups] : null,
+      h('div', { class: 'row-end' },
+        button(t('edit'), () => { close(); personForm(state, person); }, 'btn', 'edit'),
+        button(t('remove'), () => { update((s) => removePerson(s, person.id)); close(); }, 'btn danger', 'trash'),
+        button(t('close'), close, 'btn ghost')));
+  });
+}
+
+/** Group manager: add, rename, recolour, reorder, delete. */
+export function groupManager(getState) {
+  return openDialog(t('groups'), (close) => {
+    const root = h('div', { class: 'menu' });
+    const render = () => {
+      const s = getState(); root.replaceChildren(); root.append(h('h2', {}, t('groups')));
+      s.groups.forEach((g, i) => {
+        const nm = h('input', { type: 'text', maxlength: 30, value: g.name, 'aria-label': t('rename') });
+        nm.addEventListener('change', () => { update((x) => updateGroup(x, g.id, { name: nm.value })); render(); });
+        const col = h('div', { class: 'colors', role: 'radiogroup', 'aria-label': t('color') }, GROUP_COLORS.map((c) => {
+          const b = h('button', { type: 'button', class: `swatch c-${c}`, role: 'radio', 'aria-checked': String(c === g.color), 'aria-label': t('c.' + c) });
+          b.addEventListener('click', () => { update((x) => updateGroup(x, g.id, { color: c })); render(); }); return b;
+        }));
+        const up = button(t('moveUp'), () => { update((x) => moveGroup(x, g.id, i - 1)); render(); }, 'icon-btn', 'up'); up.disabled = i === 0; up.setAttribute('aria-label', t('moveUp') + ' ' + g.name);
+        const dn = button(t('moveDown'), () => { update((x) => moveGroup(x, g.id, i + 1)); render(); }, 'icon-btn', 'down'); dn.disabled = i === s.groups.length - 1; dn.setAttribute('aria-label', t('moveDown') + ' ' + g.name);
+        const del = button(t('remove'), () => { update((x) => deleteGroup(x, g.id)); render(); }, 'icon-btn danger', 'trash'); del.disabled = s.groups.length < 2; del.setAttribute('aria-label', t('deleteGroup') + ': ' + g.name); del.title = t('deleteGroup');
+        root.append(h('div', { class: 'grp-row' }, nm, col, h('div', { class: 'row-end' }, up, dn, del)));
+      });
+      root.append(h('div', { class: 'row-end' }, button(t('addGroup'), () => { update((x) => addGroup(x, t('addGroup'))); render(); }, 'btn', 'plus'), button(t('close'), close, 'btn primary')));
+    };
+    render(); return root;
+  });
+}

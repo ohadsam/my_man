@@ -1,21 +1,72 @@
-// Boot e2e: page renders in he, no console errors, axe has zero violations, no horizontal scroll at 320 px.
+// e2e: people + groups flows in he/light and en/dark at 320 px; axe zero violations on every screen; no console errors; screenshots from the journey.
 import { chromium } from 'playwright';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdirSync } from 'node:fs';
 import { serve } from '../scripts/serve.mjs';
+const SHOTS = process.env.SHOTS_DIR; if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const server = await serve('web', 8099);
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+const AXE = readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
 let bad = 0; const fail = (m) => { console.error('✖', m); bad++; };
-for (const [locale, theme] of [['he', 'light'], ['en', 'dark']]) {
-  const ctx = await browser.newContext({ locale, colorScheme: theme, viewport: { width: 320, height: 640 } });
+const T = { he: { add: 'הוספת איש', save: 'שמירה', groups: 'קבוצות', family: 'משפחה', friends: 'חברים', work: 'עבודה', menu: 'תפריט', close: 'סגירה', needName: 'כתבו שם', newGroup: 'קבוצה חדשה', remove: 'הסרה', del: 'מחיקת הקבוצה' },
+            en: { add: 'Add person', save: 'Save', groups: 'Groups', family: 'Family', friends: 'Friends', work: 'Work', menu: 'Menu', close: 'Close', needName: 'Enter a name', newGroup: 'New group', remove: 'Remove', del: 'Delete group' } };
+
+for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
+  const L = T[lang]; const at = (m) => `${lang}/${theme}: ${m}`;
+  const ctx = await browser.newContext({ locale: lang, colorScheme: theme, viewport: { width: 320, height: 640 } });
   const page = await ctx.newPage(); const errs = [];
   page.on('console', (m) => m.type() === 'error' && errs.push(m.text())); page.on('pageerror', (e) => errs.push(String(e)));
+  const shot = async (n) => { if (SHOTS) await page.screenshot({ path: `${SHOTS}/${lang}-${n}.png` }); };
+  const axe = async (where) => { await page.evaluate(AXE); const r = await page.evaluate(() => axe.run()); if (r.violations.length) fail(at(`axe at ${where}: ${r.violations.map((v) => v.id + ' ' + v.nodes.map((n) => n.target).join('|'))}`)); };
+  const noScroll = async (where) => { if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fail(at(`horizontal scroll at 320px (${where})`)); };
+  const tab = (name) => page.getByRole('tab', { name: new RegExp(name) });
+  const names = () => page.locator('.person .pname').allTextContents();
+
   await page.goto('http://localhost:8099/'); await page.waitForSelector('h1');
-  if ((await page.textContent('h1')) !== 'myMan') fail(`${locale}: title`);
-  if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fail(`${locale}: horizontal scroll at 320px`);
-  await page.evaluate(readFileSync('node_modules/axe-core/axe.min.js', 'utf8')); // evaluate, not addScriptTag (CSP)
-  const res = await page.evaluate(() => axe.run());
-  if (res.violations.length) fail(`${locale}/${theme}: axe ${res.violations.map((v) => v.id)}`);
-  if (errs.length) fail(`${locale}: console errors ${errs}`);
+  if ((await page.locator('.tab').count()) !== 3) fail(at('3 default groups'));
+  await axe('empty home'); await noScroll('empty'); await shot('1-empty');
+
+  // add: validation, then 3 people
+  await page.getByRole('button', { name: L.add }).click(); await page.getByRole('button', { name: L.save }).click();
+  if (!(await page.getByRole('alert').textContent()).includes(L.needName)) fail(at('name validation'));
+  await axe('add dialog'); await noScroll('add dialog'); await shot('2-add');
+  const addP = async (name, phone) => { if (!(await page.locator('dialog[open]').count())) await page.getByRole('button', { name: L.add }).click(); await page.locator('dialog input[type=text]').fill(name); await page.locator('dialog input[type=tel]').fill(phone); await page.getByRole('button', { name: L.save }).click(); };
+  await page.locator('dialog button[aria-label="adult curls"]').click(); await addP(lang === 'he' ? 'משה כהן' : 'Moshe Cohen', '050-123 4567');
+  await addP('Dana', '054 987 6543'); await addP('Avi', '052 111 2222');
+  if ((await names()).length !== 3) fail(at(`3 people, got ${await names()}`));
+  await axe('list'); await noScroll('list'); await shot('3-list');
+
+  // burger: change default action, then move to another group
+  await page.locator('.person').first().getByRole('button', { name: new RegExp(L.menu) }).click();
+  await axe('burger menu'); await noScroll('burger'); await shot('4-menu');
+  await page.locator('dialog [role=radio]').nth(2).click();
+  if ((await page.locator('.person .chip').first().textContent()) === (lang === 'he' ? 'שיחה' : 'Call')) fail(at('default action not changed'));
+  await page.locator('.person').first().getByRole('button', { name: new RegExp(L.menu) }).click();
+  await page.locator('dialog .choices').last().getByRole('button').first().click();   // move to first other group
+  if ((await names()).length !== 2) fail(at('person moved away from the group'));
+  await tab(L.friends).click(); if ((await names()).length !== 1) fail(at('person arrived in friends'));
+  await tab(L.family).click();
+
+  // keyboard reorder (Dana above Avi -> swap)
+  const before = await names(); await page.locator('.person .handle').nth(1).focus(); await page.keyboard.press('ArrowUp');
+  const after = await names(); if (after[0] !== before[1] || after[1] !== before[0]) fail(at(`keyboard reorder ${before} -> ${after}`));
+
+  // drag a person onto the Work tab
+  await tab(L.work).scrollIntoViewIfNeeded(); const h0 = await page.locator('.person .handle').first().boundingBox(); const w = await tab(L.work).boundingBox();
+  await page.mouse.move(h0.x + h0.width / 2, h0.y + h0.height / 2); await page.mouse.down(); await page.mouse.move(w.x + w.width / 2, w.y + w.height / 2, { steps: 8 }); await page.mouse.up();
+  await tab(L.work).click(); if ((await names()).length !== 1) fail(at('drag onto tab moved the person'));
+
+  // group manager: add + rename + axe, delete keeps people
+  await page.getByRole('button', { name: L.groups, exact: true }).click(); await axe('group manager'); await noScroll('group manager'); await shot('5-groups');
+  await page.getByRole('button', { name: L.newGroup }).click(); if ((await page.locator('dialog .grp-row').count()) !== 4) fail(at('group added'));
+  await page.locator('dialog .grp-row').last().getByRole('button', { name: new RegExp(L.del) }).click(); if ((await page.locator('dialog .grp-row').count()) !== 3) fail(at('group deleted'));
+  await page.getByRole('button', { name: L.close }).click();
+
+  // persistence + corrupt storage
+  await page.reload(); await page.waitForSelector('.tab'); await tab(L.work).click(); if ((await names()).length !== 1) fail(at('persisted after reload'));
+  await page.evaluate(() => localStorage.setItem('myman.state.v1', '{"groups":"x","people":[1,2,{"name":"<img src=x onerror=alert(1)>"}]}'));
+  await page.reload(); await page.waitForSelector('.tab'); if ((await page.locator('.tab').count()) !== 3) fail(at('corrupt storage recovered'));
+  await shot('6-recovered');
+  if (errs.length) fail(at(`console errors ${errs}`));
   await ctx.close();
 }
 await browser.close(); server.close();

@@ -1,0 +1,99 @@
+// Pure data model for people + groups: sanitising on read and immutable operations. No DOM, no storage.
+import { AVATARS, FALLBACKS } from './avatarList.js';
+
+export const ACTIONS = ['call', 'whatsapp', 'whatsappCall', 'whatsappVideo', 'sms', 'email'];
+export const GROUP_COLORS = ['coral', 'violet', 'teal', 'amber', 'green', 'ink'];
+export const AVATAR_IDS = [...AVATARS, ...FALLBACKS];
+export const LIMITS = { name: 60, groupName: 30, phone: 24, email: 120, people: 5000, groups: 30, perPerson: 5 };
+
+const clean = (s, max) => String(s ?? '').replace(/[\u0000-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '').trim().slice(0, max);
+const cleanPhone = (s) => clean(s, LIMITS.phone).replace(/[^\d+*#]/g, '');
+const cleanEmail = (s) => { const e = clean(s, LIMITS.email); return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? e : ''; };
+export const newId = (p) => p + '-' + (globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2) + Date.now().toString(36));
+
+/** Which actions a person can actually do, from the data they have. */
+export function availableActions(p) {
+  const hasPhone = p.phones.length > 0;
+  return ACTIONS.filter((a) => (a === 'email' ? p.emails.length > 0 : hasPhone));
+}
+const pickDefault = (p, wanted) => { const av = availableActions(p); return av.includes(wanted) ? wanted : (av[0] ?? 'call'); };
+
+export function sanitizePerson(raw, groupIds) {
+  if (!raw || typeof raw !== 'object') return null;
+  const name = clean(raw.name, LIMITS.name); if (!name) return null;
+  const p = {
+    id: clean(raw.id, 80) || newId('p'), name,
+    phones: (Array.isArray(raw.phones) ? raw.phones : []).map(cleanPhone).filter(Boolean).slice(0, LIMITS.perPerson),
+    emails: (Array.isArray(raw.emails) ? raw.emails : []).map(cleanEmail).filter(Boolean).slice(0, LIMITS.perPerson),
+    avatar: AVATAR_IDS.includes(raw.avatar) ? raw.avatar : 'adult-neutral',
+    contactKey: clean(raw.contactKey, 200),   // device contact lookup key (photo comes from the contact when present)
+    group: groupIds.includes(raw.group) ? raw.group : groupIds[0],
+  };
+  p.action = pickDefault(p, raw.action);
+  return p;
+}
+export function sanitizeGroup(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const name = clean(raw.name, LIMITS.groupName); if (!name) return null;
+  return { id: clean(raw.id, 80) || newId('g'), name, color: GROUP_COLORS.includes(raw.color) ? raw.color : 'coral' };
+}
+
+export function emptyState(names = { family: 'Family', friends: 'Friends', work: 'Work' }) {
+  return { v: 1, groups: [{ id: 'g-family', name: names.family, color: 'coral' }, { id: 'g-friends', name: names.friends, color: 'violet' }, { id: 'g-work', name: names.work, color: 'teal' }], people: [] };
+}
+/** Accepts anything (corrupt storage, imported file) and returns a valid state. */
+export function sanitize(raw, fallbackNames) {
+  if (!raw || typeof raw !== 'object') return emptyState(fallbackNames);
+  const seen = new Set(); const groups = [];
+  for (const g of (Array.isArray(raw.groups) ? raw.groups : []).slice(0, LIMITS.groups)) { const s = sanitizeGroup(g); if (s && !seen.has(s.id)) { seen.add(s.id); groups.push(s); } }
+  if (!groups.length) return { ...emptyState(fallbackNames), people: [] };
+  const ids = groups.map((g) => g.id); const pids = new Set(); const people = [];
+  for (const r of (Array.isArray(raw.people) ? raw.people : []).slice(0, LIMITS.people)) { const p = sanitizePerson(r, ids); if (p && !pids.has(p.id)) { pids.add(p.id); people.push(p); } }
+  return { v: 1, groups, people };
+}
+
+// ---- operations (all return a NEW state) ----
+export const peopleIn = (s, gid) => s.people.filter((p) => p.group === gid);
+export function addGroup(s, name, color) {
+  const g = sanitizeGroup({ name, color: color ?? GROUP_COLORS[s.groups.length % GROUP_COLORS.length] });
+  return g && s.groups.length < LIMITS.groups ? { ...s, groups: [...s.groups, g] } : s;
+}
+export function updateGroup(s, id, patch) {
+  return { ...s, groups: s.groups.map((g) => (g.id === id ? (sanitizeGroup({ ...g, ...patch, id }) ?? g) : g)) };
+}
+/** Deleting a group never deletes people: they move to the first remaining group. The last group cannot be deleted. */
+export function deleteGroup(s, id) {
+  if (s.groups.length < 2 || !s.groups.some((g) => g.id === id)) return s;
+  const groups = s.groups.filter((g) => g.id !== id);
+  return { ...s, groups, people: s.people.map((p) => (p.group === id ? { ...p, group: groups[0].id } : p)) };
+}
+export function moveGroup(s, id, toIndex) {
+  const from = s.groups.findIndex((g) => g.id === id); if (from < 0) return s;
+  const groups = [...s.groups]; const [g] = groups.splice(from, 1); groups.splice(Math.max(0, Math.min(toIndex, groups.length)), 0, g);
+  return { ...s, groups };
+}
+export function addPerson(s, raw) {
+  if (s.people.length >= LIMITS.people) return s;
+  const p = sanitizePerson({ ...raw, id: undefined }, s.groups.map((g) => g.id)); return p ? { ...s, people: [...s.people, p] } : s;
+}
+export function updatePerson(s, id, patch) {
+  const ids = s.groups.map((g) => g.id);
+  return { ...s, people: s.people.map((p) => (p.id === id ? (sanitizePerson({ ...p, ...patch, id }, ids) ?? p) : p)) };
+}
+export const removePerson = (s, id) => ({ ...s, people: s.people.filter((p) => p.id !== id) });
+/** Move a person to a group at a position among that group's people (toIndex = index in the group's own list; omitted = end). */
+export function movePerson(s, id, toGroup, toIndex) {
+  const p = s.people.find((x) => x.id === id); if (!p || !s.groups.some((g) => g.id === toGroup)) return s;
+  const rest = s.people.filter((x) => x.id !== id); const target = rest.filter((x) => x.group === toGroup);
+  const moved = { ...p, group: toGroup };
+  const before = toIndex == null || toIndex >= target.length ? null : target[Math.max(0, toIndex)];
+  if (!before) return { ...s, people: [...rest, moved] };
+  const at = rest.indexOf(before); return { ...s, people: [...rest.slice(0, at), moved, ...rest.slice(at)] };
+}
+
+// ---- search ----
+export const norm = (s) => String(s ?? '').normalize('NFKD').replace(/[\u0591-\u05c7\u0300-\u036f]/g, '').toLowerCase().trim();
+export function search(s, q) {
+  const n = norm(q); const digits = n.replace(/\D/g, ''); if (!n) return [];
+  return s.people.filter((p) => norm(p.name).includes(n) || (digits.length >= 3 && p.phones.some((ph) => ph.replace(/\D/g, '').includes(digits))));
+}

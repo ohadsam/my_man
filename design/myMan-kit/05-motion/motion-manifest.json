@@ -1,0 +1,132 @@
+[
+  {
+    "file": "05-motion/astronaut-idle.png",
+    "frames": 8,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameDurationMs": 150,
+    "loopMs": 1200,
+    "firstFrame": "neutral still",
+    "keyColor": "#FF00FF"
+  },
+  {
+    "file": "05-motion/astronaut-happy.png",
+    "frames": 8,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameDurationMs": 125,
+    "loopMs": 1000,
+    "firstFrame": "happy still",
+    "keyColor": "#FF00FF"
+  },
+  {
+    "file": "05-motion/cat-idle.png",
+    "frames": 8,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameDurationMs": 150,
+    "loopMs": 1200,
+    "firstFrame": "neutral still",
+    "keyColor": "#FF00FF"
+  },
+  {
+    "file": "05-motion/cat-happy.png",
+    "frames": 8,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameDurationMs": 125,
+    "loopMs": 1000,
+    "firstFrame": "happy still",
+    "keyColor": "#FF00FF"
+  },
+  {
+    "file": "05-motion/robot-idle.png",
+    "frames": 8,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameDurationMs": 150,
+    "loopMs": 1200,
+    "firstFrame": "neutral still",
+    "keyColor": "#FF00FF"
+  },
+  {
+    "file": "05-motion/robot-happy.png",
+    "frames": 8,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameDurationMs": 125,
+    "loopMs": 1000,
+    "firstFrame": "happy still",
+    "keyColor": "#FF00FF"
+  },
+  {
+    "file": "05-motion/fox-idle.png",
+    "frames": 8,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameDurationMs": 150,
+    "loopMs": 1200,
+    "firstFrame": "neutral still",
+    "keyColor": "#FF00FF"
+  },
+  {
+    "file": "05-motion/fox-happy.png",
+    "frames": 8,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameDurationMs": 125,
+    "loopMs": 1000,
+    "firstFrame": "happy still",
+    "keyColor": "#FF00FF"
+  },
+  {
+    "file": "05-motion/wizard-idle.png",
+    "frames": 8,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameDurationMs": 150,
+    "loopMs": 1200,
+    "firstFrame": "neutral still",
+    "keyColor": "#FF00FF"
+  },
+  {
+    "file": "05-motion/wizard-happy.png",
+    "frames": 8,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameDurationMs": 125,
+    "loopMs": 1000,
+    "firstFrame": "happy still",
+    "keyColor": "#FF00FF"
+  },
+  {
+    "file": "05-motion/adult-wave-idle.png",
+    "frames": 8,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameDurationMs": 150,
+    "loopMs": 1200,
+    "firstFrame": "neutral still",
+    "keyColor": "#FF00FF"
+  },
+  {
+    "file": "05-motion/adult-wave-happy.png",
+    "frames": 8,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameDurationMs": 125,
+    "loopMs": 1000,
+    "firstFrame": "happy still",
+    "keyColor": "#FF00FF"
+  },
+  {
+    "file": "05-motion/tap-heart-burst.png",
+    "frames": 12,
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "frameDurationMs": 100,
+    "loopMs": 1200,
+    "firstFrame": "blank",
+    "keyColor": "#FF00FF"
+  }
+]

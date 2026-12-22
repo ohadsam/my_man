@@ -1,5 +1,17 @@
 {
-  "name": "myman", "version": "0.1.0", "private": true, "type": "module",
-  "scripts": { "test": "node --test tests/*.test.js", "check": "node scripts/static-checks.mjs", "e2e": "node tests/e2e.mjs", "serve": "node scripts/serve.mjs", "bump": "node scripts/bump-version.mjs" },
-  "devDependencies": { "axe-core": "^4.10.0", "playwright": "^1.49.0" }
+  "name": "myman",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node scripts/static-checks.mjs",
+    "e2e": "node tests/e2e.mjs",
+    "serve": "node scripts/serve.mjs",
+    "bump": "node scripts/bump-version.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0",
+    "playwright": "^1.49.0"
+  }
 }

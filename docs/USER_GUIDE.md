@@ -1,2 +1,5 @@
 # User guide (myMan)
-Coming with the first features.
+- **Add a person:** "Add person" -> name, phone/e-mail, group, avatar -> Save.
+- **Groups:** tabs under the title (Family, Friends, Work). The folder button manages groups: add, rename, colour, reorder, delete (people are never deleted with a group).
+- **Reorder / move:** hold the dotted handle and drag a person up/down, or onto another group's tab. With a keyboard: focus the handle and press the arrow keys.
+- **Burger menu (three lines) on a person:** choose the default action (call, WhatsApp, WhatsApp call/video, SMS, e-mail), move to another group, edit or remove.

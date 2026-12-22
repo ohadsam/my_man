@@ -1,7 +1,27 @@
 // he + en string maps and t(). Hebrew first; parity enforced by tests/i18n.test.js.
 export const STRINGS = {
-  he: { appName: 'myMan', tagline: 'האנשים הקרובים שלי, במרחק לחיצה', soon: 'האפליקציה בבנייה. בקרוב: מועדפים, קבוצות ווידג׳ט.', version: 'גרסה' },
-  en: { appName: 'myMan', tagline: 'My closest people, one tap away', soon: 'Under construction. Coming soon: favourites, groups and the widget.', version: 'Version' },
+  he: {
+    appName: 'myMan', tagline: 'האנשים הקרובים שלי, במרחק לחיצה', version: 'גרסה',
+    people: 'אנשים', add: 'הוספת איש', addGroup: 'קבוצה חדשה', groups: 'קבוצות', name: 'שם', phone: 'טלפון', email: 'אימייל', save: 'שמירה', cancel: 'ביטול',
+    remove: 'הסרה', edit: 'עריכה', moveTo: 'העברה לקבוצה', defaultAction: 'פעולת ברירת מחדל', avatar: 'אווטאר', group: 'קבוצה', menu: 'תפריט', drag: 'גרירה לסידור מחדש',
+    empty: 'עוד אין כאן אף אחד. הוסיפו את האנשים הקרובים אליכם.', emptyGroup: 'הקבוצה ריקה. גררו לכאן אנשים או הוסיפו חדשים.',
+    deleteGroup: 'מחיקת הקבוצה (האנשים יעברו לקבוצה הראשונה)', rename: 'שינוי שם', color: 'צבע',
+    needName: 'כתבו שם', moveUp: 'למעלה', moveDown: 'למטה', close: 'סגירה', search: 'חיפוש', noResults: 'לא נמצא',
+    'a.call': 'שיחה', 'a.whatsapp': 'וואטסאפ', 'a.whatsappCall': 'שיחת וואטסאפ', 'a.whatsappVideo': 'וידאו בוואטסאפ', 'a.sms': 'הודעת SMS', 'a.email': 'אימייל',
+    'g.family': 'משפחה', 'g.friends': 'חברים', 'g.work': 'עבודה',
+    'c.coral': 'קורל', 'c.violet': 'סגול', 'c.teal': 'טורקיז', 'c.amber': 'ענבר', 'c.green': 'ירוק', 'c.ink': 'כהה',
+  },
+  en: {
+    appName: 'myMan', tagline: 'My closest people, one tap away', version: 'Version',
+    people: 'People', add: 'Add person', addGroup: 'New group', groups: 'Groups', name: 'Name', phone: 'Phone', email: 'E-mail', save: 'Save', cancel: 'Cancel',
+    remove: 'Remove', edit: 'Edit', moveTo: 'Move to group', defaultAction: 'Default action', avatar: 'Avatar', group: 'Group', menu: 'Menu', drag: 'Drag to reorder',
+    empty: 'Nobody here yet. Add the people closest to you.', emptyGroup: 'This group is empty. Drag people here or add new ones.',
+    deleteGroup: 'Delete group (people move to the first group)', rename: 'Rename', color: 'Colour',
+    needName: 'Enter a name', moveUp: 'Up', moveDown: 'Down', close: 'Close', search: 'Search', noResults: 'No results',
+    'a.call': 'Call', 'a.whatsapp': 'WhatsApp', 'a.whatsappCall': 'WhatsApp call', 'a.whatsappVideo': 'WhatsApp video', 'a.sms': 'SMS', 'a.email': 'E-mail',
+    'g.family': 'Family', 'g.friends': 'Friends', 'g.work': 'Work',
+    'c.coral': 'Coral', 'c.violet': 'Violet', 'c.teal': 'Teal', 'c.amber': 'Amber', 'c.green': 'Green', 'c.ink': 'Dark',
+  },
 };
-export const LANG = (navigator.language || 'he').toLowerCase().startsWith('en') ? 'en' : 'he';
+export const LANG = (globalThis.navigator?.language || 'he').toLowerCase().startsWith('en') ? 'en' : 'he';
 export const t = (k, lang = LANG) => STRINGS[lang]?.[k] ?? STRINGS.he[k] ?? k;

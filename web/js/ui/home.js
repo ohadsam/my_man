@@ -1,0 +1,73 @@
+// Home screen: group tabs, the people list (drag handle + burger per person), add-person and group buttons.
+import { h, setChildren } from '../util.js';
+import { t } from '../i18n.js';
+import { icon } from '../icons.js';
+import { getState, update, subscribe } from '../store.js';
+import { peopleIn, movePerson } from '../model.js';
+import { avatarImg } from './avatar.js';
+import { personForm, personMenu, groupManager } from './dialogs.js';
+
+let active = null;
+
+export function renderHome(root) {
+  const draw = () => {
+    const s = getState(); if (!s.groups.some((g) => g.id === active)) active = s.groups[0].id;
+    const list = peopleIn(s, active);
+    const tabs = h('div', { class: 'tabs', role: 'tablist', 'aria-label': t('groups') }, s.groups.map((g) => {
+      const b = h('button', { type: 'button', class: `tab c-${g.color}`, role: 'tab', id: 'tab-' + g.id, 'data-group': g.id, 'aria-selected': String(g.id === active), 'aria-controls': 'panel' },
+        h('span', { class: `dot c-${g.color}` }), h('span', { class: 'tab-name' }, g.name), h('span', { class: 'count' }, peopleIn(s, g.id).length));
+      b.addEventListener('click', () => { active = g.id; draw(); }); return b;
+    }));
+    const manage = h('button', { type: 'button', class: 'icon-btn', 'aria-label': t('groups'), title: t('groups') }, icon('folder'));
+    manage.addEventListener('click', () => groupManager(getState));
+    const add = h('button', { type: 'button', class: 'btn primary' }, icon('plus'), h('span', {}, t('add')));
+    add.addEventListener('click', () => personForm(getState(), null, { group: active }));
+    const ul = h('div', { class: 'panel', id: 'panel', role: 'tabpanel', 'aria-labelledby': 'tab-' + active }, h('ul', { class: 'people' }, list.map((p) => row(p, list))));
+    setChildren(root, h('main', { class: 'home' },
+      h('header', { class: 'top' }, h('h1', {}, t('appName')), add),
+      h('div', { class: 'tabbar' }, tabs, manage),
+      s.people.length === 0 ? h('p', { class: 'hint' }, t('empty')) : list.length === 0 ? h('p', { class: 'hint' }, t('emptyGroup')) : null, ul));
+  };
+  const row = (p, list) => {
+    const handle = h('button', { type: 'button', class: 'handle', 'aria-label': `${t('drag')}: ${p.name}`, title: t('drag') }, icon('drag'));
+    const burger = h('button', { type: 'button', class: 'icon-btn', 'aria-label': `${t('menu')}: ${p.name}`, 'aria-haspopup': 'dialog' }, icon('burger'));
+    burger.addEventListener('click', () => personMenu(getState(), p));
+    const li = h('li', { class: 'person', 'data-id': p.id }, handle, avatarImg(p.avatar),
+      h('div', { class: 'info' }, h('span', { class: 'pname' }, p.name), h('span', { class: 'chip' }, t('a.' + p.action))), burger);
+    handle.addEventListener('keydown', (e) => {                       // keyboard alternative to dragging
+      const i = list.indexOf(p); const to = e.key === 'ArrowUp' ? i - 1 : e.key === 'ArrowDown' ? i + 1 : null;
+      if (to === null || to < 0 || to >= list.length) return; e.preventDefault();
+      update((s) => movePerson(s, p.id, p.group, to > i ? to + 1 : to));
+      requestAnimationFrame(() => root.querySelector(`[data-id="${p.id}"] .handle`)?.focus());
+    });
+    handle.addEventListener('pointerdown', (e) => startDrag(e, p, li, root));
+    return li;
+  };
+  subscribe(draw); draw();
+}
+
+/** Pointer-based drag: over a row = reorder before/after it; over a tab = move to that group (end). */
+function startDrag(e, p, li, root) {
+  if (e.button > 0) return; e.preventDefault();
+  const handle = e.currentTarget; handle.setPointerCapture(e.pointerId); li.classList.add('dragging');
+  let drop = null;                                                    // { group, index } or null
+  const clear = () => { root.querySelectorAll('.drop-before,.drop-after,.drop-tab').forEach((n) => n.classList.remove('drop-before', 'drop-after', 'drop-tab')); };
+  const move = (ev) => {
+    clear(); drop = null;
+    const at = document.elementFromPoint(ev.clientX, ev.clientY); if (!at) return;
+    const tab = at.closest('.tab'); const row = at.closest('.person');
+    if (tab) { tab.classList.add('drop-tab'); drop = { group: tab.dataset.group, index: null }; return; }
+    if (row && row !== li) {
+      const rect = row.getBoundingClientRect(); const after = ev.clientY > rect.top + rect.height / 2;
+      const s = getState(); const target = s.people.find((x) => x.id === row.dataset.id); if (!target) return;
+      const siblings = peopleIn(s, target.group).filter((x) => x.id !== p.id); const idx = siblings.findIndex((x) => x.id === target.id);
+      row.classList.add(after ? 'drop-after' : 'drop-before'); drop = { group: target.group, index: after ? idx + 1 : idx };
+    }
+  };
+  const end = (ev) => {
+    handle.removeEventListener('pointermove', move); handle.removeEventListener('pointerup', end); handle.removeEventListener('pointercancel', end);
+    clear(); li.classList.remove('dragging');
+    if (ev.type === 'pointerup' && drop) update((s) => movePerson(s, p.id, drop.group, drop.index ?? undefined));
+  };
+  handle.addEventListener('pointermove', move); handle.addEventListener('pointerup', end); handle.addEventListener('pointercancel', end);
+}
