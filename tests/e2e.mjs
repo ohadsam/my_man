@@ -39,7 +39,7 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   await page.locator('.person').first().getByRole('button', { name: new RegExp(L.menu) }).click();
   await axe('burger menu'); await noScroll('burger'); await shot('4-menu');
   await page.locator('dialog [role=radio]').nth(2).click();
-  if ((await page.locator('.person .chip').first().textContent()) === (lang === 'he' ? 'שיחה' : 'Call')) fail(at('default action not changed'));
+  if ((await page.locator('.person .chip-btn').first().textContent()) === (lang === 'he' ? 'שיחה' : 'Call')) fail(at('default action not changed'));
   await page.locator('.person').first().getByRole('button', { name: new RegExp(L.menu) }).click();
   await page.locator('dialog .choices').last().getByRole('button').first().click();   // move to first other group
   if ((await names()).length !== 2) fail(at('person moved away from the group'));
@@ -67,6 +67,39 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   await page.reload(); await page.waitForSelector('.tab'); if ((await page.locator('.tab').count()) !== 3) fail(at('corrupt storage recovered'));
   await shot('6-recovered');
   if (errs.length) fail(at(`console errors ${errs}`));
+  await ctx.close();
+}
+
+// ---- Android bridge flow with a mocked window.MyManNative (contacts permission, photo, action link, persistence in the "encrypted" store) ----
+{
+  const ctx = await browser.newContext({ locale: 'he', colorScheme: 'light', viewport: { width: 320, height: 640 } });
+  await ctx.addInitScript(() => {
+    const PX = 'data:image/gif;base64,R0lGODlhAQABAIAAAP8AAAAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==';
+    let granted = sessionStorage.getItem('mock.granted') === '1';
+    window.__opened = JSON.parse(sessionStorage.getItem('mock.opened') || '[]');
+    window.MyManNative = {
+      loadState: () => sessionStorage.getItem('mock.state') || '', saveState: (j) => { sessionStorage.setItem('mock.state', j); return true; },
+      openUri: (u) => { window.__opened.push(u); sessionStorage.setItem('mock.opened', JSON.stringify(window.__opened)); return true; },
+      hasContacts: () => granted, requestContacts: () => { granted = true; sessionStorage.setItem('mock.granted', '1'); setTimeout(() => window.__myManEvent('contacts', true), 20); },
+      searchContacts: (q) => JSON.stringify([{ key: 'k1', name: 'Dana Mock', phones: ['0541112222'], emails: [] }, { key: 'k2', name: 'Eli Mock', phones: [], emails: ['e@x.io'] }].filter((c) => c.name.toLowerCase().includes(q.toLowerCase()))),
+      contactPhoto: (k) => (k === 'k1' ? PX : ''),
+    };
+  });
+  const page = await ctx.newPage(); const errs = []; page.on('console', (m) => m.type() === 'error' && errs.push(m.text())); page.on('pageerror', (e) => errs.push(String(e)));
+  const axe = async (where) => { await page.evaluate(AXE); const r = await page.evaluate(() => axe.run()); if (r.violations.length) fail(`native: axe at ${where}: ${r.violations.map((v) => v.id)}`); };
+  await page.goto('http://localhost:8099/'); await page.getByRole('button', { name: 'מאנשי הקשר' }).click();
+  await axe('contacts permission'); await page.getByRole('button', { name: 'אישור גישה' }).click();
+  await page.locator('dialog input[type=search]').waitFor(); await axe('contacts search');
+  if ((await page.locator('dialog .results .choice').count()) !== 2) fail('native: 2 contacts listed');
+  await page.locator('dialog input[type=search]').fill('dana'); if ((await page.locator('dialog .results .choice').count()) !== 1) fail('native: search filters');
+  await page.locator('dialog .results .choice').click(); await page.getByRole('button', { name: 'סגירה' }).click();
+  await page.waitForSelector('.person');
+  if (!(await page.locator('.person img.photo').count())) { await page.waitForSelector('.person img.photo', { timeout: 3000 }).catch(() => fail('native: contact photo shown')); }
+  await page.locator('.chip-btn').click();
+  if (!(await page.evaluate(() => window.__opened)).includes('tel:0541112222')) fail('native: default action opened tel: link');
+  await page.reload(); await page.waitForSelector('.person'); if ((await page.locator('.person .pname').textContent()) !== 'Dana Mock') fail('native: state persisted through the bridge');
+  if (await page.evaluate(() => localStorage.getItem('myman.state.v1'))) fail('native: state must NOT be in localStorage');
+  if (errs.length) fail(`native: console errors ${errs}`);
   await ctx.close();
 }
 await browser.close(); server.close();

@@ -1,0 +1,97 @@
+package com.ohadsam.myman
+
+import android.Manifest
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.provider.ContactsContract
+import android.util.Base64
+import android.webkit.JavascriptInterface
+import android.webkit.WebView
+import org.json.JSONArray
+import org.json.JSONObject
+
+/** The ONLY door between the web UI and the phone. Every input is validated and size-capped. */
+class NativeBridge(private val activity: MainActivity, private val web: WebView) {
+    private val store = SecureStore(activity)
+
+    @JavascriptInterface fun loadState(): String = store.load() ?: ""
+
+    @JavascriptInterface fun saveState(json: String): Boolean {
+        if (json.length > MAX_STATE) return false
+        return try { store.save(json); true } catch (e: Exception) { false }
+    }
+
+    /** Opens dialer/SMS/e-mail/WhatsApp chat. Never places a call by itself (tel: only opens the dialer). */
+    @JavascriptInterface fun openUri(uri: String): Boolean {
+        if (!UriPolicy.isAllowed(uri)) return false
+        activity.runOnUiThread {
+            try { activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(uri)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+            catch (e: ActivityNotFoundException) { /* nothing installed that handles it */ }
+        }
+        return true
+    }
+
+    @JavascriptInterface fun hasContacts(): Boolean =
+        activity.checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED
+
+    /** Asks for the contacts permission (only when the person taps "add from contacts"); the answer arrives as window.__myManEvent('contacts', granted). */
+    @JavascriptInterface fun requestContacts() {
+        activity.runOnUiThread { activity.requestPermissions(arrayOf(Manifest.permission.READ_CONTACTS), REQ_CONTACTS) }
+    }
+
+    fun onPermissionResult(granted: Boolean) {
+        web.post { web.evaluateJavascript("window.__myManEvent&&window.__myManEvent('contacts',$granted)", null) }
+    }
+
+    /** [{key,name,phones[],emails[]}] for contacts whose name contains the query (max 30). */
+    @JavascriptInterface fun searchContacts(query: String): String {
+        val out = JSONArray()
+        if (!hasContacts()) return out.toString()
+        val q = query.trim().take(60)
+        val r = activity.contentResolver
+        r.query(
+            ContactsContract.Contacts.CONTENT_URI,
+            arrayOf(ContactsContract.Contacts._ID, ContactsContract.Contacts.LOOKUP_KEY, ContactsContract.Contacts.DISPLAY_NAME_PRIMARY),
+            "${ContactsContract.Contacts.DISPLAY_NAME_PRIMARY} LIKE ?", arrayOf("%$q%"),
+            "${ContactsContract.Contacts.DISPLAY_NAME_PRIMARY} COLLATE LOCALIZED ASC"
+        )?.use { c ->
+            while (c.moveToNext() && out.length() < MAX_RESULTS) {
+                val id = c.getLong(0)
+                out.put(JSONObject().put("key", c.getString(1) ?: "").put("name", c.getString(2) ?: "")
+                    .put("phones", column(ContactsContract.CommonDataKinds.Phone.CONTENT_URI, ContactsContract.CommonDataKinds.Phone.CONTACT_ID, ContactsContract.CommonDataKinds.Phone.NUMBER, id))
+                    .put("emails", column(ContactsContract.CommonDataKinds.Email.CONTENT_URI, ContactsContract.CommonDataKinds.Email.CONTACT_ID, ContactsContract.CommonDataKinds.Email.ADDRESS, id)))
+            }
+        }
+        return out.toString()
+    }
+
+    private fun column(uri: Uri, idCol: String, valueCol: String, id: Long): JSONArray {
+        val arr = JSONArray()
+        activity.contentResolver.query(uri, arrayOf(valueCol), "$idCol = ?", arrayOf(id.toString()), null)?.use { c ->
+            while (c.moveToNext() && arr.length() < 5) c.getString(0)?.let { arr.put(it) }
+        }
+        return arr
+    }
+
+    /** Small contact photo as a data URI, or "" when the contact has none. */
+    @JavascriptInterface fun contactPhoto(lookupKey: String): String {
+        if (!hasContacts() || lookupKey.isEmpty() || lookupKey.length > 200) return ""
+        val uri = Uri.withAppendedPath(ContactsContract.Contacts.CONTENT_LOOKUP_URI, Uri.encode(lookupKey))
+        val thumb = activity.contentResolver.query(uri, arrayOf(ContactsContract.Contacts.PHOTO_THUMBNAIL_URI), null, null, null)?.use { c ->
+            if (c.moveToFirst()) c.getString(0) else null
+        } ?: return ""
+        return try {
+            val bytes = activity.contentResolver.openInputStream(Uri.parse(thumb))?.use { it.readBytes() } ?: return ""
+            if (bytes.size > MAX_PHOTO) "" else "data:image/jpeg;base64," + Base64.encodeToString(bytes, Base64.NO_WRAP)
+        } catch (e: Exception) { "" }
+    }
+
+    companion object {
+        const val REQ_CONTACTS = 7
+        private const val MAX_STATE = 2_000_000
+        private const val MAX_RESULTS = 30
+        private const val MAX_PHOTO = 150_000
+    }
+}

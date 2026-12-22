@@ -4,12 +4,12 @@ Status: [ ] planned · [~] in progress · [x] done · [!] limited (see note)
 
 ## Core
 - [ ] R1 Native Android app; central home-screen widget of favourite people (Kotlin widget + JS-wrapped WebView management UI).
-- [~] R2 (avatars + unlimited list done; contact photos need the native bridge) Unlimited favourites, scrollable; contact photo if exists, else chosen avatar (custom avatar pack).
+- [~] R2 (avatars, unlimited list, contact photos via bridge done; needs a phone check) Unlimited favourites, scrollable; contact photo if exists, else chosen avatar (custom avatar pack).
 - [ ] R3 ChatGPT prompts for logo, avatars, animations (docs/prompts/, PENDING_CHATGPT_PROMPTS.md).
 - [ ] R4 Very beautiful, very easy management; consistent design language.
-- [ ] R5 Per-person quick actions: call, WhatsApp chat/call/video, SMS, e-mail; per-person default + alternatives.
+- [~] R5 (default per person + links done; WhatsApp call/video open the chat; widget pending) Per-person quick actions: call, WhatsApp chat/call/video, SMS, e-mail; per-person default + alternatives.
 - [ ] R6 In-app: management, settings, global search, views, colours, backgrounds.
-- [ ] R7 High security/privacy (no INTERNET permission by default, encrypted store, optional biometric lock).
+- [~] R7 (encrypted store, no INTERNET, strict link allow-list done; biometric lock + encrypted export pending) High security/privacy (no INTERNET permission by default, encrypted store, optional biometric lock).
 - [ ] R8 GitHub Actions build; repo ohadsam/myMan.
 - [ ] R9 Copy release-checklist + app-development skills from other repos, specialised here.
 
@@ -30,3 +30,6 @@ Status: [ ] planned · [~] in progress · [x] done · [!] limited (see note)
 
 ## Added in message 4
 - [ ] R21 Inside the widget, each contact row has a simple burger menu: pick the action to run for that contact now, and a "make this the default" choice (otherwise a one-off). Default action stays what a tap on the row runs.
+
+## Decisions to confirm
+- WhatsApp numbers: a number starting with a single 0 is treated as Israel (+972). Make the country configurable in settings (pending).

@@ -12,6 +12,8 @@ import androidx.webkit.WebViewAssetLoader
 
 /** Hosts the offline management UI (web/ copied into assets) on an in-app origin. No network, no file access. */
 class MainActivity : Activity() {
+    private var bridge: NativeBridge? = null
+
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,7 +32,14 @@ class MainActivity : Activity() {
                 loader.shouldInterceptRequest(request.url)
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = true
         }
+        bridge = NativeBridge(this, web)
+        web.addJavascriptInterface(bridge!!, "MyManNative")
         setContentView(web)
         web.loadUrl("https://appassets.androidplatform.net/index.html")
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == NativeBridge.REQ_CONTACTS) bridge?.onPermissionResult(grantResults.firstOrNull() == android.content.pm.PackageManager.PERMISSION_GRANTED)
     }
 }

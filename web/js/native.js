@@ -1,0 +1,16 @@
+// Wrapper for the Android bridge (window.MyManNative). `native` is null in a plain browser/PWA: every caller must handle that.
+const raw = globalThis.MyManNative ?? null;
+const json = (s, fallback) => { try { return JSON.parse(s); } catch { return fallback; } };
+export const native = raw && {
+  loadState: () => json(raw.loadState(), null),
+  saveState: (state) => raw.saveState(JSON.stringify(state)),
+  openUri: (uri) => raw.openUri(uri),
+  hasContacts: () => raw.hasContacts(),
+  requestContacts: () => raw.requestContacts(),
+  searchContacts: (q) => json(raw.searchContacts(q), []),
+  contactPhoto: (key) => raw.contactPhoto(key),
+};
+/** Native tells the page about async results (permission answers) through this one hook. */
+const handlers = new Set();
+globalThis.__myManEvent = (name, value) => handlers.forEach((f) => f(name, value));
+export const onNativeEvent = (f) => { handlers.add(f); return () => handlers.delete(f); };

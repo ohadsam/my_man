@@ -3,3 +3,5 @@
 - **Groups:** tabs under the title (Family, Friends, Work). The folder button manages groups: add, rename, colour, reorder, delete (people are never deleted with a group).
 - **Reorder / move:** hold the dotted handle and drag a person up/down, or onto another group's tab. With a keyboard: focus the handle and press the arrow keys.
 - **Burger menu (three lines) on a person:** choose the default action (call, WhatsApp, WhatsApp call/video, SMS, e-mail), move to another group, edit or remove.
+- **From contacts (Android):** the button asks for access only when you tap it, then search a name and tap to add; the contact's photo is used when it has one.
+- **Run the action:** tap the underlined action under a person's name (call opens the dialer, WhatsApp opens the chat).

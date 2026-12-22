@@ -4,7 +4,10 @@ import { t } from '../i18n.js';
 import { icon } from '../icons.js';
 import { getState, update, subscribe } from '../store.js';
 import { peopleIn, movePerson } from '../model.js';
-import { avatarImg } from './avatar.js';
+import { personAvatar } from './avatar.js';
+import { contactPicker } from './contacts.js';
+import { native } from '../native.js';
+import { run } from '../actions.js';
 import { personForm, personMenu, groupManager } from './dialogs.js';
 
 let active = null;
@@ -22,9 +25,11 @@ export function renderHome(root) {
     manage.addEventListener('click', () => groupManager(getState));
     const add = h('button', { type: 'button', class: 'btn primary' }, icon('plus'), h('span', {}, t('add')));
     add.addEventListener('click', () => personForm(getState(), null, { group: active }));
+    const fromContacts = native ? h('button', { type: 'button', class: 'btn' }, h('span', {}, t('fromContacts'))) : null;
+    fromContacts?.addEventListener('click', () => contactPicker(getState(), active));
     const ul = h('div', { class: 'panel', id: 'panel', role: 'tabpanel', 'aria-labelledby': 'tab-' + active }, h('ul', { class: 'people' }, list.map((p) => row(p, list))));
     setChildren(root, h('main', { class: 'home' },
-      h('header', { class: 'top' }, h('h1', {}, t('appName')), add),
+      h('header', { class: 'top' }, h('h1', {}, t('appName')), h('div', { class: 'row-end' }, fromContacts, add)),
       h('div', { class: 'tabbar' }, tabs, manage),
       s.people.length === 0 ? h('p', { class: 'hint' }, t('empty')) : list.length === 0 ? h('p', { class: 'hint' }, t('emptyGroup')) : null, ul));
   };
@@ -32,8 +37,10 @@ export function renderHome(root) {
     const handle = h('button', { type: 'button', class: 'handle', 'aria-label': `${t('drag')}: ${p.name}`, title: t('drag') }, icon('drag'));
     const burger = h('button', { type: 'button', class: 'icon-btn', 'aria-label': `${t('menu')}: ${p.name}`, 'aria-haspopup': 'dialog' }, icon('burger'));
     burger.addEventListener('click', () => personMenu(getState(), p));
-    const li = h('li', { class: 'person', 'data-id': p.id }, handle, avatarImg(p.avatar),
-      h('div', { class: 'info' }, h('span', { class: 'pname' }, p.name), h('span', { class: 'chip' }, t('a.' + p.action))), burger);
+    const go = h('button', { type: 'button', class: 'chip-btn', 'aria-label': `${t('a.' + p.action)}: ${p.name}` }, t('a.' + p.action));
+    go.addEventListener('click', () => run(p));
+    const li = h('li', { class: 'person', 'data-id': p.id }, handle, personAvatar(p),
+      h('div', { class: 'info' }, h('span', { class: 'pname' }, p.name), go), burger);
     handle.addEventListener('keydown', (e) => {                       // keyboard alternative to dragging
       const i = list.indexOf(p); const to = e.key === 'ArrowUp' ? i - 1 : e.key === 'ArrowDown' ? i + 1 : null;
       if (to === null || to < 0 || to >= list.length) return; e.preventDefault();

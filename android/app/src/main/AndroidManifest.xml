@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- No INTERNET permission: the management UI is fully offline. An opt-in update check will add it later, with a written reason in ARCHITECTURE.md. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- READ_CONTACTS is requested at runtime only when the person taps "add from contacts". -->
+    <uses-permission android:name="android.permission.READ_CONTACTS"/>
     <application android:label="myMan" android:allowBackup="false" android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <activity android:name=".MainActivity" android:exported="true">
