@@ -27,3 +27,6 @@ Status: [ ] planned · [~] in progress · [x] done · [!] limited (see note)
 ## Added in message 3
 - [ ] R19 Inside the widget: per-topic sub-groups as tabs OR collapse/expand folders (group-by), user's choice per widget.
 - [ ] R20 In the app: edit, pick, manage and move people between groups easily - by drag-and-drop AND by an opening burger (overflow) menu per person (move to group, change action, remove).
+
+## Added in message 4
+- [ ] R21 Inside the widget, each contact row has a simple burger menu: pick the action to run for that contact now, and a "make this the default" choice (otherwise a one-off). Default action stays what a tap on the row runs.

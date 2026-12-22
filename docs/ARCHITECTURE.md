@@ -16,3 +16,4 @@ Two parts, one APK, package `com.ohadsam.myman` (name TBD by owner).
 - D8 Updates: check GitHub Releases (needs INTERNET, so a separate, opt-in, allow-listed update check; the web UI itself still has no network). Verified sha256, PackageInstaller update with the same key.
 - D9 Migration: versioned encrypted export file (password), share via share sheet; contacts matched by phone number (normalised) / lookup key, since contact IDs differ between devices.
 - D10 Store: entry in os_app_store web/data/apps.json each release.
+- D11 Widget row burger (R21): RemoteViews cannot show popup menus, so the burger opens a small translucent native `ActionMenuActivity` (dialog theme) over the home screen, listing the person's available actions with a "set as default" toggle; the choice runs now and, if toggled, is saved to the encrypted store and the widget refreshes. Row tap = default action. Big targets, Hebrew/RTL.
