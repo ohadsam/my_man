@@ -10,7 +10,7 @@ Status: [ ] planned · [~] in progress · [x] done · [!] limited (see note)
 - [ ] R5 Per-person quick actions: call, WhatsApp chat/call/video, SMS, e-mail; per-person default + alternatives.
 - [ ] R6 In-app: management, settings, global search, views, colours, backgrounds.
 - [ ] R7 High security/privacy (no INTERNET permission by default, encrypted store, optional biometric lock).
-- [ ] R8 GitHub Actions build; repo ohadsam/my_man.
+- [ ] R8 GitHub Actions build; repo ohadsam/myMan.
 - [ ] R9 Copy release-checklist + app-development skills from other repos, specialised here.
 
 ## Added in message 2

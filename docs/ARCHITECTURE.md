@@ -1,6 +1,6 @@
 # Architecture (plan)
 
-Two parts, one APK, package `com.ohadsam.myman` (name TBD by owner).
+Two parts, one APK, package `com.ohadsam.myman` .
 - **Widgets** - Kotlin `AppWidgetProvider` + `RemoteViewsService` (scrollable), several providers/sizes, each instance bound to a "widget profile" (design, groups, view).
 - **Management UI** - vanilla-JS PWA in `web/` inside a WebView (asset loader, CSP 'self', no network) + one `NativeBridge`.
 - **Store** - JSON in app-private storage, encrypted with Android Keystore (AES-GCM). Avatars/photos stay on device.
