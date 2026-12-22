@@ -23,3 +23,7 @@ Status: [ ] planned · [~] in progress · [x] done · [!] limited (see note)
 - [ ] R16 Published in the store OS APPs & Downs (catalog entry, kept current each release).
 - [!] R17 Truecaller integration - no public API: see ARCHITECTURE decision D5.
 - [!] R18 Per-person indicators: missed call / SMS / WhatsApp message waiting - see decision D4.
+
+## Added in message 3
+- [ ] R19 Inside the widget: per-topic sub-groups as tabs OR collapse/expand folders (group-by), user's choice per widget.
+- [ ] R20 In the app: edit, pick, manage and move people between groups easily - by drag-and-drop AND by an opening burger (overflow) menu per person (move to group, change action, remove).
