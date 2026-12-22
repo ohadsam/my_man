@@ -3,7 +3,7 @@
 Status: [ ] planned · [~] in progress · [x] done · [!] limited (see note)
 
 ## Core
-- [ ] R1 Native Android app; central home-screen widget of favourite people (Kotlin widget + JS-wrapped WebView management UI).
+- [~] R1 (first widget built, needs phone check) Native Android app; central home-screen widget of favourite people (Kotlin widget + JS-wrapped WebView management UI).
 - [~] R2 (avatars, unlimited list, contact photos via bridge done; needs a phone check) Unlimited favourites, scrollable; contact photo if exists, else chosen avatar (custom avatar pack).
 - [ ] R3 ChatGPT prompts for logo, avatars, animations (docs/prompts/, PENDING_CHATGPT_PROMPTS.md).
 - [ ] R4 Very beautiful, very easy management; consistent design language.
@@ -16,7 +16,7 @@ Status: [ ] planned · [~] in progress · [x] done · [!] limited (see note)
 ## Added in message 2
 - [ ] R10 Multiple widgets, each with its own design; manage them.
 - [ ] R11 Export / import, share, and device-to-device migration of contacts, favourites, settings, widgets.
-- [~] R12 Several favourite groups: done in the app (tabs); widget tabs/collapse pending. (family, friends, work...), navigable: tabs inside widget or collapse/expand (group-by).
+- [x] R12 Several favourite groups: tabs in the app, and tabs or collapsible folders in the widget (code-verified, phone check pending). (family, friends, work...), navigable: tabs inside widget or collapse/expand (group-by).
 - [ ] R13 Search in widget: typed or voice; "call Moshe" understood and executed from favourites.
 - [ ] R14 Driving mode: large, minimal, voice-first.
 - [ ] R15 Auto update check + download/install updates from our GitHub releases.
@@ -25,11 +25,11 @@ Status: [ ] planned · [~] in progress · [x] done · [!] limited (see note)
 - [!] R18 Per-person indicators: missed call / SMS / WhatsApp message waiting - see decision D4.
 
 ## Added in message 3
-- [ ] R19 Inside the widget: per-topic sub-groups as tabs OR collapse/expand folders (group-by), user's choice per widget.
+- [x] R19 (0.4.0, phone check pending) Inside the widget: per-topic sub-groups as tabs OR collapse/expand folders (group-by), user's choice per widget.
 - [x] R20 (done in 0.2.0) In the app: edit, pick, manage and move people between groups easily - by drag-and-drop AND by an opening burger (overflow) menu per person (move to group, change action, remove).
 
 ## Added in message 4
-- [ ] R21 Inside the widget, each contact row has a simple burger menu: pick the action to run for that contact now, and a "make this the default" choice (otherwise a one-off). Default action stays what a tap on the row runs.
+- [x] R21 (0.4.0, phone check pending) Inside the widget, each contact row has a simple burger menu: pick the action to run for that contact now, and a "make this the default" choice (otherwise a one-off). Default action stays what a tap on the row runs.
 
 ## Decisions to confirm
 - WhatsApp numbers: a number starting with a single 0 is treated as Israel (+972). Make the country configurable in settings (pending).

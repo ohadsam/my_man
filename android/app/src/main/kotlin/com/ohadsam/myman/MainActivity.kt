@@ -38,6 +38,8 @@ class MainActivity : Activity() {
         web.loadUrl("https://appassets.androidplatform.net/index.html")
     }
 
+    override fun onResume() { super.onResume(); bridge?.onResume() }
+
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == NativeBridge.REQ_CONTACTS) bridge?.onPermissionResult(grantResults.firstOrNull() == android.content.pm.PackageManager.PERMISSION_GRANTED)

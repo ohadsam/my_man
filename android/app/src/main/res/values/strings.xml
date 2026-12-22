@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">myMan</string>
+    <string name="widget_description">Your favourite people, one tap away</string>
+    <string name="widget_empty">Open myMan and add your favourite people</string>
+    <string name="cd_mode">Switch between tabs and folders</string>
+    <string name="cd_menu">Menu</string>
+    <string name="mode_folders_label">Folders</string>
+    <string name="mode_tabs_label">Tabs</string>
+    <string name="menu_make_default">Make this the default action</string>
+    <string name="menu_close">Close</string>
+    <string name="action_call">Call</string>
+    <string name="action_whatsapp">WhatsApp</string>
+    <string name="action_whatsappCall">WhatsApp call</string>
+    <string name="action_whatsappVideo">WhatsApp video</string>
+    <string name="action_sms">SMS</string>
+    <string name="action_email">E-mail</string>
+</resources>

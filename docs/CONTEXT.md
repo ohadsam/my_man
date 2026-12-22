@@ -1,7 +1,7 @@
 # myMan - context
-Status: 0.3.0 - people + groups management UI, encrypted native store, contacts picker + photos, action links. No widget yet; bridge verified only with a mock + CI build (needs a real phone). Read docs/REQUESTS.md (ledger) and docs/ARCHITECTURE.md.
+Status: 0.4.0 - management UI, encrypted store, contacts, action links, first widget (tabs/folders, row burger). Widget + bridge verified only by JVM unit tests, a mock e2e and the CI build - NOT on a real phone yet. Read docs/REQUESTS.md (ledger) and docs/ARCHITECTURE.md.
 Audience: the owner (Hebrew first, RTL; English equal), Android phone. Rules: owner's standing rules from .claude/skills/release-checklist (to be copied and specialised).
-Next: widget (Kotlin, RemoteViews list, tabs/collapse, row burger ActionMenuActivity), search + voice, export/import, driving mode, updates, indicators, integrate logo/animations.
+Next: multiple widget designs + in-app widget manager, widget search/voice, export/import, driving mode, updates, indicators, integrate logo/animations.
 
 ## File map
 - web/js/app.js entry · util.js (h, setChildren, openDialog) · i18n.js (he/en) · appVersion.js · web/sw.js · web/theme-boot.js
@@ -10,4 +10,4 @@ Next: widget (Kotlin, RemoteViews list, tabs/collapse, row burger ActionMenuActi
 - web/js/ui/: contacts.js (add from contacts) · home.js (tabs, list, drag) · dialogs.js (person form, burger menu, group manager) · avatar.js
 - web/art/avatars/*.webp: 20 avatars + 6 fallbacks keyed from design/myMan-kit (the untouched ChatGPT delivery; logo/animations/ui-art not integrated yet)
 - scripts/: bump-version.mjs, static-checks.mjs, serve.mjs · tests/: version.test.js, docs.test.js, i18n.test.js, model.test.js, actions.test.js, e2e.mjs (+ scripts/make-avatars.py)
-- android/app/src/main/kotlin/com/ohadsam/myman/: MainActivity.kt (WebView shell + permission result) · NativeBridge.kt (the only JS door: state, openUri, contacts) · SecureStore.kt (Keystore AES-GCM) · UriPolicy.kt (link allow-list); tests SmokeTest.kt, UriPolicyTest.kt
+- android/app/src/main/kotlin/com/ohadsam/myman/: MainActivity.kt (WebView shell + permission result) · NativeBridge.kt (the only JS door: state, openUri, contacts) · SecureStore.kt (Keystore AES-GCM) · UriPolicy.kt (link allow-list); · MyManWidget.kt (provider: header, tabs, commands) · WidgetService.kt (scrolling list factory) · ActionActivity.kt (tap trampoline + burger menu) · StateParser.kt · ActionLinks.kt · WidgetPrefs.kt · AvatarBitmaps.kt · WidgetColors.kt · ActionLabels.kt; tests SmokeTest.kt, UriPolicyTest.kt, WidgetLogicTest.kt; res/: layouts widget*.xml, strings (en + he), colors (+night)

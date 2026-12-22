@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.0
+Home-screen widget: a resizable, scrolling list of favourites with round photos/avatars, dark/light by system theme; two views per widget (tabs per group, or collapsible folders) switched from the widget header; tap a person to run their default action; burger on each row opens a menu to pick any action now and optionally make it the default. The app re-reads data when it returns to the front, so a default changed from the widget is never overwritten.
+
 ## 0.3.0
 Android bridge: state is stored encrypted (Android Keystore, AES-256-GCM) instead of localStorage; "From contacts" picker (permission asked only when tapped, with an explanation) with contact photos; tapping a person's action (call / SMS / e-mail / WhatsApp chat) opens the dialer/app through a strict link allow-list. Avatars V2 design prompt added (not yet integrated).
 

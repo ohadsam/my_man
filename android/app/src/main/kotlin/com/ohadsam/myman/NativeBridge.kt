@@ -20,7 +20,7 @@ class NativeBridge(private val activity: MainActivity, private val web: WebView)
 
     @JavascriptInterface fun saveState(json: String): Boolean {
         if (json.length > MAX_STATE) return false
-        return try { store.save(json); true } catch (e: Exception) { false }
+        return try { store.save(json); MyManWidget.refreshAll(activity); true } catch (e: Exception) { false }
     }
 
     /** Opens dialer/SMS/e-mail/WhatsApp chat. Never places a call by itself (tel: only opens the dialer). */
@@ -40,6 +40,9 @@ class NativeBridge(private val activity: MainActivity, private val web: WebView)
     @JavascriptInterface fun requestContacts() {
         activity.runOnUiThread { activity.requestPermissions(arrayOf(Manifest.permission.READ_CONTACTS), REQ_CONTACTS) }
     }
+
+    /** The widget may have changed the state while the app was in the background: tell the page to re-read it. */
+    fun onResume() { web.post { web.evaluateJavascript("window.__myManEvent&&window.__myManEvent('resume',true)", null) } }
 
     fun onPermissionResult(granted: Boolean) {
         web.post { web.evaluateJavascript("window.__myManEvent&&window.__myManEvent('contacts',$granted)", null) }

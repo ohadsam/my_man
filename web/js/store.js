@@ -1,6 +1,6 @@
 // Persistence: localStorage with an in-memory fallback (storage blocked). Sanitised on every read.
 import { sanitize, emptyState } from './model.js';
-import { native } from './native.js';
+import { native, onNativeEvent } from './native.js';
 const KEY = 'myman.state.v1';
 let mem = null; const listeners = new Set();
 let names;
@@ -17,3 +17,9 @@ export function setState(next) {
 export const update = (fn) => setState(fn(getState()));
 export const subscribe = (f) => { listeners.add(f); return () => listeners.delete(f); };
 export const resetForTests = () => { state = emptyState(names); };
+// The Android widget can change the saved state (e.g. a new default action) while the app sits in the background: re-read on resume.
+if (native) onNativeEvent((name) => {
+  if (name !== 'resume' || !state) return;
+  const fresh = sanitize(read(), names);
+  if (JSON.stringify(fresh) !== JSON.stringify(state)) { state = fresh; mem = fresh; listeners.forEach((f) => f(fresh)); }
+});

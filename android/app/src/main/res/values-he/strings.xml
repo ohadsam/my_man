@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">myMan</string>
+    <string name="widget_description">האנשים הקרובים שלי, במרחק לחיצה</string>
+    <string name="widget_empty">פתחו את myMan והוסיפו את האנשים הקרובים אליכם</string>
+    <string name="cd_mode">מעבר בין טאבים לתיקיות</string>
+    <string name="cd_menu">תפריט</string>
+    <string name="mode_folders_label">תיקיות</string>
+    <string name="mode_tabs_label">טאבים</string>
+    <string name="menu_make_default">קבע כפעולת ברירת מחדל</string>
+    <string name="menu_close">סגירה</string>
+    <string name="action_call">שיחה</string>
+    <string name="action_whatsapp">וואטסאפ</string>
+    <string name="action_whatsappCall">שיחת וואטסאפ</string>
+    <string name="action_whatsappVideo">וידאו בוואטסאפ</string>
+    <string name="action_sms">הודעת SMS</string>
+    <string name="action_email">אימייל</string>
+</resources>

@@ -1,0 +1,50 @@
+package com.ohadsam.myman
+
+import android.Manifest
+import android.content.Context
+import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffXfermode
+import android.net.Uri
+import android.provider.ContactsContract
+
+/** Round bitmaps for the widget: the contact's photo when there is one, else the chosen avatar from the bundled web assets. */
+object AvatarBitmaps {
+    private const val SIZE = 96
+    private val SAFE = Regex("^[a-z0-9-]{1,40}$")
+
+    fun forPerson(ctx: Context, p: Person): Bitmap? {
+        val photo = if (p.contactKey.isNotEmpty()) contactPhoto(ctx, p.contactKey) else null
+        val src = photo ?: avatar(ctx, p.avatar) ?: return null
+        return round(src)
+    }
+
+    private fun avatar(ctx: Context, id: String): Bitmap? {
+        if (!SAFE.matches(id)) return null
+        return try { ctx.assets.open("art/avatars/$id.webp").use { BitmapFactory.decodeStream(it) } } catch (e: Exception) { null }
+    }
+
+    private fun contactPhoto(ctx: Context, key: String): Bitmap? {
+        if (ctx.checkSelfPermission(Manifest.permission.READ_CONTACTS) != PackageManager.PERMISSION_GRANTED || key.length > 200) return null
+        return try {
+            val uri = Uri.withAppendedPath(ContactsContract.Contacts.CONTENT_LOOKUP_URI, Uri.encode(key))
+            val thumb = ctx.contentResolver.query(uri, arrayOf(ContactsContract.Contacts.PHOTO_THUMBNAIL_URI), null, null, null)?.use { c ->
+                if (c.moveToFirst()) c.getString(0) else null
+            } ?: return null
+            ctx.contentResolver.openInputStream(Uri.parse(thumb))?.use { BitmapFactory.decodeStream(it) }
+        } catch (e: Exception) { null }
+    }
+
+    private fun round(src: Bitmap): Bitmap {
+        val out = Bitmap.createBitmap(SIZE, SIZE, Bitmap.Config.ARGB_8888)
+        val c = Canvas(out); val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        c.drawCircle(SIZE / 2f, SIZE / 2f, SIZE / 2f, paint)
+        paint.xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_IN)
+        c.drawBitmap(Bitmap.createScaledBitmap(src, SIZE, SIZE, true), 0f, 0f, paint)
+        return out
+    }
+}

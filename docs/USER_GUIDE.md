@@ -5,3 +5,4 @@
 - **Burger menu (three lines) on a person:** choose the default action (call, WhatsApp, WhatsApp call/video, SMS, e-mail), move to another group, edit or remove.
 - **From contacts (Android):** the button asks for access only when you tap it, then search a name and tap to add; the contact's photo is used when it has one.
 - **Run the action:** tap the underlined action under a person's name (call opens the dialer, WhatsApp opens the chat).
+- **Widget:** long-press the home screen -> Widgets -> myMan. The header button switches between tabs (one group at a time) and folders (all groups, tap a group to fold it). Tap a person to run their default action; tap the three lines on a row to pick another action, or tick "make this the default".
