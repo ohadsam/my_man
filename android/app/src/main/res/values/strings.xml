@@ -20,4 +20,10 @@
     <string name="speak">Speak</string>
     <string name="no_match">No matching person</string>
     <string name="no_speech">Speech recognition is not available on this phone</string>
+    <string name="driving_title">Driving mode</string>
+    <string name="drive_speak">Tap and say: call Moshe</string>
+    <string name="drive_which">Which one?</string>
+    <string name="drive_empty">Choose people for driving mode in the app: open a person\'s menu and turn on "Show in driving mode". Until then the first people are shown.</string>
+    <string name="cd_drive">Driving mode</string>
+    <string name="close">Close</string>
 </resources>

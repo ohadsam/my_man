@@ -28,6 +28,7 @@ export function sanitizePerson(raw, groupIds) {
     avatar: AVATAR_IDS.includes(raw.avatar) ? raw.avatar : 'adult-neutral',
     contactKey: clean(raw.contactKey, 200),   // device contact lookup key (photo comes from the contact when present)
     group: groupIds.includes(raw.group) ? raw.group : groupIds[0],
+    drive: raw.drive === true,     // shown on the driving-mode screen
   };
   p.action = pickDefault(p, raw.action);
   return p;

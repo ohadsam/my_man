@@ -9,6 +9,7 @@ export const native = raw && {
   requestContacts: () => raw.requestContacts(),
   searchContacts: (q) => json(raw.searchContacts(q), []),
   contactPhoto: (key) => raw.contactPhoto(key),
+  openDriving: () => raw.openDriving(),
   shareText: (text) => raw.shareText(text),
   findContactKey: (phone) => raw.findContactKey(phone),
 };

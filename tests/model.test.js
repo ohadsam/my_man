@@ -54,3 +54,9 @@ test('search: name, niqqud/case-insensitive, phone digits', () => {
   assert.equal(M.search(s, '9876543')[0]?.name, 'Dana Levi'); assert.equal(M.search(s, '').length, 0); assert.equal(M.search(s, '12').length, 0);
 });
 test('limits hold', () => { let s = base(); for (let i = 0; i < 40; i++) s = M.addGroup(s, 'g' + i); assert.equal(s.groups.length, M.LIMITS.groups); });
+test('driving-mode flag: defaults off, only literal true turns it on, survives updates', () => {
+  let s = add(base(), 'A'); assert.equal(s.people[0].drive, false);
+  s = M.updatePerson(s, s.people[0].id, { drive: true }); assert.equal(s.people[0].drive, true);
+  s = M.updatePerson(s, s.people[0].id, { name: 'A2' }); assert.equal(s.people[0].drive, true);
+  assert.equal(M.sanitize({ groups: [{ id: 'g', name: 'G' }], people: [{ id: 'p', name: 'X', drive: 'yes' }] }).people[0].drive, false);
+});

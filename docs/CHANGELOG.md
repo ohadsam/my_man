@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0
+- Driving mode: a dark, high-contrast full screen with one huge Speak button and big buttons for the people marked "Show in driving mode" (set in each person's menu; the first people are shown until you mark any). One tap runs the default action; "call Moshe" works by voice, and an unclear name shows the closest few to pick. The screen stays on. Open it from the widget header (car), the app header, or the long-press shortcut on the app icon.
+- App icon: the real myMan icon (adaptive, with a single-colour themed version).
+
 ## 0.6.0
 Widget search and voice: a search button in the widget header opens a small window where you type or speak "call Moshe" / "תתקשר למשה" / "whatsapp Dana" / "שלח הודעה לדנה" (Hebrew and English). A clear match runs at once, otherwise the matches are listed to tap. The Pages deployment workflow was removed (myMan is an Android app; the page was never published).
 

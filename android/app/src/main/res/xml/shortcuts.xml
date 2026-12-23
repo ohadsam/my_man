@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="driving" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/driving_title" android:shortcutLongLabel="@string/driving_title">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.ohadsam.myman" android:targetClass="com.ohadsam.myman.DrivingActivity"/>
+    </shortcut>
+</shortcuts>

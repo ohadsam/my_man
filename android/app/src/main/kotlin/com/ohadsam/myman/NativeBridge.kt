@@ -54,6 +54,9 @@ class NativeBridge(private val activity: MainActivity, private val web: WebView)
         } catch (e: Exception) { "" }
     }
 
+    /** Opens the large, voice-first driving screen. */
+    @JavascriptInterface fun openDriving() { activity.runOnUiThread { activity.startActivity(Intent(activity, DrivingActivity::class.java)) } }
+
     @JavascriptInterface fun hasContacts(): Boolean =
         activity.checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED
 

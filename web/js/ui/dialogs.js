@@ -51,9 +51,12 @@ export function personMenu(state, person) {
       const b = h('button', { type: 'button', class: 'choice' }, h('span', { class: `dot c-${g.color}` }), h('span', {}, groupName(g)));
       b.addEventListener('click', () => { update((s) => movePerson(s, person.id, g.id)); close(); }); return b;
     }));
+    const driveToggle = h('button', { type: 'button', class: 'choice', role: 'switch', 'aria-checked': String(person.drive) }, icon('check'), h('span', {}, t('driveShow')));
+    driveToggle.addEventListener('click', () => { update((s) => updatePerson(s, person.id, { drive: !person.drive })); close(); });
     return h('div', { class: 'menu' }, h('h2', {}, person.name),
       h('p', { class: 'lbl' }, t('defaultAction')), actionList,
       state.groups.length > 1 ? [h('p', { class: 'lbl' }, t('moveTo')), groups] : null,
+      driveToggle,
       h('div', { class: 'row-end' },
         button(t('edit'), () => { close(); personForm(state, person); }, 'btn', 'edit'),
         button(t('remove'), () => { update((s) => removePerson(s, person.id)); close(); }, 'btn danger', 'trash'),

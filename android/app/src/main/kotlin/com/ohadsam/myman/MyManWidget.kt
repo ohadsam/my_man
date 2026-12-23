@@ -60,6 +60,8 @@ class MyManWidget : AppWidgetProvider() {
             views.setOnClickPendingIntent(R.id.title, PendingIntent.getActivity(context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE))
             views.setContentDescription(R.id.search, context.getString(R.string.cd_search))
             views.setOnClickPendingIntent(R.id.search, PendingIntent.getActivity(context, 1, Intent(context, SearchActivity::class.java), PendingIntent.FLAG_IMMUTABLE))
+            views.setContentDescription(R.id.drive, context.getString(R.string.cd_drive))
+            views.setOnClickPendingIntent(R.id.drive, PendingIntent.getActivity(context, 2, Intent(context, DrivingActivity::class.java), PendingIntent.FLAG_IMMUTABLE))
             views.setTextViewText(R.id.mode, context.getString(if (tabsMode) R.string.mode_folders_label else R.string.mode_tabs_label))
             views.setContentDescription(R.id.mode, context.getString(R.string.cd_mode))
             views.setOnClickPendingIntent(R.id.mode, command(context, id, "mode", 0, id * 10))

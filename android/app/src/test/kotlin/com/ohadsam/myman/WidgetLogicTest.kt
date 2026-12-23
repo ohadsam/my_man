@@ -34,6 +34,10 @@ class WidgetLogicTest {
         assertEquals("mailto:a@b.co", ActionLinks.uriFor("email", emptyList(), listOf("a@b.co")))
         assertNull(ActionLinks.uriFor("call", emptyList(), emptyList())); assertNull(ActionLinks.uriFor("nope", listOf("1"), emptyList()))
     }
+    @Test fun readsTheDrivingFlag() {
+        val s = StateParser.parse("""{"groups":[{"id":"g","name":"G"}],"people":[{"id":"a","name":"A","drive":true},{"id":"b","name":"B"},{"id":"c","name":"C","drive":"yes"}]}""")
+        assertEquals(listOf(true, false, false), s.people.map { it.drive })
+    }
     @Test fun availableActionsFollowTheData() {
         val s = StateParser.parse(json)
         assertEquals(listOf("call", "whatsapp", "whatsappCall", "whatsappVideo", "sms"), ActionLinks.available(s.people[0]))

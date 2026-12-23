@@ -20,4 +20,10 @@
     <string name="speak">דיבור</string>
     <string name="no_match">לא נמצא איש מתאים</string>
     <string name="no_speech">זיהוי דיבור לא זמין בטלפון הזה</string>
+    <string name="driving_title">מצב נהיגה</string>
+    <string name="drive_speak">לחצו ואמרו: תתקשר למשה</string>
+    <string name="drive_which">את מי?</string>
+    <string name="drive_empty">בחרו אנשים למצב נהיגה באפליקציה: בתפריט של איש הפעילו "הצגה במצב נהיגה". עד אז מוצגים האנשים הראשונים.</string>
+    <string name="cd_drive">מצב נהיגה</string>
+    <string name="close">סגירה</string>
 </resources>
