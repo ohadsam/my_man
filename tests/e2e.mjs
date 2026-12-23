@@ -61,6 +61,20 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   await page.locator('dialog .grp-row').last().getByRole('button', { name: new RegExp(L.del) }).click(); if ((await page.locator('dialog .grp-row').count()) !== 3) fail(at('group deleted'));
   await page.getByRole('button', { name: L.close }).click();
 
+  // backup + restore (encrypted text) after wiping the data
+  const SET = lang === 'he' ? 'הגדרות' : 'Settings';
+  await page.getByRole('button', { name: SET, exact: true }).click(); await axe('settings'); await noScroll('settings'); await shot('7-settings');
+  await page.locator('dialog input[type=password]').first().fill('secret1'); await page.locator('dialog .btn.primary').first().click();
+  await page.waitForFunction(() => !document.querySelector('dialog textarea[readonly]').hidden); const backup = await page.locator('dialog textarea[readonly]').inputValue();
+  if (!backup.startsWith('MYMAN1:') || backup.includes('Avi')) fail(at('backup text is encrypted'));
+  await page.getByRole('button', { name: L.close }).click();
+  await page.evaluate(() => localStorage.clear()); await page.reload(); await page.waitForSelector('.tab'); if ((await page.locator('.person').count()) !== 0) fail(at('wiped'));
+  await page.getByRole('button', { name: SET, exact: true }).click();
+  await page.locator('dialog textarea:not([readonly])').fill(backup); await page.locator('dialog input[type=password]').nth(1).fill('wrong-pw'); await page.locator('dialog .btn.primary').nth(1).click();
+  await page.waitForFunction(() => document.querySelector('dialog .status.err')); await page.locator('dialog input[type=password]').nth(1).fill('secret1'); await page.locator('dialog .btn.primary').nth(1).click();
+  await page.waitForFunction(() => document.querySelector('dialog .status') && !document.querySelector('dialog .status.err') && document.querySelector('dialog .status').textContent.length > 3);
+  await page.getByRole('button', { name: L.close }).click(); await tab(L.work).click(); if ((await names()).length !== 1) fail(at('restored from backup'));
+
   // persistence + corrupt storage
   await page.reload(); await page.waitForSelector('.tab'); await tab(L.work).click(); if ((await names()).length !== 1) fail(at('persisted after reload'));
   await page.evaluate(() => localStorage.setItem('myman.state.v1', '{"groups":"x","people":[1,2,{"name":"<img src=x onerror=alert(1)>"}]}'));

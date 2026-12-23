@@ -33,6 +33,27 @@ class NativeBridge(private val activity: MainActivity, private val web: WebView)
         return true
     }
 
+    /** Opens the share sheet with a text (used for the encrypted backup). Capped well under the binder limit. */
+    @JavascriptInterface fun shareText(text: String): Boolean {
+        if (text.isEmpty() || text.length > MAX_SHARE) return false
+        activity.runOnUiThread {
+            val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+            try { activity.startActivity(Intent.createChooser(send, null)) } catch (e: ActivityNotFoundException) { /* no share target */ }
+        }
+        return true
+    }
+
+    /** Lookup key of the device contact that owns this phone number, or "" (used to re-link photos after importing a backup). */
+    @JavascriptInterface fun findContactKey(phone: String): String {
+        if (!hasContacts() || phone.isEmpty() || phone.length > 30) return ""
+        return try {
+            val uri = Uri.withAppendedPath(ContactsContract.PhoneLookup.CONTENT_FILTER_URI, Uri.encode(phone))
+            activity.contentResolver.query(uri, arrayOf(ContactsContract.PhoneLookup.LOOKUP_KEY), null, null, null)?.use { c ->
+                if (c.moveToFirst()) c.getString(0) ?: "" else ""
+            } ?: ""
+        } catch (e: Exception) { "" }
+    }
+
     @JavascriptInterface fun hasContacts(): Boolean =
         activity.checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED
 
@@ -94,6 +115,7 @@ class NativeBridge(private val activity: MainActivity, private val web: WebView)
     companion object {
         const val REQ_CONTACTS = 7
         private const val MAX_STATE = 2_000_000
+        private const val MAX_SHARE = 400_000
         private const val MAX_RESULTS = 30
         private const val MAX_PHOTO = 150_000
     }

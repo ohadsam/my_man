@@ -39,3 +39,8 @@ input,select { font:inherit; color:inherit; background:var(--bg); border:2px sol
 .grp-row { display:grid; gap:8px; padding:10px; border:2px solid var(--line); border-radius:var(--r); } .colors { display:flex; gap:8px; flex-wrap:wrap; }
 .swatch { inline-size:44px; min-block-size:44px; border-radius:50%; padding:0; }
 @media (prefers-reduced-motion:no-preference) { .person,.tab { transition:box-shadow .15s, opacity .15s; } }
+
+h3 { margin:8px 0 0; font-size:1.05rem; } .hint-s { margin:0; color:var(--muted); font-size:.9rem; }
+.blob { font:13px/1.3 ui-monospace,monospace; color:inherit; background:var(--bg); border:2px solid var(--line); border-radius:12px; padding:8px; inline-size:100%; resize:vertical; }
+.status { margin:0; min-block-size:1.4em; font-weight:600; }
+[hidden] { display:none !important; }

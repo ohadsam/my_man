@@ -1,0 +1,49 @@
+// Settings: encrypted backup / transfer (export, copy, share, restore with merge or replace).
+import { h, openDialog } from '../util.js';
+import { t } from '../i18n.js';
+import { native } from '../native.js';
+import { getState, setState } from '../store.js';
+import { exportBackup, importBackup, mergeStates, MIN_PASSWORD } from '../backup.js';
+
+const names = () => ({ family: t('g.family'), friends: t('g.friends'), work: t('g.work') });
+const field = (label, input) => h('label', { class: 'field' }, h('span', {}, label), input);
+const btn = (label, cls, fn) => { const b = h('button', { type: 'button', class: cls }, label); b.addEventListener('click', fn); return b; };
+
+/** After a restore on Android: re-link people to this device's contacts (photos) by phone number. */
+function relink(state) {
+  if (!native || !native.hasContacts()) return state;
+  return { ...state, people: state.people.map((p) => (p.contactKey || !p.phones[0] ? p : { ...p, contactKey: native.findContactKey(p.phones[0]) || '' })) };
+}
+
+export function settingsDialog() {
+  return openDialog(t('settings'), (close) => {
+    const status = h('p', { class: 'status', role: 'status' });
+    const say = (m, bad) => { status.textContent = m; status.className = bad ? 'status err' : 'status'; };
+    // export
+    const pw = h('input', { type: 'password', autocomplete: 'new-password', 'aria-label': t('password'), placeholder: t('password') });
+    const out = h('textarea', { class: 'blob', readonly: true, rows: 4, 'aria-label': t('backupText'), dir: 'ltr' }); out.hidden = true;
+    const row = h('div', { class: 'row-end' }); row.hidden = true;
+    row.append(btn(t('copy'), 'btn', async () => { try { await navigator.clipboard.writeText(out.value); say(t('copied')); } catch { out.select(); say(''); } }));
+    if (native) row.append(btn(t('share'), 'btn', () => native.shareText(out.value)));
+    const make = btn(t('makeBackup'), 'btn primary', async () => {
+      if (pw.value.length < MIN_PASSWORD) { say(t('e.weak'), true); pw.focus(); return; }
+      say(t('working')); try { out.value = await exportBackup(getState(), pw.value); out.hidden = false; row.hidden = false; say(''); } catch { say(t('e.weak'), true); }
+    });
+    // import
+    const inText = h('textarea', { class: 'blob', rows: 3, 'aria-label': t('pasteHere'), placeholder: t('pasteHere'), dir: 'ltr' });
+    const inPw = h('input', { type: 'password', autocomplete: 'current-password', 'aria-label': t('password'), placeholder: t('password') });
+    const mode = h('select', { 'aria-label': t('importTitle') }, h('option', { value: 'merge' }, t('importMerge')), h('option', { value: 'replace' }, t('importReplace')));
+    const restore = btn(t('doImport'), 'btn primary', async () => {
+      say(t('working'));
+      try {
+        const inc = await importBackup(inText.value, inPw.value, names());
+        const next = relink(mode.value === 'replace' ? inc : mergeStates(getState(), inc));
+        setState(next); say(t('imported').replace('{n}', String(inc.people.length))); inText.value = ''; inPw.value = '';
+      } catch (e) { say(t('e.' + (e.message === 'password' ? 'password' : 'format')), true); }
+    });
+    return h('div', { class: 'menu' }, h('h2', {}, t('settings')),
+      h('h3', {}, t('backupTitle')), h('p', { class: 'hint-s' }, t('backupHelp')), pw, make, out, row,
+      h('h3', {}, t('importTitle')), inText, inPw, mode, restore, status,
+      h('div', { class: 'row-end' }, btn(t('close'), 'btn ghost', close)));
+  });
+}

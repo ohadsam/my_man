@@ -6,6 +6,7 @@ import { getState, update, subscribe } from '../store.js';
 import { peopleIn, movePerson } from '../model.js';
 import { personAvatar } from './avatar.js';
 import { contactPicker } from './contacts.js';
+import { settingsDialog } from './settings.js';
 import { native } from '../native.js';
 import { run } from '../actions.js';
 import { personForm, personMenu, groupManager } from './dialogs.js';
@@ -23,13 +24,15 @@ export function renderHome(root) {
     }));
     const manage = h('button', { type: 'button', class: 'icon-btn', 'aria-label': t('groups'), title: t('groups') }, icon('folder'));
     manage.addEventListener('click', () => groupManager(getState));
+    const cog = h('button', { type: 'button', class: 'icon-btn', 'aria-label': t('settings'), title: t('settings') }, icon('sliders'));
+    cog.addEventListener('click', settingsDialog);
     const add = h('button', { type: 'button', class: 'btn primary' }, icon('plus'), h('span', {}, t('add')));
     add.addEventListener('click', () => personForm(getState(), null, { group: active }));
     const fromContacts = native ? h('button', { type: 'button', class: 'btn' }, h('span', {}, t('fromContacts'))) : null;
     fromContacts?.addEventListener('click', () => contactPicker(getState(), active));
     const ul = h('div', { class: 'panel', id: 'panel', role: 'tabpanel', 'aria-labelledby': 'tab-' + active }, h('ul', { class: 'people' }, list.map((p) => row(p, list))));
     setChildren(root, h('main', { class: 'home' },
-      h('header', { class: 'top' }, h('h1', {}, t('appName')), h('div', { class: 'row-end' }, fromContacts, add)),
+      h('header', { class: 'top' }, h('h1', {}, t('appName')), h('div', { class: 'row-end' }, fromContacts, add, cog)),
       h('div', { class: 'tabbar' }, tabs, manage),
       s.people.length === 0 ? h('p', { class: 'hint' }, t('empty')) : list.length === 0 ? h('p', { class: 'hint' }, t('emptyGroup')) : null, ul));
   };

@@ -15,7 +15,7 @@ Status: [ ] planned · [~] in progress · [x] done · [!] limited (see note)
 
 ## Added in message 2
 - [ ] R10 Multiple widgets, each with its own design; manage them.
-- [ ] R11 Export / import, share, and device-to-device migration of contacts, favourites, settings, widgets.
+- [~] R11 (encrypted backup + restore + merge + share done in 0.5.0; widget designs/settings not yet part of it) Export / import, share, and device-to-device migration of contacts, favourites, settings, widgets.
 - [x] R12 Several favourite groups: tabs in the app, and tabs or collapsible folders in the widget (code-verified, phone check pending). (family, friends, work...), navigable: tabs inside widget or collapse/expand (group-by).
 - [ ] R13 Search in widget: typed or voice; "call Moshe" understood and executed from favourites.
 - [ ] R14 Driving mode: large, minimal, voice-first.

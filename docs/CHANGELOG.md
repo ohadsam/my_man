@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.0
+Settings with encrypted backup and device transfer: one password-protected text (AES-256-GCM, PBKDF2) holds all people, groups and settings; copy or share it, and restore on the new device either by adding to what is there (people matched by phone number) or by replacing everything; contact photos are re-linked by phone number on Android. Wrong password or damaged text is explained, never crashes.
+
 ## 0.4.0
 Home-screen widget: a resizable, scrolling list of favourites with round photos/avatars, dark/light by system theme; two views per widget (tabs per group, or collapsible folders) switched from the widget header; tap a person to run their default action; burger on each row opens a menu to pick any action now and optionally make it the default. The app re-reads data when it returns to the front, so a default changed from the widget is never overwritten.
 

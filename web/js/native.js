@@ -9,6 +9,8 @@ export const native = raw && {
   requestContacts: () => raw.requestContacts(),
   searchContacts: (q) => json(raw.searchContacts(q), []),
   contactPhoto: (key) => raw.contactPhoto(key),
+  shareText: (text) => raw.shareText(text),
+  findContactKey: (phone) => raw.findContactKey(phone),
 };
 /** Native tells the page about async results (permission answers) through this one hook. */
 const handlers = new Set();
