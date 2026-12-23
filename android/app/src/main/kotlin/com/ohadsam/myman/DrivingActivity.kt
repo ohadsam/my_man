@@ -76,11 +76,14 @@ class DrivingActivity : Activity() {
         }
     }
 
-    private fun personButton(p: Person): Button = big(p.name + "\n" + ActionLabels.label(this, p.action), Color.parseColor("#1D2140"), 22f, 120).apply {
+    private fun personButton(p: Person): Button {
+        val groupColor = WidgetColors.group(this.state.groups.firstOrNull { it.id == p.group }?.color ?: "coral")
+        return big(p.name + "\n" + ActionLabels.label(this, p.action), Color.parseColor("#1D2140"), 22f, 120).apply {
         gravity = Gravity.CENTER; setPadding(dp(8), dp(8), dp(8), dp(8))
-        background = GradientDrawable().apply { setColor(Color.parseColor("#1D2140")); cornerRadius = dp(28).toFloat(); setStroke(dp(3), WidgetColors.group(state.groups.firstOrNull { it.id == p.group }?.color ?: "coral")) }
+        background = GradientDrawable().apply { setColor(Color.parseColor("#1D2140")); cornerRadius = dp(28).toFloat(); setStroke(dp(3), groupColor) }
         AvatarBitmaps.forPerson(this@DrivingActivity, p)?.let { setCompoundDrawablesRelativeWithIntrinsicBounds(BitmapDrawable(resources, it).apply { setBounds(0, 0, dp(48), dp(48)) }, null, null, null) }
         setOnClickListener { if (!ActionRunner.open(this@DrivingActivity, p.action, p)) Toast.makeText(this@DrivingActivity, R.string.no_match, Toast.LENGTH_SHORT).show() }
+        }
     }
 
     private fun listen() {
