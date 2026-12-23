@@ -15,4 +15,9 @@
     <string name="action_whatsappVideo">וידאו בוואטסאפ</string>
     <string name="action_sms">הודעת SMS</string>
     <string name="action_email">אימייל</string>
+    <string name="cd_search">חיפוש או דיבור</string>
+    <string name="search_hint">אמרו או כתבו: תתקשר למשה</string>
+    <string name="speak">דיבור</string>
+    <string name="no_match">לא נמצא איש מתאים</string>
+    <string name="no_speech">זיהוי דיבור לא זמין בטלפון הזה</string>
 </resources>

@@ -2,9 +2,6 @@ package com.ohadsam.myman
 
 import android.app.Activity
 import android.app.AlertDialog
-import android.content.ActivityNotFoundException
-import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.view.Gravity
 import android.view.ViewGroup
@@ -31,10 +28,7 @@ class ActionActivity : Activity() {
         }
     }
 
-    private fun open(action: String, p: Person) {
-        val uri = ActionLinks.uriFor(action, p.phones, p.emails) ?: return
-        try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(uri)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: ActivityNotFoundException) { /* no app for it */ }
-    }
+    private fun open(action: String, p: Person) { ActionRunner.open(this, action, p) }
 
     private fun showMenu(p: Person) {
         val makeDefault = CheckBox(this).apply { setText(R.string.menu_make_default); minHeight = dp(48); textSize = 16f }

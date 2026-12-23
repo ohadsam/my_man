@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.0
+Widget search and voice: a search button in the widget header opens a small window where you type or speak "call Moshe" / "תתקשר למשה" / "whatsapp Dana" / "שלח הודעה לדנה" (Hebrew and English). A clear match runs at once, otherwise the matches are listed to tap. The Pages deployment workflow was removed (myMan is an Android app; the page was never published).
+
 ## 0.5.0
 Settings with encrypted backup and device transfer: one password-protected text (AES-256-GCM, PBKDF2) holds all people, groups and settings; copy or share it, and restore on the new device either by adding to what is there (people matched by phone number) or by replacing everything; contact photos are re-linked by phone number on Android. Wrong password or damaged text is explained, never crashes.
 
