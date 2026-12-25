@@ -1,6 +1,8 @@
 // Pure: turns (person, action) into the one link the phone should open; run() opens it through the bridge or the browser.
 import { native } from './native.js';
-export const DEFAULT_REGION = '972';   // assumption (owner is in Israel): numbers starting with a single 0 get this country code for WhatsApp links
+import { getState } from './store.js';
+import { DEFAULT_REGION } from './model.js';
+export { DEFAULT_REGION };
 const digits = (s) => String(s).replace(/\D/g, '');
 export function waNumber(phone, region = DEFAULT_REGION) {
   const d = digits(phone); if (!d) return '';
@@ -20,7 +22,7 @@ export function uriFor(action, person, region = DEFAULT_REGION) {
   }
 }
 export function run(person, action = person.action) {
-  const uri = uriFor(action, person); if (!uri) return false;
+  const uri = uriFor(action, person, getState().settings?.region); if (!uri) return false;
   if (native) return native.openUri(uri);
   if (uri.startsWith('https:')) window.open(uri, '_blank', 'noopener,noreferrer'); else location.href = uri;
   return true;

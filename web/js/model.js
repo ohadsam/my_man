@@ -47,8 +47,12 @@ export function sanitizeGroup(raw) {
 }
 
 export function emptyState(names = { family: 'Family', friends: 'Friends', work: 'Work' }) {
-  return { v: 1, groups: [{ id: 'g-family', name: names.family, color: 'coral' }, { id: 'g-friends', name: names.friends, color: 'violet' }, { id: 'g-work', name: names.work, color: 'teal' }], people: [], designs: [] };
+  return { v: 1, groups: [{ id: 'g-family', name: names.family, color: 'coral' }, { id: 'g-friends', name: names.friends, color: 'violet' }, { id: 'g-work', name: names.work, color: 'teal' }], people: [], designs: [], settings: { region: DEFAULT_REGION } };
 }
+/** Country code (1-4 digits, no leading 0) that gets put in front of numbers starting with a single 0 when building WhatsApp links. */
+export const DEFAULT_REGION = '972';
+export const sanitizeRegion = (v) => { const d = String(v ?? '').replace(/\D/g, '').replace(/^0+/, '').slice(0, 4); return d || DEFAULT_REGION; };
+export const setRegion = (s, v) => ({ ...s, settings: { ...s.settings, region: sanitizeRegion(v) } });
 /** A saved widget look (preset). Same fields as one widget's settings; `pinned` must name an existing group, else ''. */
 export function sanitizeDesign(raw, groupIds) {
   if (!raw || typeof raw !== 'object') return null;
@@ -68,7 +72,7 @@ export function sanitize(raw, fallbackNames) {
   for (const r of (Array.isArray(raw.people) ? raw.people : []).slice(0, LIMITS.people)) { const p = sanitizePerson(r, ids); if (p && !pids.has(p.id)) { pids.add(p.id); people.push(p); } }
   const dseen = new Set(); const designs = [];
   for (const r of (Array.isArray(raw.designs) ? raw.designs : []).slice(0, MAX_DESIGNS)) { const d = sanitizeDesign(r, ids); if (d && !dseen.has(d.id)) { dseen.add(d.id); designs.push(d); } }
-  return { v: 1, groups, people, designs };
+  return { v: 1, groups, people, designs, settings: { region: sanitizeRegion(raw.settings?.region) } };
 }
 
 // ---- operations (all return a NEW state) ----

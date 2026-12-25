@@ -12,3 +12,10 @@ test('uriFor builds the right link per action and null when data is missing', ()
   for (const a of ['whatsapp', 'whatsappCall', 'whatsappVideo']) assert.equal(uriFor(a, p), 'https://wa.me/972501234567');
   assert.equal(uriFor('call', { phones: [], emails: [] }), null); assert.equal(uriFor('email', { phones: ['1'], emails: [] }), null); assert.equal(uriFor('nope', p), null);
 });
+
+test('country code is configurable: 0-numbers use it, + numbers never change', async () => {
+  const { uriFor } = await import('../web/js/actions.js');
+  const p = { phones: ['050-123 4567'], emails: [] };
+  assert.equal(uriFor('whatsapp', p), 'https://wa.me/972501234567'); assert.equal(uriFor('whatsapp', p, '1'), 'https://wa.me/1501234567');
+  assert.equal(uriFor('whatsapp', { phones: ['+44 7700 900123'], emails: [] }, '1'), 'https://wa.me/447700900123');
+});

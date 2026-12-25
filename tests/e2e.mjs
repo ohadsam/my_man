@@ -44,6 +44,10 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   await page.evaluate(() => localStorage.removeItem('myman.anim')); await page.reload(); await page.waitForSelector('.person .sprite');
   await page.getByRole('button', { name: L.settings, exact: true }).click(); await page.getByRole('button', { name: L.gallery }).click(); await page.waitForSelector('.gallery .sprite');
   await axe('gallery'); await noScroll('gallery'); await shot('3b-gallery'); await page.locator('.gallery .row .btn').nth(0).click(); await page.getByRole('button', { name: L.close }).last().click();
+  // country code setting persists (Settings -> WhatsApp country code)
+  const reg = page.locator('dialog input[inputmode=numeric]'); if ((await reg.inputValue()) !== '972') fail(at('default country code is 972'));
+  await reg.fill('+44'); await reg.press('Tab'); await page.waitForFunction(() => JSON.parse(localStorage.getItem('myman.state') ?? localStorage.getItem(Object.keys(localStorage).find((k) => /state/.test(k))) ?? '{}').settings?.region === '44'); await page.reload(); await page.waitForSelector('.person'); await page.getByRole('button', { name: L.settings, exact: true }).click();
+  { const v = await page.locator('dialog input[inputmode=numeric]').inputValue(); if (v !== '44') fail(at(`country code saved and sanitised (got ${v})`)); }
   // widget manager (browser demo): live preview follows the choices, a design can be saved and applied
   await page.getByRole('button', { name: L.wManager }).click(); await page.waitForSelector('.wprev');
   await page.locator('.wcard .swatch-theme').nth(3).click(); await page.locator('.wcard input[maxlength="20"]').fill('My widget');

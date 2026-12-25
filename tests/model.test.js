@@ -66,3 +66,8 @@ test('default avatar is stable per name and legacy ids stay valid', () => {
   let s = M.addPerson(base(), { name: 'Dana', phones: ['0501112222'], avatar: 'adult-neutral' }); assert.equal(s.people[0].avatar, 'adult-neutral');
   s = M.addPerson(s, { name: 'Dana2', phones: ['0501112223'] }); assert.ok(AVATARS.includes(s.people[1].avatar));
 });
+
+test('region setting is sanitised and survives sanitize/merge', async () => {
+  assert.equal(M.sanitizeRegion('+44'), '44'); assert.equal(M.sanitizeRegion('0097'), '97'); assert.equal(M.sanitizeRegion('abc'), '972'); assert.equal(M.sanitizeRegion('123456'), '1234'); assert.equal(M.sanitizeRegion(null), '972');
+  let s = M.setRegion(M.emptyState(), '1'); assert.equal(M.sanitize(JSON.parse(JSON.stringify(s))).settings.region, '1'); assert.equal(M.sanitize({ groups: s.groups }).settings.region, '972');
+});

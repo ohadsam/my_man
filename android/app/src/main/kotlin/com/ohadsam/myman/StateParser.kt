@@ -6,7 +6,7 @@ import org.json.JSONObject
 data class Group(val id: String, val name: String, val color: String)
 data class Person(
     val id: String, val name: String, val group: String, val action: String, val avatar: String,
-    val contactKey: String, val phones: List<String>, val emails: List<String>, val drive: Boolean = false, val ring: String = "", val quiet: Boolean = false,
+    val contactKey: String, val phones: List<String>, val emails: List<String>, val drive: Boolean = false, val ring: String = "", val quiet: Boolean = false, val region: String = ActionLinks.DEFAULT_REGION,
 )
 data class AppState(val groups: List<Group>, val people: List<Person>)
 
@@ -21,13 +21,14 @@ object StateParser {
             val groups = root.optJSONArray("groups").objects().mapNotNull {
                 val id = it.optString("id"); if (!ID.matches(id)) null else Group(id, it.optString("name"), it.optString("color", "coral"))
             }
+            val region = ActionLinks.cleanRegion(root.optJSONObject("settings")?.optString("region"))
             val ids = groups.map { it.id }.toSet()
             val people = root.optJSONArray("people").objects().mapNotNull {
                 val id = it.optString("id"); val name = it.optString("name")
                 if (!ID.matches(id) || name.isBlank()) null else Person(
                     id, name, it.optString("group").takeIf { g -> g in ids } ?: groups.firstOrNull()?.id ?: "",
                     it.optString("action", "call"), it.optString("avatar", "adult-neutral"), it.optString("contactKey"),
-                    it.optJSONArray("phones").strings(), it.optJSONArray("emails").strings(), it.optBoolean("drive", false), it.optString("ring"), it.optBoolean("quiet", false),
+                    it.optJSONArray("phones").strings(), it.optJSONArray("emails").strings(), it.optBoolean("drive", false), it.optString("ring"), it.optBoolean("quiet", false), region,
                 )
             }
             AppState(groups, people)

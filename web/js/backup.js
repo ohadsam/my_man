@@ -1,5 +1,6 @@
 // Encrypted backup / device transfer. Text format "MYMAN1:" + base64(JSON{i,s,n,c}) : PBKDF2-SHA256 (310k) -> AES-256-GCM. Pure of DOM/storage; uses WebCrypto.
 import { sanitize, LIMITS } from './model.js';
+import { MAX_DESIGNS } from './widgetThemes.js';
 const PREFIX = 'MYMAN1:'; const ITER = 310000; const enc = new TextEncoder(); const dec = new TextDecoder();
 const b64 = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode(...u8.subarray(i, i + 0x8000)); return btoa(s); };
 const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
@@ -36,5 +37,7 @@ export function mergeStates(cur, inc) {
     if (people.length >= LIMITS.people) break;
     people.push({ ...p, id: taken.has(p.id) ? p.id + '-i' : p.id, group: gmap.get(p.group) ?? groups[0].id }); taken.add(people.at(-1).id);
   }
-  return { v: 1, groups, people };
+  const designs = [...(cur.designs ?? [])];
+  for (const d of inc.designs ?? []) if (designs.length < MAX_DESIGNS && !designs.some((x) => x.name.toLowerCase() === d.name.toLowerCase())) designs.push({ ...d, id: designs.some((x) => x.id === d.id) ? d.id + '-i' : d.id, pinned: gmap.get(d.pinned) ?? (groups.some((g) => g.id === d.pinned) ? d.pinned : '') });
+  return { v: 1, groups, people, designs, settings: cur.settings };
 }

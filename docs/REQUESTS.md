@@ -15,6 +15,7 @@ Status: [ ] planned · [~] in progress · [x] done · [!] limited (see note)
 
 ## Added in message 2
 - [~] R10 (0.10.0 built, phone check pending) Multiple widgets, each with its own design (7 looks, row size, one group, title); manager + saved designs. Not done: free colour picker, background image.
+- [x] R24 (this release, phone check pending) WhatsApp country code configurable (default +972).
 - [~] R11 (encrypted backup + restore + merge + share done in 0.5.0; saved widget designs are part of it (0.10.0); live per-widget settings are not (ids differ per phone)) Export / import, share, and device-to-device migration of contacts, favourites, settings, widgets.
 - [x] R12 Several favourite groups: tabs in the app, and tabs or collapsible folders in the widget (code-verified, phone check pending). (family, friends, work...), navigable: tabs inside widget or collapse/expand (group-by).
 - [~] R13 (0.6.0: header search button + voice + command parser he/en; phone check pending, in-app global search still to do) Search in widget: typed or voice; "call Moshe" understood and executed from favourites.

@@ -33,3 +33,9 @@ test('merge keeps current data, adds only new people/groups, remaps groups', () 
   assert.equal(out.people[1].group, 'g-work'); assert.equal(out.people[2].group, inc.groups[3].id);
   assert.equal(cur.people.length, 1, 'inputs untouched');
 });
+
+test('merging a backup keeps local designs and settings and adds new designs', async () => {
+  const { mergeStates } = await import('../web/js/backup.js');
+  let cur = M.setRegion(M.addDesign(M.emptyState(), { name: 'Mine', theme: 'dark' }), '44'); const inc = M.addDesign(M.addDesign(M.emptyState(), { name: 'Mine', theme: 'sunset' }), { name: 'Theirs', theme: 'ocean' });
+  const out = mergeStates(cur, inc); assert.deepEqual(out.designs.map((d) => d.name), ['Mine', 'Theirs']); assert.equal(out.designs[0].theme, 'dark'); assert.equal(out.settings.region, '44');
+});

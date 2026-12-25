@@ -64,7 +64,7 @@ class SearchActivity : Activity() {
     private fun showMatches(cmd: Command) {
         results.removeAllViews()
         for (m in VoiceCommand.match(state.people, cmd.query).take(6)) {
-            val action = cmd.action?.takeIf { ActionLinks.uriFor(it, m.person.phones, m.person.emails) != null } ?: m.person.action
+            val action = cmd.action?.takeIf { ActionLinks.uriFor(it, m.person.phones, m.person.emails, m.person.region) != null } ?: m.person.action
             results.addView(Button(this).apply {
                 text = m.person.name + "  ·  " + ActionLabels.label(this@SearchActivity, action); minHeight = dp(56)
                 setOnClickListener { run(m.person, action) }
@@ -79,7 +79,7 @@ class SearchActivity : Activity() {
         val best = ms.firstOrNull() ?: return showMatches(cmd)
         val clear = ms.size == 1 || best.score >= ms[1].score + 15
         if (!clear) return showMatches(cmd)
-        val action = cmd.action?.takeIf { ActionLinks.uriFor(it, best.person.phones, best.person.emails) != null } ?: best.person.action
+        val action = cmd.action?.takeIf { ActionLinks.uriFor(it, best.person.phones, best.person.emails, best.person.region) != null } ?: best.person.action
         run(best.person, action)
     }
 

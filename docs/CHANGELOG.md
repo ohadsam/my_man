@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased (next: 0.12.0)
+- WhatsApp country code is now a setting (Settings -> "Country code for WhatsApp", default 972): a number starting with 0 gets it, a number starting with + is never changed. Works in the app, widget, search and driving mode.
+- Restoring a backup with "add to what is there" now also brings saved widget designs (names that already exist are kept as they are); your own settings stay.
+- Widget tests that run without a phone (Robolectric): every layout inflates and every look, size, mode and indicator combination draws in CI.
+
 ## 0.11.0
 - Call and message indicators (off by default): a red number and a sparkle on the person's picture, and a line such as "2 missed, 1 SMS, 3 WhatsApp", in the app and in the widget.
 - You choose what to count (missed calls, SMS, WhatsApp), whether to show the number, the sparkle or both, and you can hide indicators for a single person from their burger menu.

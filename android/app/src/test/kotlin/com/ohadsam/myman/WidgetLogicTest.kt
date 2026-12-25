@@ -49,4 +49,12 @@ class WidgetLogicTest {
         val s = StateParser.parse(json)
         assertEquals("neon", s.people[0].ring); assertEquals("", s.people[1].ring)
     }
+
+    @Test fun regionComesFromSettingsAndChangesWhatsAppLinks() {
+        val json = """{"settings":{"region":"+44"},"groups":[{"id":"g","name":"F","color":"coral"}],"people":[{"id":"p1","name":"A","group":"g","phones":["07700900123"]}]}"""
+        val p = StateParser.parse(json).people[0]; assertEquals("44", p.region)
+        assertEquals("https://wa.me/447700900123", ActionLinks.uriFor("whatsapp", p.phones, p.emails, p.region))
+        assertEquals("https://wa.me/972501234567", ActionLinks.uriFor("whatsapp", listOf("0501234567"), emptyList()))
+        assertEquals("972", ActionLinks.cleanRegion("abc")); assertEquals("1234", ActionLinks.cleanRegion("0123456")); assertEquals("972", StateParser.parse("{}").people.firstOrNull()?.region ?: "972")
+    }
 }

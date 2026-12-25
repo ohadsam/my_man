@@ -103,7 +103,7 @@ class DrivingActivity : Activity() {
         val best = ms.firstOrNull()
         if (best == null) { Toast.makeText(this, R.string.no_match, Toast.LENGTH_SHORT).show(); return }
         if (ms.size == 1 || best.score >= ms[1].score + 15) {
-            val action = cmd.action?.takeIf { ActionLinks.uriFor(it, best.person.phones, best.person.emails) != null } ?: best.person.action
+            val action = cmd.action?.takeIf { ActionLinks.uriFor(it, best.person.phones, best.person.emails, best.person.region) != null } ?: best.person.action
             ActionRunner.open(this, action, best.person)
         } else showPeople(ms.take(4).map { it.person }, getString(R.string.drive_which))
     }
