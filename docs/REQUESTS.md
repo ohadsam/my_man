@@ -14,7 +14,7 @@ Status: [ ] planned · [~] in progress · [x] done · [!] limited (see note)
 - [x] R9 (done) release-checklist + app-development skills copied and specialised (.claude/skills).
 
 ## Added in message 2
-- [~] R10 (0.10.0 built, phone check pending) Multiple widgets, each with its own design (7 looks, row size, one group, title); manager + saved designs. Not done: free colour picker, background image.
+- [~] R10 (0.10.0 built, phone check pending) Multiple widgets, each with its own design (7 looks, row size, one group, title); manager + saved designs. Own colour and background picture added in 0.14.0 (phone check pending).
 - [~] R25 (0.13.0, phone check pending) Permissions: one screen listing every capability's permission with Allow + a direct link to change it in the phone settings, and a warning on the main screen when an enabled feature lacks its permission.
 - [x] R24 (this release, phone check pending) WhatsApp country code configurable (default +972).
 - [~] R11 (encrypted backup + restore + merge + share done in 0.5.0; saved widget designs are part of it (0.10.0); live per-widget settings are not (ids differ per phone)) Export / import, share, and device-to-device migration of contacts, favourites, settings, widgets.

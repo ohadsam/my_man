@@ -125,4 +125,17 @@ class WidgetRobolectricTest {
         val id = widget(); val p = WidgetPrefs(ctx); p.setConfig(id, WidgetStyle.DEFAULT.copy(theme = "ocean", title = "X")); MyManWidget().onDeleted(ctx, intArrayOf(id))
         assertEquals("auto", p.theme(id)); assertEquals("", p.title(id))
     }
+
+    @Test fun ownColourShowsTheBackgroundBitmapAndAThemeDoesNot() {
+        val id = widget(); WidgetPrefs(ctx).setConfig(id, WidgetStyle.DEFAULT.copy(color = "#2F6FED"))
+        assertEquals(View.VISIBLE, drawn(id).findViewById<View>(R.id.bg).visibility)
+        WidgetPrefs(ctx).setConfig(id, WidgetStyle.DEFAULT); assertEquals(View.GONE, drawn(id).findViewById<View>(R.id.bg).visibility)
+    }
+    @Test fun ownColourAndPictureRowsDraw() {
+        val id = widget(); WidgetPrefs(ctx).setConfig(id, WidgetStyle.DEFAULT.copy(color = "#FFFFFF", size = "compact")); assertTrue(rows(id).isNotEmpty()); assertTrue(drawn(id) != null)
+        WidgetPrefs(ctx).setConfig(id, WidgetStyle.DEFAULT.copy(color = "#102030")); assertTrue(rows(id).isNotEmpty())
+        val f = java.io.File(ctx.filesDir, "widgetbg").apply { mkdirs() }; java.io.File(f, "$id.webp").writeBytes(java.io.ByteArrayOutputStream().also { android.graphics.Bitmap.createBitmap(48, 64, android.graphics.Bitmap.Config.ARGB_8888).compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }.toByteArray())
+        assertTrue(WidgetImages.has(ctx, id)); assertEquals(View.VISIBLE, drawn(id).findViewById<View>(R.id.bg).visibility); assertTrue(rows(id).isNotEmpty())
+        MyManWidget().onDeleted(ctx, intArrayOf(id)); assertTrue(!WidgetImages.has(ctx, id))
+    }
 }

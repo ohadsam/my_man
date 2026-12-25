@@ -28,7 +28,7 @@ class WidgetService : RemoteViewsService() {
 
         override fun onDataSetChanged() {
             val state = StateParser.parse(SecureStore(ctx).load()); val prefs = WidgetPrefs(ctx)
-            val cfg = prefs.config(widgetId); look = WidgetTheming(ctx, cfg.theme); compact = cfg.size == WidgetStyle.SIZE_COMPACT
+            val cfg = prefs.config(widgetId); look = WidgetTheming(ctx, cfg.theme, cfg.color, WidgetImages.has(ctx, widgetId)); compact = cfg.size == WidgetStyle.SIZE_COMPACT
             val pinned = state.groups.firstOrNull { it.id == cfg.pinned }
             counts = Indicators.snapshot(ctx, state.people); Indicators.Settings(ctx).let { showNumber = it.flag("number"); showSparkle = it.flag("sparkle") }
             items = if (pinned != null) state.people.filter { it.group == pinned.id }.map { Item.Row(it) }

@@ -2,16 +2,16 @@
 // On Android it reads/writes the real widgets through the bridge; in a plain browser it edits a demo so designs can still be saved.
 import { h, button as btn, openDialog, setChildren } from '../util.js';
 import { t } from '../i18n.js';
-import { native } from '../native.js';
+import { native, onNativeEvent } from '../native.js';
 import { getState, update } from '../store.js';
 import { addDesign, removeDesign } from '../model.js';
-import { WIDGET_THEMES, WIDGET_SIZES, MAX_WIDGET_TITLE } from '../widgetThemes.js';
+import { WIDGET_THEMES, WIDGET_SIZES, MAX_WIDGET_TITLE, customLook, normColor, DEFAULT_CUSTOM } from '../widgetThemes.js';
 
 const themeOf = (id) => WIDGET_THEMES.find((x) => x.id === id) ?? WIDGET_THEMES[0];
 
 /** A small picture of the widget in a given look, using the real group/people of the app. */
 function preview(cfg, state) {
-  const th = themeOf(cfg.theme); const g = state.groups.find((x) => x.id === cfg.pinned) ?? state.groups[0];
+  const th = cfg.color ? customLook(cfg.color) : themeOf(cfg.theme); const g = state.groups.find((x) => x.id === cfg.pinned) ?? state.groups[0];
   const people = state.people.filter((p) => p.group === g.id).slice(0, 2);
   const box = h('div', { class: 'wprev' + (cfg.size === 'compact' ? ' compact' : ''), role: 'img', 'aria-label': t('wPreview') });
   box.style.background = th.bg; box.style.setProperty('--ink', th.ink); box.style.setProperty('--muted', th.muted); box.style.setProperty('--accent', th.accent);
@@ -21,15 +21,23 @@ function preview(cfg, state) {
 }
 
 function editor(state, w, onSaved) {
-  const cfg = { theme: w.theme, size: w.size, pinned: w.pinned, title: w.title, mode: w.mode };
+  const cfg = { theme: w.theme, size: w.size, pinned: w.pinned, title: w.title, mode: w.mode, color: normColor(w.color) };
   const pv = h('div', {}); const draw = () => setChildren(pv, preview(cfg, getState()));
   const status = h('p', { class: 'status', role: 'status' });
   const themes = h('div', { class: 'ring-grid', role: 'radiogroup', 'aria-label': t('wTheme') });
   for (const th of WIDGET_THEMES) {
     const b = h('button', { type: 'button', class: 'avatar-opt swatch-theme', role: 'radio', 'aria-checked': String(th.id === cfg.theme), 'aria-label': t('wt.' + th.id) }, (() => { const sw = h('span', { class: 'sw' }); sw.style.background = th.bg; return sw; })(), h('small', {}, t('wt.' + th.id)));
-    b.addEventListener('click', () => { cfg.theme = th.id; for (const o of themes.children) o.setAttribute('aria-checked', String(o === b)); draw(); });
+    b.addEventListener('click', () => { cfg.theme = th.id; cfg.color = ''; colorOn.checked = false; for (const o of themes.children) o.setAttribute('aria-checked', String(o === b)); draw(); });
     themes.append(b);
   }
+  // own colour: a free colour for the background (text colour is chosen to stay readable); picking a built-in look clears it
+  const colorIn = h('input', { type: 'color', value: cfg.color || DEFAULT_CUSTOM, 'aria-label': t('wOwnColor') });
+  const colorOn = h('input', { type: 'checkbox' }); colorOn.checked = !!cfg.color;
+  const syncColor = () => { cfg.color = colorOn.checked ? normColor(colorIn.value) : ''; draw(); };
+  colorOn.addEventListener('change', syncColor); colorIn.addEventListener('input', () => { colorOn.checked = true; syncColor(); });
+  const ownColor = h('div', { class: 'own-color' }, h('label', { class: 'check-row' }, colorOn, h('span', {}, t('wOwnColor'))), colorIn);
+  const picture = native && w.id ? h('div', { class: 'pic-row' }, h('p', { class: 'lbl' }, t('wPicture')), h('p', { class: 'hint-s' }, w.picture ? t('wPictureSet') : t('wPictureHint')),
+    h('div', { class: 'row-end' }, w.picture ? btn(t('wPictureRemove'), 'btn ghost', () => { native.removeWidgetPicture(w.id); onSaved(cfg, 'redraw'); }) : null, btn(t('wPictureChoose'), 'btn', () => native.pickWidgetPicture(w.id)))) : null;
   const radios = (key, ids, label, labelKey) => { const row = h('div', { class: 'choices', role: 'radiogroup', 'aria-label': label });
     for (const id of ids) { const b = h('button', { type: 'button', class: 'choice', role: 'radio', 'aria-checked': String(cfg[key] === id) }, h('span', {}, t(labelKey + id)));
       b.addEventListener('click', () => { cfg[key] = id; for (const o of row.children) o.setAttribute('aria-checked', String(o === b)); draw(); }); row.append(b); } return row; };
@@ -40,7 +48,7 @@ function editor(state, w, onSaved) {
   const mode = radios('mode', ['tabs', 'folders'], t('wMode'), 'wm.');
   const designs = state.designs ?? [];
   const apply = h('select', {}, h('option', { value: '' }, t('wApplyDesign')), ...designs.map((d) => h('option', { value: d.id }, d.name)));
-  apply.addEventListener('change', () => { const d = designs.find((x) => x.id === apply.value); if (!d) return; Object.assign(cfg, { theme: d.theme, size: d.size, pinned: d.pinned, title: d.title, mode: d.mode }); onSaved(cfg, 'redraw'); });
+  apply.addEventListener('change', () => { const d = designs.find((x) => x.id === apply.value); if (!d) return; Object.assign(cfg, { theme: d.theme, size: d.size, pinned: d.pinned, title: d.title, mode: d.mode, color: d.color ?? '' }); onSaved(cfg, 'redraw'); });
   const save = btn(t('wSave'), 'btn primary', () => { cfg.title = title.value; const ok = native ? native.saveWidget(w.id, cfg) : true; status.textContent = ok ? t('wSaved') : t('wSaveFailed'); });
   const designName = h('input', { type: 'text', maxlength: 30, autocomplete: 'off', placeholder: t('wDesignName') });
   const saveDesign = btn(t('wSaveDesign'), 'btn', () => {
@@ -49,7 +57,7 @@ function editor(state, w, onSaved) {
   });
   draw();
   return h('section', { class: 'wcard' }, h('h3', {}, w.id ? `${t('widget')} ${w.n}` : t('wDemo')), pv,
-    h('p', { class: 'lbl' }, t('wTheme')), themes, h('p', { class: 'lbl' }, t('wSize')), radios('size', WIDGET_SIZES, t('wSize'), 'ws.'),
+    h('p', { class: 'lbl' }, t('wTheme')), themes, ownColor, picture, h('p', { class: 'lbl' }, t('wSize')), radios('size', WIDGET_SIZES, t('wSize'), 'ws.'),
     h('label', { class: 'field' }, h('span', {}, t('wGroup')), group), h('label', { class: 'field' }, h('span', {}, t('wTitle')), title),
     h('p', { class: 'lbl' }, t('wMode')), mode, designs.length ? h('label', { class: 'field' }, h('span', {}, t('wDesigns')), apply) : null,
     h('label', { class: 'field' }, h('span', {}, t('wDesignName')), designName), h('div', { class: 'row-end' }, saveDesign, save), status);
@@ -70,6 +78,6 @@ export function openWidgetManager(focusId = -1) {
         h('div', { class: 'row-end' }, btn(t('close'), 'btn', close)));
       if (focusId >= 0) root.querySelector('.wcard')?.scrollIntoView?.();
     };
-    render(); return root;
+    render(); const off = native ? onNativeEvent((n) => { if (n === 'widgets' && root.isConnected) render(); }) : () => {}; root.addEventListener('close', off); return root;
   });
 }

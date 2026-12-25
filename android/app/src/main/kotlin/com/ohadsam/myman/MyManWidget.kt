@@ -13,7 +13,7 @@ import android.widget.RemoteViews
 class MyManWidget : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) { ids.forEach { update(context, manager, it) } }
 
-    override fun onDeleted(context: Context, ids: IntArray) { val prefs = WidgetPrefs(context); ids.forEach { prefs.forget(it) } }
+    override fun onDeleted(context: Context, ids: IntArray) { val prefs = WidgetPrefs(context); ids.forEach { prefs.forget(it); WidgetImages.delete(context, it) } }
 
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
@@ -54,11 +54,15 @@ class MyManWidget : AppWidgetProvider() {
 
         fun update(context: Context, manager: AppWidgetManager, id: Int) {
             val prefs = WidgetPrefs(context); val state = StateParser.parse(SecureStore(context).load())
-            val cfg = prefs.config(id); val look = WidgetTheming(context, cfg.theme)
+            val cfg = prefs.config(id); val picture = WidgetImages.picture(context, id)
+            val look = WidgetTheming(context, cfg.theme, cfg.color, picture != null)
             val pinned = state.groups.firstOrNull { it.id == cfg.pinned }
             val tabsMode = pinned == null && cfg.mode == WidgetPrefs.MODE_TABS
             val views = RemoteViews(context.packageName, R.layout.widget)
-            views.setInt(R.id.root, "setBackgroundResource", look.background)
+            // background: a picture beats an own colour beats the theme's built-in drawable
+            val bg = picture ?: cfg.color.takeIf { it.isNotEmpty() }?.let { WidgetImages.solid(android.graphics.Color.parseColor(it)) }
+            if (bg != null) { views.setImageViewBitmap(R.id.bg, bg); views.setViewVisibility(R.id.bg, android.view.View.VISIBLE); views.setInt(R.id.root, "setBackgroundResource", 0) }
+            else { views.setViewVisibility(R.id.bg, android.view.View.GONE); views.setInt(R.id.root, "setBackgroundResource", look.background) }
             views.setTextViewText(R.id.title, cfg.title.ifEmpty { context.getString(R.string.app_name) })
             views.setTextColor(R.id.title, look.accent); views.setTextColor(R.id.mode, look.muted); views.setTextColor(R.id.empty, look.muted)
 

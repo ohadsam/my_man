@@ -24,4 +24,14 @@ class WidgetStyleTest {
         assertEquals(7, WidgetStyle.THEMES.size); assertEquals(WidgetStyle.THEMES.size, WidgetStyle.THEME_IDS.toSet().size)
         assertEquals("auto", WidgetStyle.theme("nope").id)
     }
+
+    @Test fun ownColourIsStrictHexAndUppercased() {
+        assertEquals("#2F6FED", WidgetStyle.normColor(" #2f6fed ")); listOf("", "red", "#12345", "#GGGGGG", "#1234567").forEach { assertEquals(it, "", WidgetStyle.normColor(it)) }; assertEquals("", WidgetStyle.normColor(null))
+        assertEquals("#2F6FED", WidgetStyle.sanitize("auto", "comfortable", "", "", "tabs", emptySet(), "#2f6fed").color); assertEquals("", WidgetStyle.sanitize("auto", "comfortable", "", "", "tabs", emptySet(), "x").color)
+    }
+    @Test fun textStaysReadableOnAnOwnColour() {
+        val light = WidgetStyle.lookFor("#FFFFFF"); assertEquals(false, light.dark); assertEquals(0xFF1B1F3B.toInt(), light.ink)
+        val dark = WidgetStyle.lookFor("#102030"); assertEquals(true, dark.dark); assertEquals(0xFFFFFFFF.toInt(), dark.ink)
+        assertEquals(false, WidgetStyle.lookFor("#FFD166").dark); assertEquals(true, WidgetStyle.lookFor("#C8412F").dark); assertEquals(true, WidgetStyle.lookFor("#999999").dark); assertEquals(false, WidgetStyle.lookFor("#AAAAAA").dark)
+    }
 }

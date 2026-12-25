@@ -2,7 +2,7 @@
 import { AVATARS, LEGACY, FALLBACKS } from './avatarList.js';
 import { RINGS } from './artList.js';
 import { sanitizeCar, MAX_CARS } from './cars.js';
-import { WIDGET_THEME_IDS, WIDGET_SIZES, WIDGET_MODES, MAX_WIDGET_TITLE, MAX_DESIGNS } from './widgetThemes.js';
+import { WIDGET_THEME_IDS, WIDGET_SIZES, WIDGET_MODES, MAX_WIDGET_TITLE, MAX_DESIGNS, normColor } from './widgetThemes.js';
 
 export const ACTIONS = ['call', 'whatsapp', 'whatsappCall', 'whatsappVideo', 'sms', 'email'];
 export const GROUP_COLORS = ['coral', 'violet', 'teal', 'amber', 'green', 'ink'];
@@ -59,7 +59,7 @@ export function sanitizeDesign(raw, groupIds) {
   if (!raw || typeof raw !== 'object') return null;
   const name = clean(raw.name, 30); if (!name) return null;
   return { id: clean(raw.id, 80) || newId('d'), name, theme: WIDGET_THEME_IDS.includes(raw.theme) ? raw.theme : 'auto', size: WIDGET_SIZES.includes(raw.size) ? raw.size : 'comfortable',
-    pinned: groupIds.includes(raw.pinned) ? raw.pinned : '', title: clean(raw.title, MAX_WIDGET_TITLE), mode: WIDGET_MODES.includes(raw.mode) ? raw.mode : 'tabs' };
+    pinned: groupIds.includes(raw.pinned) ? raw.pinned : '', title: clean(raw.title, MAX_WIDGET_TITLE), mode: WIDGET_MODES.includes(raw.mode) ? raw.mode : 'tabs', color: normColor(raw.color) };
 }
 export function addDesign(s, d) { const x = sanitizeDesign(d, s.groups.map((g) => g.id)); return x && (s.designs ?? []).length < MAX_DESIGNS ? { ...s, designs: [...(s.designs ?? []), x] } : s; }
 export const removeDesign = (s, id) => ({ ...s, designs: (s.designs ?? []).filter((d) => d.id !== id) });

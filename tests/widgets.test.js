@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { WIDGET_THEMES, WIDGET_SIZES, MAX_WIDGET_TITLE } from '../web/js/widgetThemes.js';
+import { WIDGET_THEMES, WIDGET_SIZES, MAX_WIDGET_TITLE, normColor, customLook } from '../web/js/widgetThemes.js';
 import * as M from '../web/js/model.js';
 
 const kt = readFileSync('android/app/src/main/kotlin/com/ohadsam/myman/WidgetStyle.kt', 'utf8');
@@ -26,4 +26,18 @@ test('saved designs are sanitised and survive backup-shaped round trips', () => 
   const noGroup = M.sanitize({ ...s, groups: [{ id: 'other', name: 'O', color: 'teal' }] }); assert.equal(noGroup.designs[0].pinned, '');
   assert.equal(M.removeDesign(s, s.designs[0].id).designs.length, 1);
   for (let i = 0; i < 30; i++) s = M.addDesign(s, { name: 'd' + i }); assert.ok(s.designs.length <= 12);
+});
+
+test('own colour: strict #RRGGBB, readable text chosen by brightness, same table as Android', () => {
+  assert.equal(normColor(' #2f6fed '), '#2F6FED'); for (const bad of ['', 'red', '#12345', '#GGGGGG', '#1234567', null, undefined, 5]) assert.equal(normColor(bad), '');
+  const l = customLook('#FFFFFF'); assert.deepEqual([l.dark, l.ink, l.muted, l.accent], [false, '#1B1F3B', '#565A78', '#C8412F']);
+  const d = customLook('#102030'); assert.deepEqual([d.dark, d.ink, d.muted, d.accent], [true, '#FFFFFF', '#E3E6F5', '#FFFFFF']);
+  assert.equal(customLook('#FFD166').dark, false); assert.equal(customLook('#C8412F').dark, true); assert.equal(customLook('#999999').dark, true); assert.equal(customLook('#AAAAAA').dark, false);
+  for (const c of ['0xFF1B1F3B', '0xFF565A78', '0xFFC8412F', '0xFFE3E6F5']) assert.ok(kt.includes(c), c);                       // the same four colours are in WidgetStyle.kt
+  assert.match(kt, /> 0\.6/); assert.match(kt, /0\.299 \* r \+ 0\.587 \* g \+ 0\.114 \* b/);
+});
+test('designs keep the own colour and drop a bad one', () => {
+  let s = M.addDesign(M.emptyState(), { name: 'Blue', color: '#2f6fed' }); assert.equal(s.designs[0].color, '#2F6FED');
+  s = M.addDesign(s, { name: 'Bad', color: 'javascript:1' }); assert.equal(s.designs[1].color, '');
+  assert.deepEqual(M.sanitize(JSON.parse(JSON.stringify(s))).designs, s.designs);
 });

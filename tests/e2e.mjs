@@ -61,6 +61,12 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   await page.locator('.wcard .swatch-theme').nth(3).click(); await page.locator('.wcard input[maxlength="20"]').fill('My widget');
   if (!(await page.locator('.wprev .wp-title').textContent()).includes('My widget')) fail(at('widget preview shows the title'));
   if (!(await page.locator('.wprev').evaluate((e) => e.style.background)).includes('gradient')) fail(at('widget preview follows the theme'));
+  await page.locator('.wcard .own-color input[type=checkbox]').check(); await page.locator('.wcard input[type=color]').fill('#ff0000');
+  if ((await page.locator('.wprev').evaluate((e) => getComputedStyle(e).backgroundColor)) !== 'rgb(255, 0, 0)') fail(at('own colour drives the preview background'));
+  if ((await page.locator('.wprev').evaluate((e) => e.style.getPropertyValue('--ink'))) !== '#FFFFFF') fail(at('text is light on a dark own colour'));
+  await page.locator('.wcard input[type=color]').fill('#ffffcc'); if ((await page.locator('.wprev').evaluate((e) => e.style.getPropertyValue('--ink'))) !== '#1B1F3B') fail(at('text is dark on a light own colour'));
+  await page.locator('.wcard .swatch-theme').nth(3).click(); if (await page.locator('.wcard .own-color input[type=checkbox]').isChecked()) fail(at('choosing a built-in look clears the own colour'));
+  if ((await page.locator('.wcard .pic-row').count()) !== 0) fail(at('picture option is Android only'));
   await axe('widget manager'); await noScroll('widget manager'); await shot('3c-widgets');
   await page.locator('.wcard input[maxlength="30"]').fill('Mine'); await page.getByRole('button', { name: L.wSaveDesign }).click(); await page.waitForSelector('.widgets h3:has-text("' + L.wDesigns + '")');
   await page.getByRole('button', { name: L.close }).last().click(); await page.keyboard.press('Escape');
@@ -132,7 +138,8 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
       lockStatus: () => JSON.stringify({ available: true, enabled: !!window.__lockOn }), setLock: (on) => { window.__lockOn = on; window.__lockCalls = (window.__lockCalls || 0) + 1; return true; },
       permissions: () => JSON.stringify({ contacts: true, callLog: false, notifications: false, install: false, bluetooth: !!(window.__perm || {}).bluetooth, postNotifications: !!(window.__perm || {}).notifications, battery: false, carWatch: false }),
       pendingWidget: () => -1, canPinWidget: () => true, pinWidget: () => { window.__pinned = true; },
-      widgets: () => JSON.stringify([{ id: 41, theme: 'dark', size: 'compact', pinned: '', title: '', mode: 'tabs' }, { id: 42, theme: 'auto', size: 'comfortable', pinned: '', title: 'Fam', mode: 'folders' }]),
+      widgets: () => JSON.stringify([{ id: 41, theme: 'dark', size: 'compact', pinned: '', title: '', mode: 'tabs', color: '', picture: !!window.__pic }, { id: 42, theme: 'auto', size: 'comfortable', pinned: '', title: 'Fam', mode: 'folders' }, { id: 43, theme: 'auto', size: 'comfortable', pinned: '', title: '', mode: 'tabs', color: '#2F6FED', picture: false }]),
+      pickWidgetPicture: (id) => { window.__picAsked = id; return true; }, removeWidgetPicture: (id) => { window.__pic = false; return true; },
       saveWidget: (id, cfg) => { (window.__saved = window.__saved || []).push([id, cfg]); return true; },
       appVersion: () => '0.7.0', autoCheck: () => true, setAutoCheck: () => {}, installUpdate: () => { window.__installed = true; },
       checkUpdate: () => setTimeout(() => window.__myManEvent('update', { state: 'available', version: '0.8.0' }), 20),
@@ -164,9 +171,14 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   if (!(await page.evaluate(() => window.__installed))) fail('native: update banner calls installUpdate');
   // widget manager with real widgets: two cards, edit + save goes to the bridge, add-widget asks the launcher
   await page.getByRole('button', { name: 'הגדרות', exact: true }).click(); await page.getByRole('button', { name: 'ניהול ווידג׳טים' }).click(); await page.waitForSelector('.wcard');
-  if ((await page.locator('.wcard').count()) !== 2) fail('native: widget manager lists both widgets');
+  if ((await page.locator('.wcard').count()) !== 3) fail('native: widget manager lists all widgets');
+  if (!(await page.locator('.wcard').nth(2).locator('.own-color input[type=checkbox]').isChecked())) fail('native: saved own colour is shown');
   await page.locator('.wcard').nth(1).locator('.swatch-theme').nth(4).click(); await page.locator('.wcard').nth(1).getByRole('button', { name: 'שמירה בווידג׳ט' }).click();
   const saved = await page.evaluate(() => window.__saved); if (!saved || saved[0][0] !== 42 || JSON.parse(saved[0][1]).theme !== 'ocean' || JSON.parse(saved[0][1]).title !== 'Fam') fail('native: saveWidget gets id + validated config ' + JSON.stringify(saved));
+  await page.locator('.wcard').nth(0).getByRole('button', { name: 'בחירת תמונה' }).click(); if ((await page.evaluate(() => window.__picAsked)) !== 41) fail('native: choose picture asks the phone for widget 41');
+  await page.evaluate(() => { window.__pic = true; window.__myManEvent('widgets', true); }); await page.locator('.wcard').nth(0).getByRole('button', { name: 'הסרת התמונה' }).click(); if (await page.evaluate(() => window.__pic)) fail('native: remove picture');
+  await page.locator('.wcard').nth(2).locator('.own-color input[type=color]').fill('#00aa00'); await page.locator('.wcard').nth(2).getByRole('button', { name: 'שמירה בווידג׳ט' }).click();
+  const savedColor = await page.evaluate(() => window.__saved.at(-1)); if (savedColor[0] !== 43 || JSON.parse(savedColor[1]).color !== '#00AA00') fail('native: own colour is sent to the widget ' + JSON.stringify(savedColor));
   await axe('widget manager native'); await page.getByRole('button', { name: 'הוספת ווידג׳ט למסך הבית' }).click(); if (!(await page.evaluate(() => window.__pinned))) fail('native: add widget asks the launcher');
   await page.getByRole('button', { name: 'סגירה' }).last().click(); await page.keyboard.press('Escape');
   // indicators: off by default, then on -> number badge + sparkle + per-kind line; hide for one person; permissions screen

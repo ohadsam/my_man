@@ -13,3 +13,12 @@ export const WIDGET_SIZES = ['comfortable', 'compact'];
 export const WIDGET_MODES = ['tabs', 'folders'];
 export const MAX_WIDGET_TITLE = 20;
 export const MAX_DESIGNS = 12;
+/** "#RRGGBB" upper-cased, or '' (mirrors WidgetStyle.normColor). */
+export const normColor = (c) => (/^#[0-9a-f]{6}$/i.test(String(c ?? '').trim()) ? String(c).trim().toUpperCase() : '');
+export const DEFAULT_CUSTOM = '#2F6FED';
+/** Readable text colours for an own background colour (mirrors WidgetStyle.lookFor: dark text on a light colour, light text on a dark one). */
+export function customLook(hex) {
+  const v = parseInt(normColor(hex).slice(1) || '000000', 16); const r = (v >> 16) & 255; const g = (v >> 8) & 255; const b = v & 255;
+  const light = (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.6;
+  return light ? { bg: normColor(hex), ink: '#1B1F3B', muted: '#565A78', accent: '#C8412F', dark: false } : { bg: normColor(hex), ink: '#FFFFFF', muted: '#E3E6F5', accent: '#FFFFFF', dark: true };
+}

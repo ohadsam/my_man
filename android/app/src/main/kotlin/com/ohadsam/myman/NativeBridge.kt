@@ -187,8 +187,24 @@ class NativeBridge(private val activity: MainActivity, private val web: WebView)
     @JavascriptInterface fun widgets(): String {
         val prefs = WidgetPrefs(activity); val arr = JSONArray()
         widgetIds().forEach { id -> val c = prefs.config(id)
-            arr.put(JSONObject().put("id", id).put("theme", c.theme).put("size", c.size).put("pinned", c.pinned).put("title", c.title).put("mode", c.mode)) }
+            arr.put(JSONObject().put("id", id).put("theme", c.theme).put("size", c.size).put("pinned", c.pinned).put("title", c.title).put("mode", c.mode).put("color", c.color).put("picture", WidgetImages.has(activity, id))) }
         return arr.toString()
+    }
+
+    private var pickFor = -1
+    /** Opens the system picture chooser (no storage permission: the system hands us just the one picture). */
+    @JavascriptInterface fun pickWidgetPicture(id: Int): Boolean {
+        if (id !in widgetIds()) return false
+        pickFor = id
+        activity.runOnUiThread { try { @Suppress("DEPRECATION") activity.startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*"), MainActivity.REQ_PICTURE) } catch (e: Exception) { pickFor = -1 } }
+        return true
+    }
+    @JavascriptInterface fun removeWidgetPicture(id: Int): Boolean { if (id !in widgetIds()) return false; WidgetImages.delete(activity, id); MyManWidget.refresh(activity, id); return true }
+    fun onPictureChosen(uri: Uri?) {
+        val id = pickFor; pickFor = -1
+        if (uri == null || id !in widgetIds()) return
+        Thread { val ok = WidgetImages.import(activity, id, uri); if (ok) MyManWidget.refresh(activity, id)
+            web.post { web.evaluateJavascript("window.__myManEvent&&window.__myManEvent('widgets'," + ok + ")", null) } }.start()
     }
 
     /** Saves one widget's look. Only ids of existing widgets are accepted; every field is validated by WidgetStyle.sanitize. */
@@ -196,7 +212,7 @@ class NativeBridge(private val activity: MainActivity, private val web: WebView)
         if (json.length > 2_000 || id !in widgetIds()) return false
         return try {
             val o = JSONObject(json); val groups = StateParser.parse(store.load()).groups.map { it.id }.toSet()
-            WidgetPrefs(activity).setConfig(id, WidgetStyle.sanitize(o.optString("theme"), o.optString("size"), o.optString("pinned"), o.optString("title"), o.optString("mode"), groups))
+            WidgetPrefs(activity).setConfig(id, WidgetStyle.sanitize(o.optString("theme"), o.optString("size"), o.optString("pinned"), o.optString("title"), o.optString("mode"), groups, o.optString("color")))
             MyManWidget.refresh(activity, id); true
         } catch (e: Exception) { false }
     }
