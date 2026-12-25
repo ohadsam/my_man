@@ -15,7 +15,14 @@ class WidgetPrefs(context: Context) {
         val now = collapsed(id).toMutableSet(); if (!now.add(groupId)) now.remove(groupId)
         sp.edit().putStringSet("col$id", now).apply()
     }
-    fun forget(id: Int) = sp.edit().remove("mode$id").remove("sel$id").remove("col$id").apply()
+    fun theme(id: Int): String = sp.getString("theme$id", WidgetStyle.DEFAULT.theme) ?: WidgetStyle.DEFAULT.theme
+    fun size(id: Int): String = sp.getString("size$id", WidgetStyle.DEFAULT.size) ?: WidgetStyle.DEFAULT.size
+    fun pinned(id: Int): String = sp.getString("pin$id", "") ?: ""
+    fun title(id: Int): String = sp.getString("title$id", "") ?: ""
+    fun config(id: Int) = WidgetStyle.Config(theme(id), size(id), pinned(id), title(id), mode(id))
+    fun setConfig(id: Int, c: WidgetStyle.Config) = sp.edit().putString("theme$id", c.theme).putString("size$id", c.size).putString("pin$id", c.pinned)
+        .putString("title$id", c.title).putString("mode$id", c.mode).apply()
+    fun forget(id: Int) = sp.edit().remove("mode$id").remove("sel$id").remove("col$id").remove("theme$id").remove("size$id").remove("pin$id").remove("title$id").apply()
 
     companion object { const val MODE_TABS = "tabs"; const val MODE_FOLDERS = "folders" }
 }

@@ -1,6 +1,7 @@
 // Pure data model for people + groups: sanitising on read and immutable operations. No DOM, no storage.
 import { AVATARS, LEGACY, FALLBACKS } from './avatarList.js';
 import { RINGS } from './artList.js';
+import { WIDGET_THEME_IDS, WIDGET_SIZES, WIDGET_MODES, MAX_WIDGET_TITLE, MAX_DESIGNS } from './widgetThemes.js';
 
 export const ACTIONS = ['call', 'whatsapp', 'whatsappCall', 'whatsappVideo', 'sms', 'email'];
 export const GROUP_COLORS = ['coral', 'violet', 'teal', 'amber', 'green', 'ink'];
@@ -45,17 +46,28 @@ export function sanitizeGroup(raw) {
 }
 
 export function emptyState(names = { family: 'Family', friends: 'Friends', work: 'Work' }) {
-  return { v: 1, groups: [{ id: 'g-family', name: names.family, color: 'coral' }, { id: 'g-friends', name: names.friends, color: 'violet' }, { id: 'g-work', name: names.work, color: 'teal' }], people: [] };
+  return { v: 1, groups: [{ id: 'g-family', name: names.family, color: 'coral' }, { id: 'g-friends', name: names.friends, color: 'violet' }, { id: 'g-work', name: names.work, color: 'teal' }], people: [], designs: [] };
 }
+/** A saved widget look (preset). Same fields as one widget's settings; `pinned` must name an existing group, else ''. */
+export function sanitizeDesign(raw, groupIds) {
+  if (!raw || typeof raw !== 'object') return null;
+  const name = clean(raw.name, 30); if (!name) return null;
+  return { id: clean(raw.id, 80) || newId('d'), name, theme: WIDGET_THEME_IDS.includes(raw.theme) ? raw.theme : 'auto', size: WIDGET_SIZES.includes(raw.size) ? raw.size : 'comfortable',
+    pinned: groupIds.includes(raw.pinned) ? raw.pinned : '', title: clean(raw.title, MAX_WIDGET_TITLE), mode: WIDGET_MODES.includes(raw.mode) ? raw.mode : 'tabs' };
+}
+export function addDesign(s, d) { const x = sanitizeDesign(d, s.groups.map((g) => g.id)); return x && (s.designs ?? []).length < MAX_DESIGNS ? { ...s, designs: [...(s.designs ?? []), x] } : s; }
+export const removeDesign = (s, id) => ({ ...s, designs: (s.designs ?? []).filter((d) => d.id !== id) });
 /** Accepts anything (corrupt storage, imported file) and returns a valid state. */
 export function sanitize(raw, fallbackNames) {
   if (!raw || typeof raw !== 'object') return emptyState(fallbackNames);
   const seen = new Set(); const groups = [];
   for (const g of (Array.isArray(raw.groups) ? raw.groups : []).slice(0, LIMITS.groups)) { const s = sanitizeGroup(g); if (s && !seen.has(s.id)) { seen.add(s.id); groups.push(s); } }
-  if (!groups.length) return { ...emptyState(fallbackNames), people: [] };
+  if (!groups.length) return { ...emptyState(fallbackNames), people: [], designs: [] };
   const ids = groups.map((g) => g.id); const pids = new Set(); const people = [];
   for (const r of (Array.isArray(raw.people) ? raw.people : []).slice(0, LIMITS.people)) { const p = sanitizePerson(r, ids); if (p && !pids.has(p.id)) { pids.add(p.id); people.push(p); } }
-  return { v: 1, groups, people };
+  const dseen = new Set(); const designs = [];
+  for (const r of (Array.isArray(raw.designs) ? raw.designs : []).slice(0, MAX_DESIGNS)) { const d = sanitizeDesign(r, ids); if (d && !dseen.has(d.id)) { dseen.add(d.id); designs.push(d); } }
+  return { v: 1, groups, people, designs };
 }
 
 // ---- operations (all return a NEW state) ----

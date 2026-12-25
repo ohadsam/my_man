@@ -106,6 +106,37 @@ class NativeBridge(private val activity: MainActivity, private val web: WebView)
         }.start()
     }
 
+    // ---- widget manager ----
+    private fun widgetIds(): List<Int> = android.appwidget.AppWidgetManager.getInstance(activity)
+        .getAppWidgetIds(android.content.ComponentName(activity, MyManWidget::class.java)).sorted()
+
+    /** The widgets currently on the home screen with their look: [{id,theme,size,pinned,title,mode}]. */
+    @JavascriptInterface fun widgets(): String {
+        val prefs = WidgetPrefs(activity); val arr = JSONArray()
+        widgetIds().forEach { id -> val c = prefs.config(id)
+            arr.put(JSONObject().put("id", id).put("theme", c.theme).put("size", c.size).put("pinned", c.pinned).put("title", c.title).put("mode", c.mode)) }
+        return arr.toString()
+    }
+
+    /** Saves one widget's look. Only ids of existing widgets are accepted; every field is validated by WidgetStyle.sanitize. */
+    @JavascriptInterface fun saveWidget(id: Int, json: String): Boolean {
+        if (json.length > 2_000 || id !in widgetIds()) return false
+        return try {
+            val o = JSONObject(json); val groups = StateParser.parse(store.load()).groups.map { it.id }.toSet()
+            WidgetPrefs(activity).setConfig(id, WidgetStyle.sanitize(o.optString("theme"), o.optString("size"), o.optString("pinned"), o.optString("title"), o.optString("mode"), groups))
+            MyManWidget.refresh(activity, id); true
+        } catch (e: Exception) { false }
+    }
+
+    @JavascriptInterface fun canPinWidget(): Boolean = android.appwidget.AppWidgetManager.getInstance(activity).isRequestPinAppWidgetSupported
+    /** Asks the launcher to add another widget (the person confirms in the system dialog). */
+    @JavascriptInterface fun pinWidget(): Boolean {
+        val mgr = android.appwidget.AppWidgetManager.getInstance(activity); if (!mgr.isRequestPinAppWidgetSupported) return false
+        activity.runOnUiThread { mgr.requestPinAppWidget(android.content.ComponentName(activity, MyManWidget::class.java), null, null) }; return true
+    }
+    /** The widget this launch is configuring (-1 = none); returned once. */
+    @JavascriptInterface fun pendingWidget(): Int { val v = activity.pendingWidget; activity.pendingWidget = -1; return v }
+
     @JavascriptInterface fun hasContacts(): Boolean =
         activity.checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED
 

@@ -7,8 +7,8 @@ const server = await serve('web', 8099);
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const AXE = readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
 let bad = 0; const fail = (m) => { console.error('✖', m); bad++; };
-const T = { he: { add: 'הוספת איש', save: 'שמירה', groups: 'קבוצות', family: 'משפחה', friends: 'חברים', work: 'עבודה', menu: 'תפריט', settings: 'הגדרות', gallery: 'גלריית דמויות ואנימציות', close: 'סגירה', needName: 'כתבו שם', newGroup: 'קבוצה חדשה', remove: 'הסרה', del: 'מחיקת הקבוצה' },
-            en: { add: 'Add person', save: 'Save', groups: 'Groups', family: 'Family', friends: 'Friends', work: 'Work', menu: 'Menu', settings: 'Settings', gallery: 'Characters and animations gallery', close: 'Close', needName: 'Enter a name', newGroup: 'New group', remove: 'Remove', del: 'Delete group' } };
+const T = { he: { add: 'הוספת איש', save: 'שמירה', groups: 'קבוצות', family: 'משפחה', friends: 'חברים', work: 'עבודה', menu: 'תפריט', settings: 'הגדרות', wManager: 'ניהול ווידג׳טים', wSaveDesign: 'שמירה כעיצוב', wDesigns: 'עיצובים שמורים', gallery: 'גלריית דמויות ואנימציות', close: 'סגירה', needName: 'כתבו שם', newGroup: 'קבוצה חדשה', remove: 'הסרה', del: 'מחיקת הקבוצה' },
+            en: { add: 'Add person', save: 'Save', groups: 'Groups', family: 'Family', friends: 'Friends', work: 'Work', menu: 'Menu', settings: 'Settings', wManager: 'Manage widgets', wSaveDesign: 'Save as design', wDesigns: 'Saved designs', gallery: 'Characters and animations gallery', close: 'Close', needName: 'Enter a name', newGroup: 'New group', remove: 'Remove', del: 'Delete group' } };
 
 for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   const L = T[lang]; const at = (m) => `${lang}/${theme}: ${m}`;
@@ -43,7 +43,15 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   if ((await page.locator('.person .sprite').count()) !== 0) fail(at('motion switch off = still avatars'));
   await page.evaluate(() => localStorage.removeItem('myman.anim')); await page.reload(); await page.waitForSelector('.person .sprite');
   await page.getByRole('button', { name: L.settings, exact: true }).click(); await page.getByRole('button', { name: L.gallery }).click(); await page.waitForSelector('.gallery .sprite');
-  await axe('gallery'); await noScroll('gallery'); await shot('3b-gallery'); await page.locator('.gallery .row .btn').nth(0).click(); await page.getByRole('button', { name: L.close }).last().click(); await page.keyboard.press('Escape');
+  await axe('gallery'); await noScroll('gallery'); await shot('3b-gallery'); await page.locator('.gallery .row .btn').nth(0).click(); await page.getByRole('button', { name: L.close }).last().click();
+  // widget manager (browser demo): live preview follows the choices, a design can be saved and applied
+  page.once('dialog', (d) => d.accept('Mine')); await page.getByRole('button', { name: L.wManager }).click(); await page.waitForSelector('.wprev');
+  await page.locator('.wcard .swatch-theme').nth(3).click(); await page.locator('.wcard input[type=text]').fill('My widget');
+  if (!(await page.locator('.wprev .wp-title').textContent()).includes('My widget')) fail(at('widget preview shows the title'));
+  if (!(await page.locator('.wprev').evaluate((e) => e.style.background)).includes('gradient')) fail(at('widget preview follows the theme'));
+  await axe('widget manager'); await noScroll('widget manager'); await shot('3c-widgets');
+  await page.getByRole('button', { name: L.wSaveDesign }).click(); await page.waitForSelector('.widgets h3:has-text("' + L.wDesigns + '")');
+  await page.getByRole('button', { name: L.close }).last().click(); await page.keyboard.press('Escape');
 
   // burger: change default action, then move to another group
   await page.locator('.person').first().getByRole('button', { name: new RegExp(L.menu) }).click();
@@ -103,6 +111,9 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
     window.__opened = JSON.parse(sessionStorage.getItem('mock.opened') || '[]');
     window.MyManNative = {
       loadState: () => sessionStorage.getItem('mock.state') || '', saveState: (j) => { sessionStorage.setItem('mock.state', j); return true; },
+      pendingWidget: () => -1, canPinWidget: () => true, pinWidget: () => { window.__pinned = true; },
+      widgets: () => JSON.stringify([{ id: 41, theme: 'dark', size: 'compact', pinned: '', title: '', mode: 'tabs' }, { id: 42, theme: 'auto', size: 'comfortable', pinned: '', title: 'Fam', mode: 'folders' }]),
+      saveWidget: (id, cfg) => { (window.__saved = window.__saved || []).push([id, cfg]); return true; },
       appVersion: () => '0.7.0', autoCheck: () => true, setAutoCheck: () => {}, installUpdate: () => { window.__installed = true; },
       checkUpdate: () => setTimeout(() => window.__myManEvent('update', { state: 'available', version: '0.8.0' }), 20),
       openDriving: () => { window.__driving = (window.__driving || 0) + 1; },
@@ -131,6 +142,13 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   await page.getByText('גרסה 0.8.0 זמינה').waitFor(); await page.getByRole('button', { name: 'סגירה' }).click();
   await page.getByText('גרסה חדשה של myMan זמינה').waitFor(); await axe('update banner'); await page.locator('.banner .btn').click();
   if (!(await page.evaluate(() => window.__installed))) fail('native: update banner calls installUpdate');
+  // widget manager with real widgets: two cards, edit + save goes to the bridge, add-widget asks the launcher
+  await page.getByRole('button', { name: 'הגדרות', exact: true }).click(); await page.getByRole('button', { name: 'ניהול ווידג׳טים' }).click(); await page.waitForSelector('.wcard');
+  if ((await page.locator('.wcard').count()) !== 2) fail('native: widget manager lists both widgets');
+  await page.locator('.wcard').nth(1).locator('.swatch-theme').nth(4).click(); await page.locator('.wcard').nth(1).getByRole('button', { name: 'שמירה בווידג׳ט' }).click();
+  const saved = await page.evaluate(() => window.__saved); if (!saved || saved[0][0] !== 42 || JSON.parse(saved[0][1]).theme !== 'ocean' || JSON.parse(saved[0][1]).title !== 'Fam') fail('native: saveWidget gets id + validated config ' + JSON.stringify(saved));
+  await axe('widget manager native'); await page.getByRole('button', { name: 'הוספת ווידג׳ט למסך הבית' }).click(); if (!(await page.evaluate(() => window.__pinned))) fail('native: add widget asks the launcher');
+  await page.getByRole('button', { name: 'סגירה' }).last().click(); await page.keyboard.press('Escape');
   // driving mode: header button opens the native screen; the burger switch marks the person
   await page.getByRole('button', { name: 'מצב נהיגה' }).click(); if ((await page.evaluate(() => window.__driving)) !== 1) fail('native: driving button calls the bridge');
   await page.locator('.person').getByRole('button', { name: /תפריט/ }).click(); await axe('menu with driving switch'); await page.getByRole('switch', { name: 'הצגה במצב נהיגה' }).click();

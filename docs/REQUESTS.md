@@ -35,3 +35,4 @@ Status: [ ] planned · [~] in progress · [x] done · [!] limited (see note)
 - WhatsApp numbers: a number starting with a single 0 is treated as Israel (+972). Make the country configurable in settings (pending).
 - Updates default: daily automatic check is ON (owner asked for automatic checks); it only contacts GitHub and sends nothing personal; switch in Settings.
 - R22 (0.9.0) Final ChatGPT art delivery integrated: 24 characters, 36 animations, 12 layer kits, 8 effects, 8 rings, 4 pick-me; Hebrew default language. Phone check pending.
+- R10 (0.10.0 built, phone check pending) Multiple widgets with different designs: manager + 7 looks + sizes + pinned group + title + saved designs (in backup). Not done: arbitrary colour picker, per-widget background image.

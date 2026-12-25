@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0
+- Widget manager (Settings -> Manage widgets): every widget on the home screen gets its own design (7 looks: follow phone, light, dark, sunset, ocean, forest, glass), row size (regular or compact), a single group or all groups, tabs or folders view, and an optional title.
+- A live preview in the app shows the widget's look before you save it.
+- Adding a widget now opens the manager right away so you can style it; "Add a widget to the home screen" is also in the manager.
+- Saved designs: keep a look as a design and apply it to any widget later. Designs are part of the encrypted backup, so they move with you to a new phone.
+
 ## 0.9.0
 - Hebrew is now the default language on every phone, English is one choice away in Settings (Language). The Android texts follow the same rule.
 - The full illustrated cast is alive: the 12 animated characters idle in the list and in the editor, tap the preview to see them react, and the editor plays a happy or "pick me" animation when you choose a character.

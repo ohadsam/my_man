@@ -13,10 +13,13 @@ import androidx.webkit.WebViewAssetLoader
 /** Hosts the offline management UI (web/ copied into assets) on an in-app origin. No network, no file access. */
 class MainActivity : Activity() {
     private var bridge: NativeBridge? = null
+    /** Widget id this launch is configuring (from WidgetConfigActivity), or -1; handed to the web UI once. */
+    var pendingWidget = -1
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        pendingWidget = intent.getIntExtra(EXTRA_WIDGET, -1)
         val loader = WebViewAssetLoader.Builder()
             .setDomain("appassets.androidplatform.net")
             .addPathHandler("/", WebViewAssetLoader.AssetsPathHandler(this)).build()
@@ -46,4 +49,6 @@ class MainActivity : Activity() {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == NativeBridge.REQ_CONTACTS) bridge?.onPermissionResult(grantResults.firstOrNull() == android.content.pm.PackageManager.PERMISSION_GRANTED)
     }
+
+    companion object { const val EXTRA_WIDGET = "widgetId" }
 }

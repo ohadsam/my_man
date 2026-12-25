@@ -1,7 +1,7 @@
 // Offline shell. VERSION is bumped by scripts/bump-version.mjs; same-origin only.
-const VERSION = '0.9.0';
+const VERSION = '0.10.0';
 const CACHE = 'myman-' + VERSION;
-const SHELL = ['index.html', 'theme-boot.js', 'manifest.webmanifest', 'css/app.css', 'js/app.js', 'js/util.js', 'js/i18n.js', 'js/appVersion.js', 'js/model.js', 'js/store.js', 'js/icons.js', 'js/avatarList.js', 'js/ui/avatar.js', 'js/ui/dialogs.js', 'js/ui/home.js', 'js/ui/contacts.js', 'js/ui/settings.js', 'js/backup.js', 'js/updates.js', 'js/motion.js', 'js/artList.js', 'js/ui/gallery.js', 'js/native.js', 'js/actions.js', 'version.json'];
+const SHELL = ['index.html', 'theme-boot.js', 'manifest.webmanifest', 'css/app.css', 'js/app.js', 'js/util.js', 'js/i18n.js', 'js/appVersion.js', 'js/model.js', 'js/store.js', 'js/icons.js', 'js/avatarList.js', 'js/ui/avatar.js', 'js/ui/dialogs.js', 'js/ui/home.js', 'js/ui/contacts.js', 'js/ui/settings.js', 'js/backup.js', 'js/updates.js', 'js/motion.js', 'js/artList.js', 'js/ui/gallery.js', 'js/ui/widgets.js', 'js/widgetThemes.js', 'js/native.js', 'js/actions.js', 'version.json'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {

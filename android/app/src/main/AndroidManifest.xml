@@ -20,6 +20,10 @@
         </receiver>
         <receiver android:name=".InstallResultReceiver" android:exported="false"/>
         <service android:name=".WidgetService" android:exported="false" android:permission="android.permission.BIND_REMOTEVIEWS"/>
+        <activity android:name=".WidgetConfigActivity" android:exported="true" android:excludeFromRecents="true" android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/></intent-filter>
+        </activity>
         <activity android:name=".DrivingActivity" android:exported="true" android:excludeFromRecents="true" android:taskAffinity=""
             android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>
         <activity android:name=".SearchActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity=""

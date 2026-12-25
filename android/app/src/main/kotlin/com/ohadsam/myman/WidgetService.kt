@@ -17,13 +17,18 @@ class WidgetService : RemoteViewsService() {
 
     private class Factory(private val ctx: Context, private val widgetId: Int) : RemoteViewsFactory {
         private var items: List<Item> = emptyList()
+        private var look = WidgetTheming(ctx, WidgetStyle.DEFAULT.theme)
+        private var compact = false
 
         override fun onCreate() {}
         override fun onDestroy() {}
 
         override fun onDataSetChanged() {
             val state = StateParser.parse(SecureStore(ctx).load()); val prefs = WidgetPrefs(ctx)
-            items = if (prefs.mode(widgetId) == WidgetPrefs.MODE_TABS) {
+            val cfg = prefs.config(widgetId); look = WidgetTheming(ctx, cfg.theme); compact = cfg.size == WidgetStyle.SIZE_COMPACT
+            val pinned = state.groups.firstOrNull { it.id == cfg.pinned }
+            items = if (pinned != null) state.people.filter { it.group == pinned.id }.map { Item.Row(it) }
+            else if (cfg.mode == WidgetPrefs.MODE_TABS) {
                 val g = state.groups.getOrNull(prefs.selected(widgetId).coerceIn(0, maxOf(0, state.groups.size - 1)))
                 if (g == null) emptyList() else state.people.filter { it.group == g.id }.map { Item.Row(it) }
             } else {
@@ -37,7 +42,7 @@ class WidgetService : RemoteViewsService() {
         }
 
         override fun getCount() = items.size
-        override fun getViewTypeCount() = 2
+        override fun getViewTypeCount() = 3
         override fun hasStableIds() = false
         override fun getItemId(position: Int) = position.toLong()
         override fun getLoadingView(): RemoteViews? = null
@@ -48,11 +53,13 @@ class WidgetService : RemoteViewsService() {
                     setTextViewText(R.id.gname, item.group.name); setTextViewText(R.id.gcount, item.count.toString())
                     setTextViewText(R.id.chevron, if (item.collapsed) "▸" else "▾")
                     setTextColor(R.id.dot, WidgetColors.group(item.group.color))
+                    setTextColor(R.id.gname, look.ink); setTextColor(R.id.gcount, look.muted); setTextColor(R.id.chevron, look.ink)
                     setOnClickFillInIntent(R.id.grow, Intent().putExtra(ActionActivity.EXTRA_OP, "toggle").putExtra(ActionActivity.EXTRA_ID, item.group.id))
                 }
-                is Item.Row -> RemoteViews(ctx.packageName, R.layout.widget_person).apply {
+                is Item.Row -> RemoteViews(ctx.packageName, if (compact) R.layout.widget_person_compact else R.layout.widget_person).apply {
                     val p = item.person
                     setTextViewText(R.id.name, p.name); setTextViewText(R.id.action, ActionLabels.label(ctx, p.action))
+                    setTextColor(R.id.name, look.ink); setTextColor(R.id.action, look.muted); setTextColor(R.id.burger, look.ink)
                     AvatarBitmaps.forPerson(ctx, p)?.let { setImageViewBitmap(R.id.avatar, it) }
                     setContentDescription(R.id.burger, ctx.getString(R.string.cd_menu) + ": " + p.name)
                     setOnClickFillInIntent(R.id.row, Intent().putExtra(ActionActivity.EXTRA_OP, "run").putExtra(ActionActivity.EXTRA_ID, p.id))

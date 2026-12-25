@@ -54,8 +54,13 @@ class MyManWidget : AppWidgetProvider() {
 
         fun update(context: Context, manager: AppWidgetManager, id: Int) {
             val prefs = WidgetPrefs(context); val state = StateParser.parse(SecureStore(context).load())
-            val tabsMode = prefs.mode(id) == WidgetPrefs.MODE_TABS
+            val cfg = prefs.config(id); val look = WidgetTheming(context, cfg.theme)
+            val pinned = state.groups.firstOrNull { it.id == cfg.pinned }
+            val tabsMode = pinned == null && cfg.mode == WidgetPrefs.MODE_TABS
             val views = RemoteViews(context.packageName, R.layout.widget)
+            views.setInt(R.id.root, "setBackgroundResource", look.background)
+            views.setTextViewText(R.id.title, cfg.title.ifEmpty { context.getString(R.string.app_name) })
+            views.setTextColor(R.id.title, look.accent); views.setTextColor(R.id.mode, look.muted); views.setTextColor(R.id.empty, look.muted)
 
             views.setOnClickPendingIntent(R.id.title, PendingIntent.getActivity(context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE))
             views.setContentDescription(R.id.search, context.getString(R.string.cd_search))
@@ -65,6 +70,7 @@ class MyManWidget : AppWidgetProvider() {
             views.setTextViewText(R.id.mode, context.getString(if (tabsMode) R.string.mode_folders_label else R.string.mode_tabs_label))
             views.setContentDescription(R.id.mode, context.getString(R.string.cd_mode))
             views.setOnClickPendingIntent(R.id.mode, command(context, id, "mode", 0, id * 10))
+            views.setViewVisibility(R.id.mode, if (pinned == null) android.view.View.VISIBLE else android.view.View.GONE)   // a widget pinned to one group has nothing to switch
 
             views.setViewVisibility(R.id.tabs, if (tabsMode && state.groups.size > 1) android.view.View.VISIBLE else android.view.View.GONE)
             val selected = prefs.selected(id).coerceIn(0, maxOf(0, state.groups.size - 1))
@@ -75,8 +81,8 @@ class MyManWidget : AppWidgetProvider() {
                 views.setViewVisibility(viewId, android.view.View.VISIBLE)
                 views.setTextViewText(viewId, group.name)
                 val on = index == selected
-                views.setInt(viewId, "setBackgroundResource", if (on) R.drawable.tab_on else R.drawable.tab_off)
-                views.setTextColor(viewId, if (on) WidgetColors.group(group.color) else context.getColor(R.color.widget_muted))
+                views.setInt(viewId, "setBackgroundResource", if (on) look.tabOn else look.tabOff)
+                views.setTextColor(viewId, if (on) (if (look.tabTextIsGroupColour) WidgetColors.group(group.color) else look.ink) else look.muted)
                 views.setOnClickPendingIntent(viewId, command(context, id, "tab", index, id * 10 + 1 + slot))
             }
 
