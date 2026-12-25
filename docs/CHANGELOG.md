@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (next: 0.12.0)
+## 0.12.0
 - WhatsApp country code is now a setting (Settings -> "Country code for WhatsApp", default 972): a number starting with 0 gets it, a number starting with + is never changed. Works in the app, widget, search and driving mode.
 - Restoring a backup with "add to what is there" now also brings saved widget designs (names that already exist are kept as they are); your own settings stay.
 - App lock (Settings -> Permissions -> App lock): myMan opens only after the phone's own unlock (fingerprint, face, PIN or pattern); it asks again after 30 seconds away. While it is on, screenshots and the recent-apps picture show nothing of the app. The widget and driving mode are not locked on purpose.
