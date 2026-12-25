@@ -50,6 +50,7 @@ object WidgetImages {
 
     /** Ready for RemoteViews: the stored picture darkened a little (so white text reads) with rounded corners; null if none. */
     fun picture(ctx: Context, id: Int): Bitmap? {
+        if (!has(ctx, id)) return null
         val src = BitmapFactory.decodeFile(file(ctx, id).path) ?: return null
         return rounded(src) { c, rect -> c.drawRect(rect, Paint().apply { color = Color.argb(105, 0, 0, 0) }) }
     }
