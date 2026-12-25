@@ -19,7 +19,7 @@ button:disabled { opacity:.45; cursor:default; }
 .c-amber.dot,.swatch.c-amber { background:var(--amber); } .c-green.dot,.swatch.c-green { background:var(--green); } .c-ink.dot,.swatch.c-ink { background:var(--ink); }
 .hint { color:var(--muted); text-align:center; margin:24px 8px; }
 .people { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
-.person { display:flex; align-items:center; gap:10px; background:var(--card); border:2px solid var(--line); border-radius:var(--r); padding:8px; content-visibility:auto; contain-intrinsic-size:auto 72px; position:relative; }
+.person { flex-wrap:wrap; display:flex; align-items:center; gap:10px; background:var(--card); border:2px solid var(--line); border-radius:var(--r); padding:8px; content-visibility:auto; contain-intrinsic-size:auto 72px; position:relative; }
 .person.dragging { opacity:.5; } .drop-before { box-shadow:0 -4px 0 var(--primary); } .drop-after { box-shadow:0 4px 0 var(--primary); } .tab.drop-tab { outline:3px dashed var(--primary); }
 .handle { min-inline-size:44px; border:0; background:transparent; touch-action:none; cursor:grab; color:var(--muted); }
 .av { --av:48px; position:relative; display:inline-block; inline-size:var(--av); block-size:var(--av); flex:none; }
@@ -30,7 +30,7 @@ button:disabled { opacity:.45; cursor:default; }
 .sprite { background-repeat:no-repeat; background-position:0 0; pointer-events:none; }
 .fx { position:fixed; z-index:50; pointer-events:none; background-repeat:no-repeat; }
 .avatar { inline-size:48px; block-size:48px; border-radius:50%; background:var(--bg); flex:none; }
-.info { display:grid; flex:1; min-inline-size:0; } .pname { font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.info { display:grid; flex:1; min-inline-size:0; } .pname { font-weight:700; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; overflow-wrap:anywhere; line-height:1.25; }
 .chip-btn { justify-self:start; font:inherit; font-size:.9rem; color:var(--primary); background:none; border:0; padding:6px 0; min-block-size:44px; cursor:pointer; font-weight:600; text-align:start; text-decoration:underline; }
 .avatar.photo { object-fit:cover; }
 .results { list-style:none; margin:0; padding:0; display:grid; gap:8px; max-block-size:50vh; overflow-y:auto; }
@@ -69,3 +69,9 @@ h3 { margin:8px 0 0; font-size:1.05rem; } .hint-s { margin:0; color:var(--muted)
 .wp-dot { inline-size:26px; block-size:26px; border-radius:50%; background:var(--muted); opacity:.55; flex:none; } .wprev.compact .wp-dot { inline-size:20px; block-size:20px; }
 .swatch-theme { flex-direction:column; min-block-size:64px; } .swatch-theme .sw { inline-size:36px; block-size:24px; border-radius:8px; border:1px solid rgba(128,128,160,.4); } .swatch-theme small { font-size:.7rem; }
 .widgets .row { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.av .badge { position:absolute; inset-block-start:-4px; inset-inline-end:-6px; min-inline-size:20px; block-size:20px; padding-inline:5px; border-radius:10px; background:#D93025; color:#fff; font-size:.72rem; font-weight:800; display:grid; place-items:center; border:2px solid var(--card); z-index:2; }
+.sprite.ambient { position:absolute; inset:-30%; inline-size:160%; block-size:160%; z-index:1; }
+.ind-line { display:flex; flex-wrap:nowrap; gap:4px 10px; font-size:.82rem; white-space:nowrap; color:var(--muted); font-weight:600; } .ind-line b { color:var(--ink); }
+.perm-row { display:flex; align-items:center; justify-content:space-between; gap:8px; padding-block:6px; border-block-end:1px solid var(--line); } .perm-row .ok { color:var(--ok,#1a7f4b); font-weight:700; }
+.ind-set { border:0; padding:0; margin:8px 0; min-inline-size:0; } .ind-set legend { font-weight:700; padding:0; margin-block-end:4px; } .ind-set:disabled { opacity:.5; }
+.person > .ind-line { flex:1 0 100%; padding-inline:58px 8px; font-size:.9rem; }

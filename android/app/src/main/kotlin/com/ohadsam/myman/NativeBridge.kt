@@ -106,6 +106,26 @@ class NativeBridge(private val activity: MainActivity, private val web: WebView)
         }.start()
     }
 
+    // ---- indicators (missed calls / SMS / WhatsApp counts; opt-in) ----
+    @JavascriptInterface fun indicatorSettings(): String = Indicators.Settings(activity).toJson().toString()
+    @JavascriptInterface fun setIndicatorSettings(json: String): Boolean {
+        if (json.length > 500) return false
+        return try { Indicators.Settings(activity).update(JSONObject(json)); MyManWidget.refreshAll(activity); true } catch (e: Exception) { false }
+    }
+    /** {personId: {calls, sms, wa}} for people that have something to show. */
+    @JavascriptInterface fun indicators(): String {
+        val people = StateParser.parse(store.load()).people; val o = JSONObject()
+        Indicators.snapshot(activity, people).forEach { (id, c) -> o.put(id, JSONObject().put("calls", c.calls).put("sms", c.sms).put("wa", c.wa)) }
+        return o.toString()
+    }
+    @JavascriptInterface fun clearIndicators() { Indicators.clear(activity); MyManWidget.refreshAll(activity) }
+    /** Which permissions are granted: the settings screen lists them all. */
+    @JavascriptInterface fun permissions(): String = JSONObject().put("contacts", activity.checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED)
+        .put("callLog", Indicators.hasCallLog(activity)).put("notifications", Indicators.hasNotificationAccess(activity)).put("install", activity.packageManager.canRequestPackageInstalls()).toString()
+    @JavascriptInterface fun requestCallLog() { activity.runOnUiThread { activity.requestPermissions(arrayOf(Manifest.permission.READ_CALL_LOG), REQ_CALLLOG) } }
+    @JavascriptInterface fun openNotificationAccess() { activity.runOnUiThread { activity.startActivity(Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
+    fun onCallLogResult() { MyManWidget.refreshAll(activity); web.post { web.evaluateJavascript("window.__myManEvent&&window.__myManEvent('permissions',null)", null) } }
+
     // ---- widget manager ----
     private fun widgetIds(): List<Int> = android.appwidget.AppWidgetManager.getInstance(activity)
         .getAppWidgetIds(android.content.ComponentName(activity, MyManWidget::class.java)).sorted()
@@ -197,6 +217,7 @@ class NativeBridge(private val activity: MainActivity, private val web: WebView)
 
     companion object {
         const val REQ_CONTACTS = 7
+        const val REQ_CALLLOG = 8
         private const val MAX_STATE = 2_000_000
         private const val MAX_SHARE = 400_000
         private const val MAX_RESULTS = 30

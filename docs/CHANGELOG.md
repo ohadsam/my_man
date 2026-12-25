@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.0
+- Call and message indicators (off by default): a red number and a sparkle on the person's picture, and a line such as "2 missed, 1 SMS, 3 WhatsApp", in the app and in the widget.
+- You choose what to count (missed calls, SMS, WhatsApp), whether to show the number, the sparkle or both, and you can hide indicators for a single person from their burger menu.
+- Only counts are kept: message text is never read, saved or sent. Missed calls need the call-log permission; messages need notification access. Both are asked only when you turn the feature on.
+- New "Permissions" screen in Settings: every permission, why it is needed and whether it is on, with a button to change it.
+- Long names now wrap to two lines instead of being cut off.
+
 ## 0.10.0
 - Widget manager (Settings -> Manage widgets): every widget on the home screen gets its own design (7 looks: follow phone, light, dark, sunset, ocean, forest, glass), row size (regular or compact), a single group or all groups, tabs or folders view, and an optional title.
 - A live preview in the app shows the widget's look before you save it.

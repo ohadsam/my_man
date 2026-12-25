@@ -7,6 +7,7 @@ import { RINGS, ANIM } from '../artList.js';
 import { burst, themeEffect } from '../motion.js';
 import { PICKER_IDS, GROUP_COLORS, defaultAvatar, availableActions, addPerson, updatePerson, removePerson, movePerson, addGroup, updateGroup, deleteGroup, moveGroup } from '../model.js';
 import { update } from '../store.js';
+import { native } from '../native.js';
 
 const groupName = (g) => g.name;
 function button(label, onClick, cls = 'btn', ic) { const b = h('button', { type: 'button', class: cls }, ic ? icon(ic) : null, h('span', {}, label)); b.addEventListener('click', onClick); return b; }
@@ -74,10 +75,12 @@ export function personMenu(state, person) {
     }));
     const driveToggle = h('button', { type: 'button', class: 'choice', role: 'switch', 'aria-checked': String(person.drive) }, icon('check'), h('span', {}, t('driveShow')));
     driveToggle.addEventListener('click', () => { update((s) => updatePerson(s, person.id, { drive: !person.drive })); close(); });
+    const quietToggle = h('button', { type: 'button', class: 'choice', role: 'switch', 'aria-checked': String(!person.quiet) }, icon('check'), h('span', {}, t('indShowFor')));
+    quietToggle.addEventListener('click', () => { update((s) => updatePerson(s, person.id, { quiet: !person.quiet })); close(); });
     return h('div', { class: 'menu' }, h('h2', {}, person.name),
       h('p', { class: 'lbl' }, t('defaultAction')), actionList,
       state.groups.length > 1 ? [h('p', { class: 'lbl' }, t('moveTo')), groups] : null,
-      driveToggle,
+      driveToggle, native ? quietToggle : null,
       h('div', { class: 'row-end' },
         button(t('edit'), () => { close(); personForm(state, person); }, 'btn', 'edit'),
         button(t('remove'), () => { update((s) => removePerson(s, person.id)); close(); }, 'btn danger', 'trash'),

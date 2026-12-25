@@ -11,6 +11,7 @@ import { native } from '../native.js';
 import { run } from '../actions.js';
 import { getUpdate, onUpdate, installNow } from '../updates.js';
 import { burst } from '../motion.js';
+import { countsFor, totalOf, indicatorSettings, onIndicators } from '../indicators.js';
 import { personForm, personMenu, groupManager } from './dialogs.js';
 
 let active = null;
@@ -41,6 +42,11 @@ export function renderHome(root) {
       getUpdate().state === 'available' ? h('div', { class: 'banner', role: 'status' }, h('span', {}, `${t('updateBanner')} (${getUpdate().version})`), (() => { const b = h('button', { type: 'button', class: 'btn primary' }, t('installUpdate')); b.addEventListener('click', installNow); return b; })()) : null,
       s.people.length === 0 ? h('p', { class: 'hint' }, t('empty')) : list.length === 0 ? h('p', { class: 'hint' }, t('emptyGroup')) : null, ul));
   };
+  const indLine = (p) => {
+    const c = countsFor(p.id); if (p.quiet || !indicatorSettings().enabled || totalOf(c) === 0) return null;
+    const part = (n, icon, key) => (n > 0 ? h('span', { title: `${n} ${t(key)}`, 'aria-label': `${n} ${t(key)}` }, `${icon} `, h('b', {}, String(n))) : null);
+    return h('div', { class: 'ind-line', role: 'status' }, part(c.calls, '📞', 'indCalls'), part(c.sms, '✉', 'indSms'), part(c.wa, '🟢', 'indWa'));
+  };
   const row = (p, list) => {
     const handle = h('button', { type: 'button', class: 'handle', 'aria-label': `${t('drag')}: ${p.name}`, title: t('drag') }, icon('drag'));
     const burger = h('button', { type: 'button', class: 'icon-btn', 'aria-label': `${t('menu')}: ${p.name}`, 'aria-haspopup': 'dialog' }, icon('burger'));
@@ -48,7 +54,7 @@ export function renderHome(root) {
     const go = h('button', { type: 'button', class: 'chip-btn', 'aria-label': `${t('a.' + p.action)}: ${p.name}` }, t('a.' + p.action));
     go.addEventListener('click', () => run(p));
     const li = h('li', { class: 'person', 'data-id': p.id }, handle, personAvatar(p),
-      h('div', { class: 'info' }, h('span', { class: 'pname' }, p.name), go), burger);
+      h('div', { class: 'info' }, h('span', { class: 'pname' }, p.name), go), burger, indLine(p));
     handle.addEventListener('keydown', (e) => {                       // keyboard alternative to dragging
       const i = list.indexOf(p); const to = e.key === 'ArrowUp' ? i - 1 : e.key === 'ArrowDown' ? i + 1 : null;
       if (to === null || to < 0 || to >= list.length) return; e.preventDefault();
@@ -59,8 +65,8 @@ export function renderHome(root) {
     return li;
   };
   let belled = false;
-  const ring = () => { const b = root.querySelector('.banner'); if (b && !belled) { belled = true; burst('bell-ring', b); } };
-  subscribe(draw); onUpdate(() => { draw(); ring(); }); draw(); ring();
+  const ring = () => { const b = root.querySelector('.banner'); if (b && !belled) { belled = true; burst('bell-ring', b.querySelector('span') ?? b, 110); } };
+  subscribe(draw); onUpdate(() => { draw(); ring(); }); onIndicators(draw); draw(); ring();
 }
 
 /** Pointer-based drag: over a row = reorder before/after it; over a tab = move to that group (end). */

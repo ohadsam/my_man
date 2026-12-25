@@ -5,6 +5,8 @@
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
     <!-- READ_CONTACTS is requested at runtime only when the person taps "add from contacts". -->
     <uses-permission android:name="android.permission.READ_CONTACTS"/>
+    <!-- READ_CALL_LOG: optional, only when the person turns on "missed call" indicators and allows it. Counts only; see docs/ARCHITECTURE.md D21. -->
+    <uses-permission android:name="android.permission.READ_CALL_LOG"/>
     <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:allowBackup="false" android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <activity android:name=".MainActivity" android:exported="true">
@@ -19,6 +21,10 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info"/>
         </receiver>
         <receiver android:name=".InstallResultReceiver" android:exported="false"/>
+        <!-- Notification access (special access the person grants in system settings): counts WhatsApp/SMS messages per person. Never reads message text. -->
+        <service android:name=".NotificationWatcher" android:exported="true" android:label="@string/app_name" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter><action android:name="android.service.notification.NotificationListenerService"/></intent-filter>
+        </service>
         <service android:name=".WidgetService" android:exported="false" android:permission="android.permission.BIND_REMOTEVIEWS"/>
         <activity android:name=".WidgetConfigActivity" android:exported="true" android:excludeFromRecents="true" android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar">

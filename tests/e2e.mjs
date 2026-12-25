@@ -111,6 +111,11 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
     window.__opened = JSON.parse(sessionStorage.getItem('mock.opened') || '[]');
     window.MyManNative = {
       loadState: () => sessionStorage.getItem('mock.state') || '', saveState: (j) => { sessionStorage.setItem('mock.state', j); return true; },
+      indicatorSettings: () => sessionStorage.getItem('mock.ind') || JSON.stringify({ enabled: false, calls: true, sms: true, wa: true, number: true, sparkle: true }),
+      setIndicatorSettings: (j) => { sessionStorage.setItem('mock.ind', j); return true; },
+      indicators: () => { const st = JSON.parse(sessionStorage.getItem('mock.state') || '{"people":[]}'); return JSON.stringify(st.people[0] ? { [st.people[0].id]: { calls: 2, sms: 1, wa: 3 } } : {}); },
+      clearIndicators: () => {}, requestCallLog: () => { window.__callLogAsked = true; }, openNotificationAccess: () => { window.__notifOpened = true; },
+      permissions: () => JSON.stringify({ contacts: true, callLog: false, notifications: false, install: false }),
       pendingWidget: () => -1, canPinWidget: () => true, pinWidget: () => { window.__pinned = true; },
       widgets: () => JSON.stringify([{ id: 41, theme: 'dark', size: 'compact', pinned: '', title: '', mode: 'tabs' }, { id: 42, theme: 'auto', size: 'comfortable', pinned: '', title: 'Fam', mode: 'folders' }]),
       saveWidget: (id, cfg) => { (window.__saved = window.__saved || []).push([id, cfg]); return true; },
@@ -148,6 +153,23 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   await page.locator('.wcard').nth(1).locator('.swatch-theme').nth(4).click(); await page.locator('.wcard').nth(1).getByRole('button', { name: 'שמירה בווידג׳ט' }).click();
   const saved = await page.evaluate(() => window.__saved); if (!saved || saved[0][0] !== 42 || JSON.parse(saved[0][1]).theme !== 'ocean' || JSON.parse(saved[0][1]).title !== 'Fam') fail('native: saveWidget gets id + validated config ' + JSON.stringify(saved));
   await axe('widget manager native'); await page.getByRole('button', { name: 'הוספת ווידג׳ט למסך הבית' }).click(); if (!(await page.evaluate(() => window.__pinned))) fail('native: add widget asks the launcher');
+  await page.getByRole('button', { name: 'סגירה' }).last().click(); await page.keyboard.press('Escape');
+  // indicators: off by default, then on -> number badge + sparkle + per-kind line; hide for one person; permissions screen
+  if ((await page.locator('.ind-line').count()) !== 0 || (await page.locator('.av .badge').count()) !== 0) fail('native: indicators are off by default');
+  await page.getByRole('button', { name: 'הגדרות', exact: true }).click(); await page.getByRole('button', { name: 'חיווי שיחות והודעות' }).click();
+  await axe('indicators settings (off)'); await page.getByLabel('להציג חיווי על שיחות והודעות').check();
+  await page.getByRole('button', { name: 'לאפשר' }).click(); if (!(await page.evaluate(() => window.__callLogAsked))) fail('native: call-log permission button asks the phone');
+  await page.getByRole('button', { name: 'לפתוח הגדרות' }).click(); if (!(await page.evaluate(() => window.__notifOpened))) fail('native: notification access opens system settings');
+  await axe('indicators settings (on)'); if (SHOTS) await page.screenshot({ path: `${SHOTS}/native-8-indicators.png` });
+  await page.getByRole('button', { name: 'סגירה' }).last().click(); await page.getByRole('button', { name: 'סגירה' }).last().click().catch(() => {});
+  await page.waitForSelector('.person .ind-line'); const ind = await page.locator('.person .ind-line').first().textContent();
+  if (!/2/.test(ind) || !/1/.test(ind) || !/3/.test(ind)) fail('native: per-kind counts shown: ' + ind);
+  if ((await page.locator('.person .av .badge').first().textContent()) !== '6') fail('native: badge shows the total');
+  if ((await page.locator('.person .sprite.ambient').count()) < 1) fail('native: sparkle effect runs on the avatar');
+  await axe('list with indicators'); if (SHOTS) await page.screenshot({ path: `${SHOTS}/native-8b-indicators-list.png` });
+  await page.locator('.person').first().getByRole('button', { name: /תפריט/ }).click(); await page.getByRole('switch', { name: 'להציג חיווי לאיש הזה' }).click();
+  if ((await page.locator('.person .ind-line').count()) !== 0) fail('native: indicators hidden for this person');
+  await page.getByRole('button', { name: 'הגדרות', exact: true }).click(); await page.getByRole('button', { name: 'הרשאות', exact: true }).click(); await axe('permissions'); if (SHOTS) await page.screenshot({ path: `${SHOTS}/native-8c-permissions.png` });
   await page.getByRole('button', { name: 'סגירה' }).last().click(); await page.keyboard.press('Escape');
   // driving mode: header button opens the native screen; the burger switch marks the person
   await page.getByRole('button', { name: 'מצב נהיגה' }).click(); if ((await page.evaluate(() => window.__driving)) !== 1) fail('native: driving button calls the bridge');

@@ -26,4 +26,5 @@
     <string name="drive_empty">בחרו אנשים למצב נהיגה באפליקציה: בתפריט של איש הפעילו "הצגה במצב נהיגה". עד אז מוצגים האנשים הראשונים.</string>
     <string name="cd_drive">מצב נהיגה</string>
     <string name="close">סגירה</string>
+    <string name="cd_counts">%1$d שיחות שלא נענו, %2$d הודעות SMS, %3$d הודעות WhatsApp</string>
 </resources>

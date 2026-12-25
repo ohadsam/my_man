@@ -26,4 +26,5 @@
     <string name="drive_empty">Choose people for driving mode in the app: open a person\'s menu and turn on "Show in driving mode". Until then the first people are shown.</string>
     <string name="cd_drive">Driving mode</string>
     <string name="close">Close</string>
+    <string name="cd_counts">%1$d missed calls, %2$d SMS, %3$d WhatsApp messages</string>
 </resources>
