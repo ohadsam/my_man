@@ -3,7 +3,7 @@ import { h, openDialog } from '../util.js';
 import { t } from '../i18n.js';
 import { native, onNativeEvent } from '../native.js';
 import { update } from '../store.js';
-import { addPerson } from '../model.js';
+import { addPerson, defaultAvatar } from '../model.js';
 import { personAvatar } from './avatar.js';
 
 export function contactPicker(state, group) {
@@ -23,7 +23,7 @@ export function contactPicker(state, group) {
         if (!found.length) { list.append(h('li', { class: 'hint' }, t('noResults'))); return; }
         for (const c of found) {
           const person = { name: c.name, phones: c.phones, emails: c.emails, contactKey: c.key, group };
-          const b = h('button', { type: 'button', class: 'choice' }, h('span', {}, c.name)); b.prepend(personAvatar({ avatar: 'adult-neutral', contactKey: c.key }));
+          const b = h('button', { type: 'button', class: 'choice' }, h('span', {}, c.name)); b.prepend(personAvatar({ avatar: defaultAvatar(c.name), contactKey: c.key }));
           b.addEventListener('click', () => { update((s) => addPerson(s, person)); b.disabled = true; b.append(h('span', { class: 'chip' }, '✓ ' + t('added'))); });
           list.append(h('li', {}, b));
         }

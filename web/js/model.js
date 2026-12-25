@@ -1,9 +1,12 @@
 // Pure data model for people + groups: sanitising on read and immutable operations. No DOM, no storage.
-import { AVATARS, FALLBACKS } from './avatarList.js';
+import { AVATARS, LEGACY, FALLBACKS } from './avatarList.js';
 
 export const ACTIONS = ['call', 'whatsapp', 'whatsappCall', 'whatsappVideo', 'sms', 'email'];
 export const GROUP_COLORS = ['coral', 'violet', 'teal', 'amber', 'green', 'ink'];
-export const AVATAR_IDS = [...AVATARS, ...FALLBACKS];
+export const AVATAR_IDS = [...AVATARS, ...LEGACY, ...FALLBACKS];   // all valid ids (legacy V1 kept so old data stays valid)
+export const PICKER_IDS = [...AVATARS, ...FALLBACKS];            // what the avatar picker offers
+/** Stable default avatar for a name, so people without a chosen avatar still look distinct. */
+export const defaultAvatar = (name) => { let h = 0; for (const c of String(name)) h = (h * 31 + c.codePointAt(0)) >>> 0; return AVATARS[h % AVATARS.length]; };
 export const LIMITS = { name: 60, groupName: 30, phone: 24, email: 120, people: 5000, groups: 30, perPerson: 5 };
 
 const clean = (s, max) => String(s ?? '').replace(/[\u0000-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '').trim().slice(0, max);
@@ -25,7 +28,7 @@ export function sanitizePerson(raw, groupIds) {
     id: clean(raw.id, 80) || newId('p'), name,
     phones: (Array.isArray(raw.phones) ? raw.phones : []).map(cleanPhone).filter(Boolean).slice(0, LIMITS.perPerson),
     emails: (Array.isArray(raw.emails) ? raw.emails : []).map(cleanEmail).filter(Boolean).slice(0, LIMITS.perPerson),
-    avatar: AVATAR_IDS.includes(raw.avatar) ? raw.avatar : 'adult-neutral',
+    avatar: AVATAR_IDS.includes(raw.avatar) ? raw.avatar : defaultAvatar(name),
     contactKey: clean(raw.contactKey, 200),   // device contact lookup key (photo comes from the contact when present)
     group: groupIds.includes(raw.group) ? raw.group : groupIds[0],
     drive: raw.drive === true,     // shown on the driving-mode screen

@@ -3,7 +3,7 @@ import { h, openDialog } from '../util.js';
 import { t } from '../i18n.js';
 import { icon } from '../icons.js';
 import { avatarImg } from './avatar.js';
-import { AVATAR_IDS, GROUP_COLORS, availableActions, addPerson, updatePerson, removePerson, movePerson, addGroup, updateGroup, deleteGroup, moveGroup } from '../model.js';
+import { PICKER_IDS, GROUP_COLORS, defaultAvatar, availableActions, addPerson, updatePerson, removePerson, movePerson, addGroup, updateGroup, deleteGroup, moveGroup } from '../model.js';
 import { update } from '../store.js';
 
 const groupName = (g) => g.name;
@@ -17,9 +17,9 @@ export function personForm(state, person, defaults = {}) {
     const email = h('input', { type: 'email', maxlength: 120, dir: 'ltr', autocomplete: 'off', value: person?.emails[0] ?? '' });
     const group = h('select', {}, state.groups.map((g) => h('option', { value: g.id }, groupName(g))));
     group.value = person?.group ?? defaults.group ?? state.groups[0].id;
-    let avatar = person?.avatar ?? 'adult-neutral';
+    let avatar = person?.avatar ?? null;   // null = automatic (stable by name)
     const grid = h('div', { class: 'avatar-grid', role: 'radiogroup', 'aria-label': t('avatar') });
-    for (const id of AVATAR_IDS) {
+    for (const id of PICKER_IDS) {
       const r = h('button', { type: 'button', class: 'avatar-opt', role: 'radio', 'aria-checked': String(id === avatar), 'aria-label': id.replaceAll('-', ' ') }, avatarImg(id));
       r.addEventListener('click', () => { avatar = id; for (const o of grid.children) o.setAttribute('aria-checked', String(o === r)); });
       grid.append(r);
@@ -30,7 +30,7 @@ export function personForm(state, person, defaults = {}) {
       h('div', { class: 'row-end' }, button(t('cancel'), close, 'btn ghost'), h('button', { type: 'submit', class: 'btn primary' }, t('save'))));
     form.addEventListener('submit', (e) => {
       e.preventDefault(); if (!name.value.trim()) { err.textContent = t('needName'); name.focus(); return; }
-      const data = { name: name.value, phones: phone.value ? [phone.value] : [], emails: email.value ? [email.value] : [], group: group.value, avatar };
+      const data = { name: name.value, phones: phone.value ? [phone.value] : [], emails: email.value ? [email.value] : [], group: group.value, avatar: avatar ?? person?.avatar };
       update((s) => (person ? updatePerson(s, person.id, { ...data, phones: merge(person.phones, data.phones), emails: merge(person.emails, data.emails) }) : addPerson(s, data)));
       close();
     });

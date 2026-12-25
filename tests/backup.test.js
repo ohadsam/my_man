@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { exportBackup, importBackup, mergeStates } from '../web/js/backup.js';
 import * as M from '../web/js/model.js';
+import { AVATARS } from '../web/js/avatarList.js';
 
 let s = M.emptyState(); s = M.addPerson(s, { name: 'משה כהן', phones: ['050-123 4567'], group: 'g-family', action: 'sms', avatar: 'cat' });
 s = M.addPerson(s, { name: 'Dana', emails: ['d@x.io'], group: 'g-work' });
@@ -21,7 +22,7 @@ test('wrong password, damaged or foreign text are rejected with a clear reason',
 test('import sanitises hostile content', async () => {
   const evil = { groups: [{ id: 'x', name: 'G' }], people: [{ id: 'p', name: '<b>x</b>', avatar: '../../x', phones: ['abc'] }] };
   const out = await importBackup(await exportBackup(evil, 'secret1', FAST), 'secret1');
-  assert.equal(out.people[0].avatar, 'adult-neutral'); assert.deepEqual(out.people[0].phones, []);
+  assert.ok(AVATARS.includes(out.people[0].avatar)); assert.deepEqual(out.people[0].phones, []);
 });
 test('merge keeps current data, adds only new people/groups, remaps groups', () => {
   let cur = M.emptyState(); cur = M.addPerson(cur, { name: 'Moshe', phones: ['0501234567'], group: 'g-family' });

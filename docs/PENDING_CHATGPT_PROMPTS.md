@@ -3,3 +3,4 @@
 |---|---|---|
 | Full myMan kit: logo, adaptive icon, splash, share card, avatars (20 + fallbacks + badges), idle/happy animations, backgrounds, driving scene, empty states, onboarding, 48 icons | prompt ready: `docs/prompts/MYMAN_DESIGN_PROMPT.md` (owner runs stage by stage in ChatGPT) | placeholders (plain tokens/initials) are used until delivered |
 | Avatars V2: richer illustrated cast (24 characters, 4 worlds), 12-frame idle/happy/tap sprite loops, layered cut-out kit, effects, profile frames | prompt ready: `docs/prompts/MYMAN_AVATARS_V2_PROMPT.md` (the V1 avatars in 0.2.0 are placeholders) | nothing - V1 avatars are used meanwhile |
+| Avatars V2 delivery | 24 static avatars integrated in 0.8.1; animations (36 strips), layers, effects, rings, pick-me received in pieces - integration pending until all 26 packs are here | animated avatars in driving mode / selection |

@@ -30,7 +30,7 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   if (!(await page.getByRole('alert').textContent()).includes(L.needName)) fail(at('name validation'));
   await axe('add dialog'); await noScroll('add dialog'); await shot('2-add');
   const addP = async (name, phone) => { if (!(await page.locator('dialog[open]').count())) await page.getByRole('button', { name: L.add }).click(); await page.locator('dialog input[type=text]').fill(name); await page.locator('dialog input[type=tel]').fill(phone); await page.getByRole('button', { name: L.save }).click(); };
-  await page.locator('dialog button[aria-label="adult curls"]').click(); await addP(lang === 'he' ? 'משה כהן' : 'Moshe Cohen', '050-123 4567');
+  await page.locator('dialog button[role=radio]:nth-of-type(5)').click(); await addP(lang === 'he' ? 'משה כהן' : 'Moshe Cohen', '050-123 4567');
   await addP('Dana', '054 987 6543'); await addP('Avi', '052 111 2222');
   if ((await names()).length !== 3) fail(at(`3 people, got ${await names()}`));
   await axe('list'); await noScroll('list'); await shot('3-list');

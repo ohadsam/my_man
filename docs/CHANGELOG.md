@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.1
+- New avatars: the 24 illustrated characters (everyday people, fantasy, cosmic and tech, animals) replace the first simple set in the picker. People without a chosen avatar get one automatically (always the same for the same name). The old simple avatars stay valid so nothing saved breaks.
+
 ## 0.8.0
 - Updates from inside the app: a daily automatic check (can be switched off in Settings) and a "Check for update" button; when a newer version exists a banner offers "Download and install". The file comes only from this app's GitHub releases, is verified against its published SHA-256 and is installed by Android's installer over the existing app (your data stays).
 - New permissions, used only for this: Internet and "install apps". The app screens themselves still cannot load anything from the network.

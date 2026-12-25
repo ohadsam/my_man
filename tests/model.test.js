@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as M from '../web/js/model.js';
+import { AVATARS } from '../web/js/avatarList.js';
 
 const base = () => M.emptyState();
 const add = (s, name, extra = {}) => M.addPerson(s, { name, phones: ['050-123 4567'], group: 'g-family', ...extra });
@@ -17,7 +18,7 @@ test('sanitize strips control/bidi chars, bad avatar/group/action, duplicate ids
   assert.equal(s.groups.length, 1); assert.equal(s.groups[0].name, 'G'); assert.equal(s.groups[0].color, 'coral');
   assert.equal(s.people.length, 1); const p = s.people[0];
   assert.equal(p.name, 'Moshe'); assert.deepEqual(p.phones, ['0501234567']); assert.deepEqual(p.emails, ['a@b.co']);
-  assert.equal(p.avatar, 'adult-neutral'); assert.equal(p.group, 'a'); assert.equal(p.action, 'email');
+  assert.ok(AVATARS.includes(p.avatar)); assert.equal(p.group, 'a'); assert.equal(p.action, 'email');
 });
 test('default action falls back to something the person can actually do', () => {
   let s = M.addPerson(base(), { name: 'Dana', emails: ['d@x.io'], action: 'call' });
@@ -59,4 +60,9 @@ test('driving-mode flag: defaults off, only literal true turns it on, survives u
   s = M.updatePerson(s, s.people[0].id, { drive: true }); assert.equal(s.people[0].drive, true);
   s = M.updatePerson(s, s.people[0].id, { name: 'A2' }); assert.equal(s.people[0].drive, true);
   assert.equal(M.sanitize({ groups: [{ id: 'g', name: 'G' }], people: [{ id: 'p', name: 'X', drive: 'yes' }] }).people[0].drive, false);
+});
+test('default avatar is stable per name and legacy ids stay valid', () => {
+  assert.equal(M.defaultAvatar('Dana'), M.defaultAvatar('Dana')); assert.ok(M.AVATAR_IDS.includes('adult-neutral'));
+  let s = M.addPerson(base(), { name: 'Dana', phones: ['0501112222'], avatar: 'adult-neutral' }); assert.equal(s.people[0].avatar, 'adult-neutral');
+  s = M.addPerson(s, { name: 'Dana2', phones: ['0501112223'] }); assert.ok(AVATARS.includes(s.people[1].avatar));
 });
