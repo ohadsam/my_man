@@ -9,7 +9,7 @@ Status: [ ] planned · [~] in progress · [x] done · [!] limited (see note)
 - [~] R4 (illustrated cast, rings, effects, widget looks done; phone check pending) Very beautiful, very easy management; consistent design language.
 - [~] R5 (default per person + links done; WhatsApp call/video open the chat; widget pending) Per-person quick actions: call, WhatsApp chat/call/video, SMS, e-mail; per-person default + alternatives.
 - [~] R6 (language, animation switch, widget manager, indicators, permissions screen done; in-app global search and app-wide colours/backgrounds still to do) In-app: management, settings, global search, views, colours, backgrounds.
-- [~] R7 (encrypted store, INTERNET only for updates, strict link allow-list done; biometric lock pending; encrypted export done (R11)) High security/privacy (INTERNET only for updates permission by default, encrypted store, optional biometric lock).
+- [~] R7 (encrypted store, INTERNET only for updates, strict link allow-list done; app lock with the phone's own unlock done in 0.12.0 (phone check pending); encrypted export done (R11)) High security/privacy (INTERNET only for updates permission by default, encrypted store, optional biometric lock).
 - [x] R8 (done) GitHub Actions build (web checks, Kotlin tests, lint, signed APK, GitHub Release); repo ohadsam/my_man.
 - [x] R9 (done) release-checklist + app-development skills copied and specialised (.claude/skills).
 

@@ -10,6 +10,15 @@ export function permRow(name, why, granted, action) {
     granted ? h('span', { class: 'ok' }, t('permOn')) : action ?? h('span', { class: 'hint-s' }, t('permOff')));
 }
 
+/** App lock row: only offered when the phone itself has a screen lock; turning it on asks for that unlock once. */
+function lockRow() {
+  const l = native.lockStatus();
+  if (!l.available) return permRow(t('lockName'), t('lockNone'), false);
+  const row = permRow(t('lockName'), t('lockWhy'), l.enabled, button(t('lockTurnOn'), 'btn', () => native.setLock(true)));
+  if (l.enabled) row.append(button(t('lockTurnOff'), 'btn', () => { native.setLock(false); row.replaceWith(lockRow()); }));
+  return row;
+}
+
 export function openPermissions() {
   return openDialog(t('permissions'), (close) => {
     const root = h('div', { class: 'menu' }); const off = native ? onNativeEvent((n) => { if (n === 'resume' || n === 'permissions') draw(); }) : () => {};
@@ -20,6 +29,7 @@ export function openPermissions() {
           permRow(t('permCallLog'), t('permCallLogWhy'), p.callLog, button(t('permAllow'), 'btn', () => native.requestCallLog())),
           permRow(t('permNotif'), t('permNotifWhy'), p.notifications, button(t('permOpen'), 'btn', () => native.openNotificationAccess())),
           permRow(t('permInstall'), t('permInstallWhy'), p.install, h('span', { class: 'hint-s' }, t('permAskLater'))),
+          lockRow(),
           permRow(t('permInternet'), t('permInternetWhy'), true)] : null,
         h('div', { class: 'row-end' }, button(t('close'), 'btn', close)));
     };

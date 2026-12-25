@@ -119,6 +119,7 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
       setIndicatorSettings: (j) => { sessionStorage.setItem('mock.ind', j); return true; },
       indicators: () => { const st = JSON.parse(sessionStorage.getItem('mock.state') || '{"people":[]}'); return JSON.stringify(st.people[0] ? { [st.people[0].id]: { calls: 2, sms: 1, wa: 3 } } : {}); },
       clearIndicators: () => {}, requestCallLog: () => { window.__callLogAsked = true; }, openNotificationAccess: () => { window.__notifOpened = true; },
+      lockStatus: () => JSON.stringify({ available: true, enabled: !!window.__lockOn }), setLock: (on) => { window.__lockOn = on; window.__lockCalls = (window.__lockCalls || 0) + 1; return true; },
       permissions: () => JSON.stringify({ contacts: true, callLog: false, notifications: false, install: false }),
       pendingWidget: () => -1, canPinWidget: () => true, pinWidget: () => { window.__pinned = true; },
       widgets: () => JSON.stringify([{ id: 41, theme: 'dark', size: 'compact', pinned: '', title: '', mode: 'tabs' }, { id: 42, theme: 'auto', size: 'comfortable', pinned: '', title: 'Fam', mode: 'folders' }]),
@@ -173,7 +174,9 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   await axe('list with indicators'); if (SHOTS) await page.screenshot({ path: `${SHOTS}/native-8b-indicators-list.png` });
   await page.locator('.person').first().getByRole('button', { name: /תפריט/ }).click(); await page.getByRole('switch', { name: 'להציג חיווי לאיש הזה' }).click();
   if ((await page.locator('.person .ind-line').count()) !== 0) fail('native: indicators hidden for this person');
-  await page.getByRole('button', { name: 'הגדרות', exact: true }).click(); await page.getByRole('button', { name: 'הרשאות', exact: true }).click(); await axe('permissions'); if (SHOTS) await page.screenshot({ path: `${SHOTS}/native-8c-permissions.png` });
+  await page.getByRole('button', { name: 'הגדרות', exact: true }).click(); await page.getByRole('button', { name: 'הרשאות', exact: true }).click(); await axe('permissions');
+  await page.getByRole('button', { name: 'הפעלה', exact: true }).click(); if (!(await page.evaluate(() => window.__lockOn))) fail('native: app lock turn-on asks the phone'); await page.evaluate(() => window.__myManEvent('permissions', null));
+  await page.getByRole('button', { name: 'כיבוי', exact: true }).click(); if (await page.evaluate(() => window.__lockOn)) fail('native: app lock turn-off'); await axe('permissions with lock'); if (SHOTS) await page.screenshot({ path: `${SHOTS}/native-8c-permissions.png` });
   await page.getByRole('button', { name: 'סגירה' }).last().click(); await page.keyboard.press('Escape');
   // driving mode: header button opens the native screen; the burger switch marks the person
   await page.getByRole('button', { name: 'מצב נהיגה' }).click(); if ((await page.evaluate(() => window.__driving)) !== 1) fail('native: driving button calls the bridge');

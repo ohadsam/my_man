@@ -30,3 +30,6 @@ Two parts, one APK, package `com.ohadsam.myman` .
 
 ### D22 Country code and merge (0.12.0)
 `state.settings.region` (sanitised to 1-4 digits, default 972) is the only app-wide setting kept in the state. Kotlin reads it in `StateParser` into each `Person.region` (so widget, search and driving all use the same `ActionLinks.uriFor`), mirrored by `sanitizeRegion`/`cleanRegion` (tests on both sides). Backup merge keeps local settings and adds designs by name.
+
+### D23 App lock
+No extra library: `KeyguardManager.createConfirmDeviceCredentialIntent` shows the system's own unlock (biometric or PIN/pattern, whatever the phone offers). `AppLock` keeps `enabled` in SharedPreferences `security`; `LockPolicy.mustAsk` (pure, tested) decides: first open, or away > 30 s. A full-screen native cover sits over the WebView until `RESULT_OK`; `FLAG_SECURE` hides screenshots and the recents picture while the lock is on. Turning it ON requires one successful unlock (proves the person can). Known limits: the widget, search and driving activities are deliberately not locked (hands-free use); the state file is protected by the Keystore, not by this lock; if the phone's screen lock is removed the app lock silently does nothing.

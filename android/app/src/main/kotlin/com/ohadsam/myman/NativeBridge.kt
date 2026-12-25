@@ -126,6 +126,17 @@ class NativeBridge(private val activity: MainActivity, private val web: WebView)
     @JavascriptInterface fun openNotificationAccess() { activity.runOnUiThread { activity.startActivity(Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
     fun onCallLogResult() { MyManWidget.refreshAll(activity); web.post { web.evaluateJavascript("window.__myManEvent&&window.__myManEvent('permissions',null)", null) } }
 
+    // ---- app lock (the phone's own unlock) ----
+    /** {available: the phone has a secure screen lock, enabled}. */
+    @JavascriptInterface fun lockStatus(): String = JSONObject().put("available", activity.lock.deviceSecure).put("enabled", activity.lock.enabled).toString()
+    /** Turning it ON first proves the person can unlock (system confirm screen); turning it OFF is immediate. */
+    @JavascriptInterface fun setLock(on: Boolean): Boolean {
+        if (!on) { activity.lock.enabled = false; return true }
+        if (!activity.lock.deviceSecure) return false
+        activity.runOnUiThread { activity.lock.ask(MainActivity.REQ_LOCK_ENABLE) }; return true
+    }
+    fun onLockResult(ok: Boolean) { if (ok) { activity.lock.enabled = true; activity.lock.onUnlocked() }; web.post { web.evaluateJavascript("window.__myManEvent&&window.__myManEvent('permissions',null)", null) } }
+
     // ---- widget manager ----
     private fun widgetIds(): List<Int> = android.appwidget.AppWidgetManager.getInstance(activity)
         .getAppWidgetIds(android.content.ComponentName(activity, MyManWidget::class.java)).sorted()

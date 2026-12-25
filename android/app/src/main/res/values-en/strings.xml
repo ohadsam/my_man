@@ -27,4 +27,7 @@
     <string name="cd_drive">Driving mode</string>
     <string name="close">Close</string>
     <string name="cd_counts">%1$d missed calls, %2$d SMS, %3$d WhatsApp messages</string>
+    <string name="lock_title">myMan is locked</string>
+    <string name="lock_text">To open it, confirm with your phone\'s screen lock (fingerprint, face, PIN or pattern).</string>
+    <string name="lock_unlock">Unlock</string>
 </resources>

@@ -27,4 +27,7 @@
     <string name="cd_drive">מצב נהיגה</string>
     <string name="close">סגירה</string>
     <string name="cd_counts">%1$d שיחות שלא נענו, %2$d הודעות SMS, %3$d הודעות WhatsApp</string>
+    <string name="lock_title">myMan נעולה</string>
+    <string name="lock_text">לפתיחה, אשרו עם נעילת המסך של הטלפון (טביעת אצבע, פנים, קוד או תבנית).</string>
+    <string name="lock_unlock">פתיחה</string>
 </resources>
