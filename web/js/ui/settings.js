@@ -9,6 +9,7 @@ import { openGallery } from './gallery.js';
 import { openWidgetManager } from './widgets.js';
 import { openIndicators } from './indicators.js';
 import { openPermissions } from './permissions.js';
+import { openCars } from './cars.js';
 import { LANG, setLang } from '../i18n.js';
 import { getUpdate, onUpdate, checkNow, installNow } from '../updates.js';
 import { exportBackup, importBackup, mergeStates, MIN_PASSWORD } from '../backup.js';
@@ -66,7 +67,7 @@ export function settingsDialog() {
     return h('div', { class: 'menu' }, h('h2', {}, t('settings')),
       h('label', { class: 'field' }, t('language'), (() => { const sel = h('select', {}, h('option', { value: 'he' }, t('langHe')), h('option', { value: 'en' }, t('langEn'))); sel.value = LANG; sel.addEventListener('change', () => { setLang(sel.value); location.reload(); }); return sel; })()),
       h('label', { class: 'check-row' }, (() => { const c = h('input', { type: 'checkbox' }); c.checked = motionOn(); c.addEventListener('change', () => { setMotion(c.checked); location.reload(); }); return c; })(), h('span', {}, t('animations'))),
-      h('p', { class: 'hint-s' }, t('animationsHint')), btn(t('gallery'), 'btn', () => openGallery()), btn(t('wManager'), 'btn', () => openWidgetManager()), btn(t('indTitle'), 'btn', () => openIndicators()), btn(t('permissions'), 'btn', () => openPermissions()),
+      h('p', { class: 'hint-s' }, t('animationsHint')), btn(t('gallery'), 'btn', () => openGallery()), btn(t('wManager'), 'btn', () => openWidgetManager()), (native ? btn(t('carsTitle'), 'btn', () => openCars()) : null), btn(t('indTitle'), 'btn', () => openIndicators()), btn(t('permissions'), 'btn', () => openPermissions()),
       h('label', { class: 'field' }, h('span', {}, t('region')), (() => { const r = h('input', { type: 'text', inputmode: 'numeric', dir: 'ltr', maxlength: 4, autocomplete: 'off', value: getState().settings?.region ?? '972' });
         r.addEventListener('change', () => { update((s) => setRegion(s, r.value)); r.value = getState().settings.region; }); return r; })()), h('p', { class: 'hint-s' }, t('regionHint')),
       updates,

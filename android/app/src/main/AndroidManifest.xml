@@ -7,6 +7,9 @@
     <uses-permission android:name="android.permission.READ_CONTACTS"/>
     <!-- READ_CALL_LOG: optional, only when the person turns on "missed call" indicators and allows it. Counts only; see docs/ARCHITECTURE.md D21. -->
     <uses-permission android:name="android.permission.READ_CALL_LOG"/>
+    <!-- Cars (Bluetooth): BLUETOOTH_CONNECT lists paired devices and tells which one connected; POST_NOTIFICATIONS shows the "open driving mode" tap. Both asked only in Settings -> Cars. -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:allowBackup="false" android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <activity android:name=".MainActivity" android:exported="true">
@@ -19,6 +22,9 @@
         <receiver android:name=".MyManWidget" android:exported="true" android:label="@string/app_name">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info"/>
+        </receiver>
+        <receiver android:name=".CarReceiver" android:exported="true">
+            <intent-filter><action android:name="android.bluetooth.device.action.ACL_CONNECTED"/></intent-filter>
         </receiver>
         <receiver android:name=".InstallResultReceiver" android:exported="false"/>
         <!-- Notification access (special access the person grants in system settings): counts WhatsApp/SMS messages per person. Never reads message text. -->

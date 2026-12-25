@@ -30,4 +30,7 @@
     <string name="lock_title">myMan נעולה</string>
     <string name="lock_text">לפתיחה, אשרו עם נעילת המסך של הטלפון (טביעת אצבע, פנים, קוד או תבנית).</string>
     <string name="lock_unlock">פתיחה</string>
+    <string name="car_channel">מצב נהיגה ברכב</string>
+    <string name="car_notif_title">מחוברים לרכב</string>
+    <string name="car_notif_text">לחצו כדי לפתוח את מצב הנהיגה</string>
 </resources>

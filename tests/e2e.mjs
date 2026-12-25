@@ -53,7 +53,8 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   await axe('gallery'); await noScroll('gallery'); await shot('3b-gallery'); await page.locator('.gallery .row .btn').nth(0).click(); await page.getByRole('button', { name: L.close }).last().click();
   // country code setting persists (Settings -> WhatsApp country code)
   const reg = page.locator('dialog input[inputmode=numeric]'); if ((await reg.inputValue()) !== '972') fail(at('default country code is 972'));
-  await reg.fill('+44'); await reg.press('Tab'); await page.waitForFunction(() => JSON.parse(localStorage.getItem('myman.state') ?? localStorage.getItem(Object.keys(localStorage).find((k) => /state/.test(k))) ?? '{}').settings?.region === '44'); await page.reload(); await page.waitForSelector('.person'); await page.getByRole('button', { name: L.settings, exact: true }).click();
+  for (let i = 0; i < 5 && (await page.evaluate(() => JSON.parse(localStorage.getItem('myman.state.v1') ?? '{}').settings?.region)) !== '44'; i++) { await reg.fill('+44'); await reg.dispatchEvent('change'); await page.waitForTimeout(150); }
+  await page.reload(); await page.waitForSelector('.person'); await page.getByRole('button', { name: L.settings, exact: true }).click();
   { const v = await page.locator('dialog input[inputmode=numeric]').inputValue(); if (v !== '44') fail(at(`country code saved and sanitised (got ${v})`)); }
   // widget manager (browser demo): live preview follows the choices, a design can be saved and applied
   await page.getByRole('button', { name: L.wManager }).click(); await page.waitForSelector('.wprev');
@@ -126,6 +127,8 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
       setIndicatorSettings: (j) => { sessionStorage.setItem('mock.ind', j); return true; },
       indicators: () => { const st = JSON.parse(sessionStorage.getItem('mock.state') || '{"people":[]}'); return JSON.stringify(st.people[0] ? { [st.people[0].id]: { calls: 2, sms: 1, wa: 3 } } : {}); },
       clearIndicators: () => {}, requestCallLog: () => { window.__callLogAsked = true; }, openNotificationAccess: () => { window.__notifOpened = true; },
+      carStatus: () => JSON.stringify({ granted: !!window.__carPerm, devices: [{ a: 'AA:BB:CC:DD:EE:FF', n: 'Mazda' }, { a: '11:22:33:44:55:66', n: 'Headphones' }], cars: window.__cars || [] }),
+      setCars: (j) => { window.__cars = JSON.parse(j); return true; }, requestCarPermissions: () => { window.__carPerm = true; },
       lockStatus: () => JSON.stringify({ available: true, enabled: !!window.__lockOn }), setLock: (on) => { window.__lockOn = on; window.__lockCalls = (window.__lockCalls || 0) + 1; return true; },
       permissions: () => JSON.stringify({ contacts: true, callLog: false, notifications: false, install: false }),
       pendingWidget: () => -1, canPinWidget: () => true, pinWidget: () => { window.__pinned = true; },
@@ -182,6 +185,11 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   await page.locator('.person').first().getByRole('button', { name: /תפריט/ }).click(); await page.getByRole('switch', { name: 'להציג חיווי לאיש הזה' }).click();
   if ((await page.locator('.person .ind-line').count()) !== 0) fail('native: indicators hidden for this person');
   await page.getByRole('button', { name: 'הגדרות', exact: true }).click(); await page.getByRole('button', { name: 'הרשאות', exact: true }).click(); await axe('permissions');
+  await page.getByRole('button', { name: 'סגירה' }).last().click();
+  await page.getByRole('button', { name: /הרכבים שלי/ }).click(); const carDlg = page.locator('dialog[open]').last(); await carDlg.getByRole('button', { name: 'לאפשר' }).click(); await page.evaluate(() => window.__myManEvent('permissions', null));
+  await axe('cars'); await carDlg.getByLabel('Mazda').check(); if ((await page.evaluate(() => JSON.stringify(window.__cars))) !== '[{"a":"AA:BB:CC:DD:EE:FF","n":"Mazda"}]') fail('native: choosing a car saves it');
+  await carDlg.getByLabel('Mazda').uncheck(); if ((await page.evaluate(() => window.__cars.length)) !== 0) fail('native: unchoosing a car'); await page.getByRole('button', { name: 'סגירה' }).last().click();
+  await page.getByRole('button', { name: 'הרשאות', exact: true }).click();
   await page.getByRole('button', { name: 'הפעלה', exact: true }).click(); if (!(await page.evaluate(() => window.__lockOn))) fail('native: app lock turn-on asks the phone'); await page.evaluate(() => window.__myManEvent('permissions', null));
   await page.getByRole('button', { name: 'כיבוי', exact: true }).click(); if (await page.evaluate(() => window.__lockOn)) fail('native: app lock turn-off'); await axe('permissions with lock'); if (SHOTS) await page.screenshot({ path: `${SHOTS}/native-8c-permissions.png` });
   await page.getByRole('button', { name: 'סגירה' }).last().click(); await page.keyboard.press('Escape');

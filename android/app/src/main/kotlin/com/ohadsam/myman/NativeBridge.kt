@@ -5,6 +5,7 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.provider.ContactsContract
 import android.util.Base64
 import android.webkit.JavascriptInterface
@@ -126,6 +127,26 @@ class NativeBridge(private val activity: MainActivity, private val web: WebView)
     @JavascriptInterface fun openNotificationAccess() { activity.runOnUiThread { activity.startActivity(Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
     fun onCallLogResult() { MyManWidget.refreshAll(activity); web.post { web.evaluateJavascript("window.__myManEvent&&window.__myManEvent('permissions',null)", null) } }
 
+    // ---- cars (Bluetooth) ----
+    private fun btGranted() = Build.VERSION.SDK_INT < 31 || activity.checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED
+    /** {granted, devices:[{a,n}] paired devices, cars:[{a,n}] chosen}. */
+    @JavascriptInterface fun carStatus(): String {
+        val o = JSONObject().put("granted", btGranted()); val devices = JSONArray()
+        if (btGranted()) try {
+            @Suppress("DEPRECATION") val adapter = android.bluetooth.BluetoothAdapter.getDefaultAdapter()
+            adapter?.bondedDevices?.take(50)?.forEach { devices.put(JSONObject().put("a", it.address).put("n", CarLogic.cleanName(it.name))) }
+        } catch (e: SecurityException) { }
+        return o.put("devices", devices).put("cars", JSONArray(CarLogic.toJson(Cars.load(activity)))).toString()
+    }
+    @JavascriptInterface fun setCars(json: String): Boolean {
+        if (json.length > 2000) return false
+        Cars.save(activity, CarLogic.parse(json)); return true
+    }
+    @JavascriptInterface fun requestCarPermissions() {
+        val need = ArrayList<String>(); if (Build.VERSION.SDK_INT >= 31) need.add(Manifest.permission.BLUETOOTH_CONNECT); if (Build.VERSION.SDK_INT >= 33) need.add(Manifest.permission.POST_NOTIFICATIONS)
+        if (need.isNotEmpty()) activity.runOnUiThread { activity.requestPermissions(need.toTypedArray(), REQ_CAR) }
+    }
+
     // ---- app lock (the phone's own unlock) ----
     /** {available: the phone has a secure screen lock, enabled}. */
     @JavascriptInterface fun lockStatus(): String = JSONObject().put("available", activity.lock.deviceSecure).put("enabled", activity.lock.enabled).toString()
@@ -229,6 +250,7 @@ class NativeBridge(private val activity: MainActivity, private val web: WebView)
     companion object {
         const val REQ_CONTACTS = 7
         const val REQ_CALLLOG = 8
+        const val REQ_CAR = 9
         private const val MAX_STATE = 2_000_000
         private const val MAX_SHARE = 400_000
         private const val MAX_RESULTS = 30

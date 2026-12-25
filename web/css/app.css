@@ -78,3 +78,4 @@ h3 { margin:8px 0 0; font-size:1.05rem; } .hint-s { margin:0; color:var(--muted)
 [data-theme=dark] .perm-row .ok { color:#6fdca0; }
 .find { inline-size:100%; min-block-size:44px; margin-block:6px; padding:0 14px; border:1px solid var(--line); border-radius:22px; background:var(--card); color:var(--ink); font:inherit; }
 .searching .handle { display:none; }
+.car-row { display:flex; align-items:center; gap:12px; min-block-size:48px; } .car-row input { inline-size:24px; block-size:24px; }

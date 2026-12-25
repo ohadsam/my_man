@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased (next: 0.13.0)
+- My cars (Settings -> My cars): tick which paired Bluetooth devices are your cars (up to 10, e.g. one per car). When the phone connects to one, a notification appears; one tap opens driving mode. Android does not let an app open a screen by itself from the background, so it is a tap, not automatic. Asks for Bluetooth and notification permission only there. The list is per phone and not part of the backup.
+
 ## 0.12.0
 - WhatsApp country code is now a setting (Settings -> "Country code for WhatsApp", default 972): a number starting with 0 gets it, a number starting with + is never changed. Works in the app, widget, search and driving mode.
 - Restoring a backup with "add to what is there" now also brings saved widget designs (names that already exist are kept as they are); your own settings stay.
