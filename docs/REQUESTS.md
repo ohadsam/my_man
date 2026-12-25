@@ -15,11 +15,12 @@ Status: [ ] planned · [~] in progress · [x] done · [!] limited (see note)
 
 ## Added in message 2
 - [~] R10 (0.10.0 built, phone check pending) Multiple widgets, each with its own design (7 looks, row size, one group, title); manager + saved designs. Not done: free colour picker, background image.
+- [~] R25 (0.13.0, phone check pending) Permissions: one screen listing every capability's permission with Allow + a direct link to change it in the phone settings, and a warning on the main screen when an enabled feature lacks its permission.
 - [x] R24 (this release, phone check pending) WhatsApp country code configurable (default +972).
 - [~] R11 (encrypted backup + restore + merge + share done in 0.5.0; saved widget designs are part of it (0.10.0); live per-widget settings are not (ids differ per phone)) Export / import, share, and device-to-device migration of contacts, favourites, settings, widgets.
 - [x] R12 Several favourite groups: tabs in the app, and tabs or collapsible folders in the widget (code-verified, phone check pending). (family, friends, work...), navigable: tabs inside widget or collapse/expand (group-by).
 - [~] R13 (0.6.0: header search button + voice + command parser he/en; phone check pending, in-app global search still to do) Search in widget: typed or voice; "call Moshe" understood and executed from favourites.
-- [~] R14 (0.7.0 built; 0.13.0 adds per-car Bluetooth choice -> notification -> one tap; fully automatic start is blocked by Android 10+; phone check pending) Driving mode: large, minimal, voice-first.
+- [~] R14 (0.7.0 built; 0.13.0: several cars with name/icon/device, saved + editable + in the backup, background watcher like findMyCar -> notification -> one tap; fully automatic start is blocked by Android 10+; phone check pending) Driving mode: large, minimal, voice-first.
 - [~] R15 (0.8.0 built; first real update can only be proven when a newer release exists; phone check pending) Auto update check + download/install updates from our GitHub releases.
 - [x] R16 (done, updated every release) Published in the store OS APPs & Downs (catalog entry, kept current each release).
 - [!] R17 Truecaller integration - no public API: see ARCHITECTURE decision D5.

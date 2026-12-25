@@ -1,27 +1,22 @@
 package com.ohadsam.myman
 
-import org.json.JSONArray
-import org.json.JSONObject
-
-/** Which Bluetooth devices count as "my car". Pure (JVM-testable): address validation, cap, JSON round trip. */
+/** Which Bluetooth device means "I am in this car". Pure (JVM-testable). */
 object CarLogic {
-    const val MAX = 10
+    const val QUIET_MS = 120_000L          // the same car never notifies twice within 2 minutes (Bluetooth links flap)
     private val MAC = Regex("^([0-9A-F]{2}:){5}[0-9A-F]{2}$")
-    data class Car(val address: String, val name: String)
+    data class Car(val id: String, val name: String, val icon: String, val address: String, val device: String, val notify: Boolean)
 
-    fun normAddress(a: String?): String? = a?.trim()?.uppercase()?.takeIf { MAC.matches(it) }
-    fun cleanName(n: String?): String = (n ?: "").filter { !it.isISOControl() }.trim().take(40)
+    fun normAddress(a: String?): String = a?.trim()?.uppercase()?.takeIf { MAC.matches(it) } ?: ""
 
-    /** Keeps valid, distinct cars only (at most [MAX]). */
-    fun sanitize(input: List<Car>): List<Car> {
-        val seen = HashSet<String>(); val out = ArrayList<Car>()
-        for (c in input) { val a = normAddress(c.address) ?: continue; if (out.size >= MAX || !seen.add(a)) continue; out.add(Car(a, cleanName(c.name))) }
-        return out
+    /** The car a connected device belongs to: by address, else (no address saved, e.g. after a restore on a new phone) by device name. */
+    fun match(cars: List<Car>, address: String?, deviceName: String?): Car? {
+        val a = normAddress(address); val n = (deviceName ?: "").trim()
+        return cars.firstOrNull { it.address.isNotEmpty() && it.address == a }
+            ?: cars.firstOrNull { it.address.isEmpty() && it.device.isNotEmpty() && it.device == n }
     }
-    fun isCar(cars: List<Car>, address: String?): Boolean { val a = normAddress(address) ?: return false; return cars.any { it.address == a } }
 
-    fun parse(json: String?): List<Car> = try {
-        val arr = JSONArray(json ?: "[]"); sanitize((0 until arr.length()).mapNotNull { arr.optJSONObject(it) }.map { Car(it.optString("a"), it.optString("n")) })
-    } catch (e: Exception) { emptyList() }
-    fun toJson(cars: List<Car>): String = JSONArray(sanitize(cars).map { JSONObject().put("a", it.address).put("n", it.name) }).toString()
+    fun shouldNotify(car: Car, lastMs: Long, now: Long) = car.notify && (lastMs == 0L || now - lastMs >= QUIET_MS)
+
+    /** Cars that have a linked device: the watcher runs only when there is at least one. */
+    fun watched(cars: List<Car>) = cars.filter { it.address.isNotEmpty() || it.device.isNotEmpty() }
 }

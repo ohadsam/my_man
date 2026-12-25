@@ -21,7 +21,7 @@ class NativeBridge(private val activity: MainActivity, private val web: WebView)
 
     @JavascriptInterface fun saveState(json: String): Boolean {
         if (json.length > MAX_STATE) return false
-        return try { store.save(json); MyManWidget.refreshAll(activity); true } catch (e: Exception) { false }
+        return try { store.save(json); MyManWidget.refreshAll(activity); CarWatch.sync(activity); true } catch (e: Exception) { false }
     }
 
     /** Opens dialer/SMS/e-mail/WhatsApp chat. Never places a call by itself (tel: only opens the dialer). */
@@ -120,32 +120,53 @@ class NativeBridge(private val activity: MainActivity, private val web: WebView)
         return o.toString()
     }
     @JavascriptInterface fun clearIndicators() { Indicators.clear(activity); MyManWidget.refreshAll(activity) }
-    /** Which permissions are granted: the settings screen lists them all. */
-    @JavascriptInterface fun permissions(): String = JSONObject().put("contacts", activity.checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED)
-        .put("callLog", Indicators.hasCallLog(activity)).put("notifications", Indicators.hasNotificationAccess(activity)).put("install", activity.packageManager.canRequestPackageInstalls()).toString()
+    /** Which permissions are granted: contacts, callLog, notifications (listener access), install (unknown apps), bluetooth, postNotifications, battery (free to run in the background) and carWatch (the car watcher is running). */
+    @JavascriptInterface fun permissions(): String {
+        fun granted(p: String) = activity.checkSelfPermission(p) == PackageManager.PERMISSION_GRANTED
+        val pm = activity.getSystemService(android.content.Context.POWER_SERVICE) as android.os.PowerManager
+        return JSONObject().put("contacts", granted(Manifest.permission.READ_CONTACTS)).put("callLog", Indicators.hasCallLog(activity)).put("notifications", Indicators.hasNotificationAccess(activity))
+            .put("install", activity.packageManager.canRequestPackageInstalls()).put("bluetooth", btGranted())
+            .put("postNotifications", Build.VERSION.SDK_INT < 33 || granted(Manifest.permission.POST_NOTIFICATIONS))
+            .put("battery", pm.isIgnoringBatteryOptimizations(activity.packageName)).put("carWatch", CarWatch.running(activity)).toString()
+    }
     @JavascriptInterface fun requestCallLog() { activity.runOnUiThread { activity.requestPermissions(arrayOf(Manifest.permission.READ_CALL_LOG), REQ_CALLLOG) } }
     @JavascriptInterface fun openNotificationAccess() { activity.runOnUiThread { activity.startActivity(Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
     fun onCallLogResult() { MyManWidget.refreshAll(activity); web.post { web.evaluateJavascript("window.__myManEvent&&window.__myManEvent('permissions',null)", null) } }
 
-    // ---- cars (Bluetooth) ----
-    private fun btGranted() = Build.VERSION.SDK_INT < 31 || activity.checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED
-    /** {granted, devices:[{a,n}] paired devices, cars:[{a,n}] chosen}. */
-    @JavascriptInterface fun carStatus(): String {
-        val o = JSONObject().put("granted", btGranted()); val devices = JSONArray()
+    // ---- cars (Bluetooth): the cars themselves live in the saved state; this lists the phone's paired devices and keeps the watcher in step ----
+    private fun btGranted() = CarWatch.btGranted(activity)
+    /** {granted, devices:[{a,n}]} - the paired Bluetooth devices to link a car to. */
+    @JavascriptInterface fun pairedDevices(): String {
+        val devices = JSONArray()
         if (btGranted()) try {
             @Suppress("DEPRECATION") val adapter = android.bluetooth.BluetoothAdapter.getDefaultAdapter()
-            adapter?.bondedDevices?.take(50)?.forEach { devices.put(JSONObject().put("a", it.address).put("n", CarLogic.cleanName(it.name))) }
+            adapter?.bondedDevices?.take(50)?.forEach { devices.put(JSONObject().put("a", it.address).put("n", it.name.orEmpty().filter { c -> !c.isISOControl() }.take(40))) }
         } catch (e: SecurityException) { }
-        return o.put("devices", devices).put("cars", JSONArray(CarLogic.toJson(Cars.load(activity)))).toString()
+        return JSONObject().put("granted", btGranted()).put("devices", devices).toString()
     }
-    @JavascriptInterface fun setCars(json: String): Boolean {
-        if (json.length > 2000) return false
-        Cars.save(activity, CarLogic.parse(json)); return true
+
+    // ---- permissions: one place that asks for, and sends the person to change, every permission ----
+    /** Runtime permissions the web UI may ask for, by short name. Anything else is refused. */
+    private fun runtimePerm(name: String): List<String>? = when (name) {
+        "contacts" -> listOf(Manifest.permission.READ_CONTACTS)
+        "callLog" -> listOf(Manifest.permission.READ_CALL_LOG)
+        "bluetooth" -> if (Build.VERSION.SDK_INT >= 31) listOf(Manifest.permission.BLUETOOTH_CONNECT) else emptyList()
+        "notifications" -> if (Build.VERSION.SDK_INT >= 33) listOf(Manifest.permission.POST_NOTIFICATIONS) else emptyList()
+        else -> null
     }
-    @JavascriptInterface fun requestCarPermissions() {
-        val need = ArrayList<String>(); if (Build.VERSION.SDK_INT >= 31) need.add(Manifest.permission.BLUETOOTH_CONNECT); if (Build.VERSION.SDK_INT >= 33) need.add(Manifest.permission.POST_NOTIFICATIONS)
-        if (need.isNotEmpty()) activity.runOnUiThread { activity.requestPermissions(need.toTypedArray(), REQ_CAR) }
+    /** Shows the system dialog; after "don't ask again" Android shows nothing, so the screen also offers the app's settings page. */
+    @JavascriptInterface fun requestPermission(name: String): Boolean {
+        val list = runtimePerm(name) ?: return false
+        if (list.isNotEmpty()) activity.runOnUiThread { activity.requestPermissions(list.toTypedArray(), REQ_PERM) }
+        return true
     }
+    private fun open(intent: Intent): Boolean = try { activity.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); true } catch (e: Exception) { false }
+    private fun appUri() = Uri.parse("package:" + activity.packageName)
+    /** The system page of this app (Permissions, Notifications, Battery...): where any permission can be changed. */
+    @JavascriptInterface fun openAppSettings(): Boolean = open(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, appUri()))
+    @JavascriptInterface fun openInstallSettings(): Boolean = open(Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, appUri()))
+    @JavascriptInterface fun openBatterySettings(): Boolean = open(Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+    @JavascriptInterface fun openNotificationSettings(): Boolean = open(Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, activity.packageName))
 
     // ---- app lock (the phone's own unlock) ----
     /** {available: the phone has a secure screen lock, enabled}. */
@@ -250,7 +271,7 @@ class NativeBridge(private val activity: MainActivity, private val web: WebView)
     companion object {
         const val REQ_CONTACTS = 7
         const val REQ_CALLLOG = 8
-        const val REQ_CAR = 9
+        const val REQ_PERM = 9
         private const val MAX_STATE = 2_000_000
         private const val MAX_SHARE = 400_000
         private const val MAX_RESULTS = 30

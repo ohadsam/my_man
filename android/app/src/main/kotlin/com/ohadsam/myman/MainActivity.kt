@@ -54,7 +54,7 @@ class MainActivity : Activity() {
         web.loadUrl("https://appassets.androidplatform.net/index.html")
     }
 
-    override fun onResume() { super.onResume(); syncSecureFlag(); if (lock.mustAsk()) showCover(); bridge?.onResume() }
+    override fun onResume() { super.onResume(); syncSecureFlag(); CarWatch.sync(this); if (lock.mustAsk()) showCover(); bridge?.onResume() }
     /** While the lock is on, the recent-apps picture and screenshots show nothing of the app. */
     private fun syncSecureFlag() { if (lock.enabled && lock.deviceSecure) window.setFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE, android.view.WindowManager.LayoutParams.FLAG_SECURE) else window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE) }
     override fun onStop() { super.onStop(); lock.onLeave() }
@@ -80,7 +80,7 @@ class MainActivity : Activity() {
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode == NativeBridge.REQ_CALLLOG || requestCode == NativeBridge.REQ_CAR) bridge?.onCallLogResult()
+        if (requestCode == NativeBridge.REQ_CALLLOG || requestCode == NativeBridge.REQ_PERM) { bridge?.onCallLogResult(); CarWatch.sync(this) }
         if (requestCode == NativeBridge.REQ_CONTACTS) bridge?.onPermissionResult(grantResults.firstOrNull() == android.content.pm.PackageManager.PERMISSION_GRANTED)
     }
 

@@ -1,5 +1,5 @@
 // Home screen: group tabs, the people list (drag handle + burger per person), add-person and group buttons.
-import { h, setChildren } from '../util.js';
+import { h, setChildren, button as btn } from '../util.js';
 import { t } from '../i18n.js';
 import { icon } from '../icons.js';
 import { getState, update, subscribe } from '../store.js';
@@ -7,7 +7,8 @@ import { peopleIn, movePerson, search } from '../model.js';
 import { personAvatar } from './avatar.js';
 import { contactPicker } from './contacts.js';
 import { settingsDialog } from './settings.js';
-import { native } from '../native.js';
+import { native, onNativeEvent } from '../native.js';
+import { openPermissions, missingNow } from './permissions.js';
 import { run } from '../actions.js';
 import { getUpdate, onUpdate, installNow } from '../updates.js';
 import { burst } from '../motion.js';
@@ -36,6 +37,8 @@ export function renderHome(root) {
     add.addEventListener('click', () => personForm(getState(), null, { group: active }));
     const fromContacts = native ? h('button', { type: 'button', class: 'btn' }, h('span', {}, t('fromContacts'))) : null;
     fromContacts?.addEventListener('click', () => contactPicker(getState(), active));
+    const gaps = native ? missingNow() : [];
+    const permBanner = gaps.length ? h('div', { class: 'banner warn', role: 'status' }, h('span', {}, t('permBanner')), btn(t('permBannerGo'), 'btn primary', openPermissions)) : null;
     const ul = h('div', { class: 'panel', id: 'panel', role: 'tabpanel', 'aria-labelledby': 'tab-' + active }, h('ul', { class: query ? 'people searching' : 'people' }, list.map((p) => row(p, list))));
     const box = s.people.length >= 4 ? h('input', { type: 'search', class: 'find', value: query, placeholder: t('findPeople'), 'aria-label': t('findPeople'), autocomplete: 'off', maxlength: 40 }) : null;
     box?.addEventListener('input', () => {                       // update only the list so the keyboard stays open
@@ -47,7 +50,7 @@ export function renderHome(root) {
     const hint = h('p', { class: 'hint', role: 'status' }, query && !list.length ? t('noResults') : ''); hint.hidden = !hint.textContent;
     setChildren(root, h('main', { class: 'home' },
       h('header', { class: 'top' }, h('h1', {}, t('appName')), h('div', { class: 'row-end' }, fromContacts, add, drive, cog)),
-      box, tabbar,
+      permBanner, box, tabbar,
       getUpdate().state === 'available' ? h('div', { class: 'banner', role: 'status' }, h('span', {}, `${t('updateBanner')} (${getUpdate().version})`), (() => { const b = h('button', { type: 'button', class: 'btn primary' }, t('installUpdate')); b.addEventListener('click', installNow); return b; })()) : null,
       s.people.length === 0 ? h('p', { class: 'hint' }, t('empty')) : !query && list.length === 0 ? h('p', { class: 'hint' }, t('emptyGroup')) : null, hint, ul));
   };
@@ -75,7 +78,7 @@ export function renderHome(root) {
   };
   let belled = false;
   const ring = () => { const b = root.querySelector('.banner'); if (b && !belled) { belled = true; burst('bell-ring', b.querySelector('span') ?? b, 110); } };
-  subscribe(draw); onUpdate(() => { draw(); ring(); }); onIndicators(draw); draw(); ring();
+  subscribe(draw); onNativeEvent((n) => { if ((n === 'resume' || n === 'permissions') && root.isConnected) draw(); }); onUpdate(() => { draw(); ring(); }); onIndicators(draw); draw(); ring();
 }
 
 /** Pointer-based drag: over a row = reorder before/after it; over a tab = move to that group (end). */

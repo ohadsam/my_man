@@ -127,10 +127,10 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
       setIndicatorSettings: (j) => { sessionStorage.setItem('mock.ind', j); return true; },
       indicators: () => { const st = JSON.parse(sessionStorage.getItem('mock.state') || '{"people":[]}'); return JSON.stringify(st.people[0] ? { [st.people[0].id]: { calls: 2, sms: 1, wa: 3 } } : {}); },
       clearIndicators: () => {}, requestCallLog: () => { window.__callLogAsked = true; }, openNotificationAccess: () => { window.__notifOpened = true; },
-      carStatus: () => JSON.stringify({ granted: !!window.__carPerm, devices: [{ a: 'AA:BB:CC:DD:EE:FF', n: 'Mazda' }, { a: '11:22:33:44:55:66', n: 'Headphones' }], cars: window.__cars || [] }),
-      setCars: (j) => { window.__cars = JSON.parse(j); return true; }, requestCarPermissions: () => { window.__carPerm = true; },
+      pairedDevices: () => JSON.stringify({ granted: !!(window.__perm || {}).bluetooth, devices: (window.__perm || {}).bluetooth ? [{ a: 'AA:BB:CC:DD:EE:FF', n: 'Mazda BT' }, { a: '11:22:33:44:55:66', n: 'Headphones' }] : [] }),
+      requestPermission: (n) => { window.__asked = [...(window.__asked || []), n]; window.__perm = { ...(window.__perm || {}), [n]: true }; return true; }, openAppSettings: () => { window.__phoneSettings = [...(window.__phoneSettings || []), 'app']; return true; }, openBatterySettings: () => { window.__phoneSettings = [...(window.__phoneSettings || []), 'battery']; return true; }, openNotificationSettings: () => true, openInstallSettings: () => true,
       lockStatus: () => JSON.stringify({ available: true, enabled: !!window.__lockOn }), setLock: (on) => { window.__lockOn = on; window.__lockCalls = (window.__lockCalls || 0) + 1; return true; },
-      permissions: () => JSON.stringify({ contacts: true, callLog: false, notifications: false, install: false }),
+      permissions: () => JSON.stringify({ contacts: true, callLog: false, notifications: false, install: false, bluetooth: !!(window.__perm || {}).bluetooth, postNotifications: !!(window.__perm || {}).notifications, battery: false, carWatch: false }),
       pendingWidget: () => -1, canPinWidget: () => true, pinWidget: () => { window.__pinned = true; },
       widgets: () => JSON.stringify([{ id: 41, theme: 'dark', size: 'compact', pinned: '', title: '', mode: 'tabs' }, { id: 42, theme: 'auto', size: 'comfortable', pinned: '', title: 'Fam', mode: 'folders' }]),
       saveWidget: (id, cfg) => { (window.__saved = window.__saved || []).push([id, cfg]); return true; },
@@ -185,10 +185,24 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   await page.locator('.person').first().getByRole('button', { name: /תפריט/ }).click(); await page.getByRole('switch', { name: 'להציג חיווי לאיש הזה' }).click();
   if ((await page.locator('.person .ind-line').count()) !== 0) fail('native: indicators hidden for this person');
   await page.getByRole('button', { name: 'הגדרות', exact: true }).click(); await page.getByRole('button', { name: 'הרשאות', exact: true }).click(); await axe('permissions');
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/native-8b-permissions.png` });
+  const permDlg = page.locator('dialog[open]').last(); const brow = permDlg.locator('.perm-row', { hasText: 'בלוטות׳' });
+  await brow.getByRole('button', { name: 'לאפשר' }).click(); if (!(await page.evaluate(() => (window.__asked || []).includes('bluetooth')))) fail('native: permissions screen asks for Bluetooth');
+  await brow.getByRole('button', { name: 'שינוי בהגדרות' }).click(); await permDlg.getByRole('button', { name: /פתיחת הגדרות האפליקציה/ }).click(); await permDlg.locator('.perm-row', { hasText: 'ריצה ברקע' }).getByRole('button', { name: 'שינוי בהגדרות' }).click();
+  if ((await page.evaluate(() => (window.__phoneSettings || []).join())) !== 'app,app,battery') fail('native: every permission has a direct link to the phone settings: ' + await page.evaluate(() => (window.__phoneSettings || []).join()));
   await page.getByRole('button', { name: 'סגירה' }).last().click();
-  await page.getByRole('button', { name: /הרכבים שלי/ }).click(); const carDlg = page.locator('dialog[open]').last(); await carDlg.getByRole('button', { name: 'לאפשר' }).click(); await page.evaluate(() => window.__myManEvent('permissions', null));
-  await axe('cars'); await carDlg.getByLabel('Mazda').check(); if ((await page.evaluate(() => JSON.stringify(window.__cars))) !== '[{"a":"AA:BB:CC:DD:EE:FF","n":"Mazda"}]') fail('native: choosing a car saves it');
-  await carDlg.getByLabel('Mazda').uncheck(); if ((await page.evaluate(() => window.__cars.length)) !== 0) fail('native: unchoosing a car'); await page.getByRole('button', { name: 'סגירה' }).last().click();
+  // cars: add (name, icon, device), see the missing-permission banner, edit, delete
+  await page.getByRole('button', { name: /הרכבים שלי/ }).click(); const carsDlg = page.locator('dialog[open]').last(); await carsDlg.getByRole('button', { name: 'הוספת רכב' }).click(); const form = page.locator('dialog[open]').last();
+  await axe('car form'); if (SHOTS) await page.screenshot({ path: `${SHOTS}/native-8e-carform.png` }); await form.getByRole('button', { name: 'שמירה' }).click(); if (!(await form.getByRole('alert').textContent()).includes('כתבו שם')) fail('native: car needs a name');
+  await form.locator('input[type=text]').fill('Mazda'); await form.getByRole('radio', { name: '🚙' }).click(); await form.locator('select').selectOption({ label: 'Mazda BT' }); await form.getByRole('button', { name: 'שמירה' }).click();
+  const carsSaved = await page.evaluate(() => JSON.parse(sessionStorage.getItem('mock.state')).cars); if (carsSaved.length !== 1 || carsSaved[0].name !== 'Mazda' || carsSaved[0].icon !== '🚙' || carsSaved[0].device.a !== 'AA:BB:CC:DD:EE:FF' || carsSaved[0].notify !== true) fail('native: car saved with device: ' + JSON.stringify(carsSaved));
+  await axe('cars list'); if (SHOTS) await page.screenshot({ path: `${SHOTS}/native-8d-cars.png` }); await carsDlg.getByRole('button', { name: /Mazda/ }).click(); const form2 = page.locator('dialog[open]').last(); await form2.locator('input[type=text]').fill('Mazda 3'); await form2.getByLabel('להציע מצב נהיגה').uncheck(); await form2.getByRole('button', { name: 'שמירה' }).click();
+  const edited = await page.evaluate(() => JSON.parse(sessionStorage.getItem('mock.state')).cars); if (edited.length !== 1 || edited[0].name !== 'Mazda 3' || edited[0].notify !== false || edited[0].id !== carsSaved[0].id) fail('native: editing a car keeps its id and saves changes');
+  await page.getByRole('button', { name: 'סגירה' }).last().click(); await page.getByRole('button', { name: 'סגירה' }).last().click();
+  if (!(await page.getByText('חסרות הרשאות לתכונות שהפעלתם').first().isVisible())) fail('native: banner when a car needs a missing permission');
+  await page.getByRole('button', { name: 'הגדרות', exact: true }).click(); await page.getByRole('button', { name: /הרכבים שלי/ }).click(); await page.locator('dialog[open]').last().getByRole('button', { name: /Mazda 3/ }).click();
+  await page.locator('dialog[open]').last().getByRole('button', { name: 'מחיקת הרכב' }).click(); if ((await page.evaluate(() => JSON.parse(sessionStorage.getItem('mock.state')).cars.length)) !== 0) fail('native: delete car');
+  await page.getByRole('button', { name: 'סגירה' }).last().click();
   await page.getByRole('button', { name: 'הרשאות', exact: true }).click();
   await page.getByRole('button', { name: 'הפעלה', exact: true }).click(); if (!(await page.evaluate(() => window.__lockOn))) fail('native: app lock turn-on asks the phone'); await page.evaluate(() => window.__myManEvent('permissions', null));
   await page.getByRole('button', { name: 'כיבוי', exact: true }).click(); if (await page.evaluate(() => window.__lockOn)) fail('native: app lock turn-off'); await axe('permissions with lock'); if (SHOTS) await page.screenshot({ path: `${SHOTS}/native-8c-permissions.png` });

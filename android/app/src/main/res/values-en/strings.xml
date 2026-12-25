@@ -31,6 +31,8 @@
     <string name="lock_text">To open it, confirm with your phone\'s screen lock (fingerprint, face, PIN or pattern).</string>
     <string name="lock_unlock">Unlock</string>
     <string name="car_channel">Driving mode in the car</string>
-    <string name="car_notif_title">Connected to your car</string>
+    <string name="car_notif_title">Connected: %1$s</string>
     <string name="car_notif_text">Tap to open driving mode</string>
+    <string name="car_watch_channel">Watching for your car</string>
+    <string name="car_watch_title">MyMan is waiting for your car</string>
 </resources>

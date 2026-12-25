@@ -1,6 +1,7 @@
 // Pure data model for people + groups: sanitising on read and immutable operations. No DOM, no storage.
 import { AVATARS, LEGACY, FALLBACKS } from './avatarList.js';
 import { RINGS } from './artList.js';
+import { sanitizeCar, MAX_CARS } from './cars.js';
 import { WIDGET_THEME_IDS, WIDGET_SIZES, WIDGET_MODES, MAX_WIDGET_TITLE, MAX_DESIGNS } from './widgetThemes.js';
 
 export const ACTIONS = ['call', 'whatsapp', 'whatsappCall', 'whatsappVideo', 'sms', 'email'];
@@ -11,7 +12,7 @@ export const PICKER_IDS = [...AVATARS, ...FALLBACKS];            // what the ava
 export const defaultAvatar = (name) => { let h = 0; for (const c of String(name)) h = (h * 31 + c.codePointAt(0)) >>> 0; return AVATARS[h % AVATARS.length]; };
 export const LIMITS = { name: 60, groupName: 30, phone: 24, email: 120, people: 5000, groups: 30, perPerson: 5 };
 
-const clean = (s, max) => String(s ?? '').replace(/[\u0000-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '').trim().slice(0, max);
+export const clean = (s, max) => String(s ?? '').replace(/[\u0000-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '').trim().slice(0, max);
 const cleanPhone = (s) => clean(s, LIMITS.phone).replace(/[^\d+*#]/g, '');
 const cleanEmail = (s) => { const e = clean(s, LIMITS.email); return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? e : ''; };
 export const newId = (p) => p + '-' + (globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2) + Date.now().toString(36));
@@ -47,7 +48,7 @@ export function sanitizeGroup(raw) {
 }
 
 export function emptyState(names = { family: 'Family', friends: 'Friends', work: 'Work' }) {
-  return { v: 1, groups: [{ id: 'g-family', name: names.family, color: 'coral' }, { id: 'g-friends', name: names.friends, color: 'violet' }, { id: 'g-work', name: names.work, color: 'teal' }], people: [], designs: [], settings: { region: DEFAULT_REGION } };
+  return { v: 1, groups: [{ id: 'g-family', name: names.family, color: 'coral' }, { id: 'g-friends', name: names.friends, color: 'violet' }, { id: 'g-work', name: names.work, color: 'teal' }], people: [], designs: [], cars: [], settings: { region: DEFAULT_REGION } };
 }
 /** Country code (1-4 digits, no leading 0) that gets put in front of numbers starting with a single 0 when building WhatsApp links. */
 export const DEFAULT_REGION = '972';
@@ -72,7 +73,9 @@ export function sanitize(raw, fallbackNames) {
   for (const r of (Array.isArray(raw.people) ? raw.people : []).slice(0, LIMITS.people)) { const p = sanitizePerson(r, ids); if (p && !pids.has(p.id)) { pids.add(p.id); people.push(p); } }
   const dseen = new Set(); const designs = [];
   for (const r of (Array.isArray(raw.designs) ? raw.designs : []).slice(0, MAX_DESIGNS)) { const d = sanitizeDesign(r, ids); if (d && !dseen.has(d.id)) { dseen.add(d.id); designs.push(d); } }
-  return { v: 1, groups, people, designs, settings: { region: sanitizeRegion(raw.settings?.region) } };
+  const cseen = new Set(); const cars = [];
+  for (const r of (Array.isArray(raw.cars) ? raw.cars : []).slice(0, MAX_CARS)) { const c = sanitizeCar(r); if (c && !cseen.has(c.id)) { cseen.add(c.id); cars.push(c); } }
+  return { v: 1, groups, people, designs, cars, settings: { region: sanitizeRegion(raw.settings?.region) } };
 }
 
 // ---- operations (all return a NEW state) ----
