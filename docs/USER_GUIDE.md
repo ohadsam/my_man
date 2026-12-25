@@ -10,3 +10,5 @@
 - **Search / voice in the widget:** tap the magnifier in the widget header, then type or press Speak and say e.g. "call Moshe", "whatsapp Dana", "שלח הודעה לדנה". If one person clearly matches, the action runs; otherwise tap the right row. Without an action word, the person's default action is used.
 - **Driving mode:** tap the car button (app header or widget header) or long-press the app icon -> Driving mode. Tap the big microphone and say "call Moshe", or tap a big person button. Choose who appears: person's menu -> "Show in driving mode".
 - **Updates:** Settings -> Updates shows your version, a switch for the daily automatic check and a "Check for update" button. If a newer version exists, tap "Download and install" (the first time Android asks you to allow installs from myMan), then confirm on the screen that opens.
+- **Characters and rings:** when adding or editing a person, tap a character to see it move (tap the big picture to poke it), and pick a profile ring under it. Settings -> "Characters and animations gallery" shows everything; the switch there turns animation off.
+- **Language:** Settings -> Language (Hebrew is the default).

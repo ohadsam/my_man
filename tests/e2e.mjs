@@ -7,12 +7,13 @@ const server = await serve('web', 8099);
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const AXE = readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
 let bad = 0; const fail = (m) => { console.error('✖', m); bad++; };
-const T = { he: { add: 'הוספת איש', save: 'שמירה', groups: 'קבוצות', family: 'משפחה', friends: 'חברים', work: 'עבודה', menu: 'תפריט', close: 'סגירה', needName: 'כתבו שם', newGroup: 'קבוצה חדשה', remove: 'הסרה', del: 'מחיקת הקבוצה' },
-            en: { add: 'Add person', save: 'Save', groups: 'Groups', family: 'Family', friends: 'Friends', work: 'Work', menu: 'Menu', close: 'Close', needName: 'Enter a name', newGroup: 'New group', remove: 'Remove', del: 'Delete group' } };
+const T = { he: { add: 'הוספת איש', save: 'שמירה', groups: 'קבוצות', family: 'משפחה', friends: 'חברים', work: 'עבודה', menu: 'תפריט', settings: 'הגדרות', gallery: 'גלריית דמויות ואנימציות', close: 'סגירה', needName: 'כתבו שם', newGroup: 'קבוצה חדשה', remove: 'הסרה', del: 'מחיקת הקבוצה' },
+            en: { add: 'Add person', save: 'Save', groups: 'Groups', family: 'Family', friends: 'Friends', work: 'Work', menu: 'Menu', settings: 'Settings', gallery: 'Characters and animations gallery', close: 'Close', needName: 'Enter a name', newGroup: 'New group', remove: 'Remove', del: 'Delete group' } };
 
 for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   const L = T[lang]; const at = (m) => `${lang}/${theme}: ${m}`;
   const ctx = await browser.newContext({ locale: lang, colorScheme: theme, viewport: { width: 320, height: 640 } });
+  if (lang === 'en') await ctx.addInitScript(() => localStorage.setItem('myman.lang', 'en'));
   const page = await ctx.newPage(); const errs = [];
   page.on('console', (m) => m.type() === 'error' && errs.push(m.text())); page.on('pageerror', (e) => errs.push(String(e)));
   const shot = async (n) => { if (SHOTS) await page.screenshot({ path: `${SHOTS}/${lang}-${n}.png` }); };
@@ -30,10 +31,19 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   if (!(await page.getByRole('alert').textContent()).includes(L.needName)) fail(at('name validation'));
   await axe('add dialog'); await noScroll('add dialog'); await shot('2-add');
   const addP = async (name, phone) => { if (!(await page.locator('dialog[open]').count())) await page.getByRole('button', { name: L.add }).click(); await page.locator('dialog input[type=text]').fill(name); await page.locator('dialog input[type=tel]').fill(phone); await page.getByRole('button', { name: L.save }).click(); };
-  await page.locator('dialog button[role=radio]:nth-of-type(5)').click(); await addP(lang === 'he' ? 'משה כהן' : 'Moshe Cohen', '050-123 4567');
+  await page.locator('dialog .avatar-grid button').first().click(); await page.locator('dialog .ring-grid button').nth(2).click(); await addP(lang === 'he' ? 'משה כהן' : 'Moshe Cohen', '050-123 4567');
   await addP('Dana', '054 987 6543'); await addP('Avi', '052 111 2222');
   if ((await names()).length !== 3) fail(at(`3 people, got ${await names()}`));
   await axe('list'); await noScroll('list'); await shot('3-list');
+  // art: animated character (frames really advance), profile ring, motion switch, gallery
+  await page.waitForSelector('.person .sprite'); const pos = () => page.evaluate(() => document.querySelector('.person .sprite').style.backgroundPositionX);
+  const seen = new Set(); for (let i = 0; i < 12; i++) { seen.add(await pos()); await page.waitForTimeout(150); } if (seen.size < 3) fail(at(`idle animation does not advance (${[...seen]})`));
+  if ((await page.locator('.person .av.ringed .ring').count()) !== 1) fail(at('profile ring shown once'));
+  await page.evaluate(() => localStorage.setItem('myman.anim', '0')); await page.reload(); await page.waitForSelector('.person');
+  if ((await page.locator('.person .sprite').count()) !== 0) fail(at('motion switch off = still avatars'));
+  await page.evaluate(() => localStorage.removeItem('myman.anim')); await page.reload(); await page.waitForSelector('.person .sprite');
+  await page.getByRole('button', { name: L.settings, exact: true }).click(); await page.getByRole('button', { name: L.gallery }).click(); await page.waitForSelector('.gallery .sprite');
+  await axe('gallery'); await noScroll('gallery'); await shot('3b-gallery'); await page.locator('.gallery .row .btn').nth(0).click(); await page.getByRole('button', { name: L.close }).last().click(); await page.keyboard.press('Escape');
 
   // burger: change default action, then move to another group
   await page.locator('.person').first().getByRole('button', { name: new RegExp(L.menu) }).click();
@@ -130,6 +140,10 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   if (!(await page.locator('.person .chip-btn').textContent()).includes('SMS')) fail('native: resume re-reads state changed by the widget');
   if (errs.length) fail(`native: console errors ${errs}`);
   await ctx.close();
+}
+{ // default language is Hebrew even on an English phone; English only when chosen in Settings
+  const c = await browser.newContext({ locale: 'en-US', viewport: { width: 360, height: 640 } }); const pg = await c.newPage(); await pg.goto('http://localhost:8099/'); await pg.waitForSelector('h1');
+  if ((await pg.evaluate(() => [document.documentElement.lang, document.documentElement.dir].join())) !== 'he,rtl') fail('default language is Hebrew/RTL on an English-locale phone'); await c.close();
 }
 await browser.close(); server.close();
 console.log(bad ? `${bad} e2e problem(s)` : 'e2e ok'); process.exit(bad ? 1 : 0);

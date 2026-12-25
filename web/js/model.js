@@ -1,5 +1,6 @@
 // Pure data model for people + groups: sanitising on read and immutable operations. No DOM, no storage.
 import { AVATARS, LEGACY, FALLBACKS } from './avatarList.js';
+import { RINGS } from './artList.js';
 
 export const ACTIONS = ['call', 'whatsapp', 'whatsappCall', 'whatsappVideo', 'sms', 'email'];
 export const GROUP_COLORS = ['coral', 'violet', 'teal', 'amber', 'green', 'ink'];
@@ -28,6 +29,7 @@ export function sanitizePerson(raw, groupIds) {
     id: clean(raw.id, 80) || newId('p'), name,
     phones: (Array.isArray(raw.phones) ? raw.phones : []).map(cleanPhone).filter(Boolean).slice(0, LIMITS.perPerson),
     emails: (Array.isArray(raw.emails) ? raw.emails : []).map(cleanEmail).filter(Boolean).slice(0, LIMITS.perPerson),
+    ring: RINGS.includes(raw.ring) ? raw.ring : '',
     avatar: AVATAR_IDS.includes(raw.avatar) ? raw.avatar : defaultAvatar(name),
     contactKey: clean(raw.contactKey, 200),   // device contact lookup key (photo comes from the contact when present)
     group: groupIds.includes(raw.group) ? raw.group : groupIds[0],

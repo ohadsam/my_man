@@ -1,8 +1,10 @@
 // Dialogs: person form (add/edit), burger menu for one person, group manager.
-import { h, openDialog } from '../util.js';
+import { h, openDialog, setChildren } from '../util.js';
 import { t } from '../i18n.js';
 import { icon } from '../icons.js';
-import { avatarImg } from './avatar.js';
+import { avatarImg, personAvatar, ringImg } from './avatar.js';
+import { RINGS, ANIM } from '../artList.js';
+import { burst, themeEffect } from '../motion.js';
 import { PICKER_IDS, GROUP_COLORS, defaultAvatar, availableActions, addPerson, updatePerson, removePerson, movePerson, addGroup, updateGroup, deleteGroup, moveGroup } from '../model.js';
 import { update } from '../store.js';
 
@@ -18,21 +20,40 @@ export function personForm(state, person, defaults = {}) {
     const group = h('select', {}, state.groups.map((g) => h('option', { value: g.id }, groupName(g))));
     group.value = person?.group ?? defaults.group ?? state.groups[0].id;
     let avatar = person?.avatar ?? null;   // null = automatic (stable by name)
+    let ring = person?.ring ?? '';
+    const preview = h('div', { class: 'av-preview' });
+    const shown = () => ({ avatar: avatar ?? person?.avatar ?? defaultAvatar(name.value || '?'), ring, contactKey: '' });
+    const drawPreview = (state) => {
+      const av = personAvatar(shown()); av.setAttribute('role', 'button'); av.tabIndex = 0; av.setAttribute('aria-label', t('avatarPoke'));
+      const poke = () => { av.play('tap'); burst(themeEffect(shown().avatar), av); };
+      av.addEventListener('click', poke); av.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); poke(); } });
+      setChildren(preview, av); if (state) setTimeout(() => av.play(state), 60); return av;
+    };
+    drawPreview();
     const grid = h('div', { class: 'avatar-grid', role: 'radiogroup', 'aria-label': t('avatar') });
     for (const id of PICKER_IDS) {
       const r = h('button', { type: 'button', class: 'avatar-opt', role: 'radio', 'aria-checked': String(id === avatar), 'aria-label': id.replaceAll('-', ' ') }, avatarImg(id));
-      r.addEventListener('click', () => { avatar = id; for (const o of grid.children) o.setAttribute('aria-checked', String(o === r)); });
+      r.addEventListener('click', () => {
+        avatar = id; for (const o of grid.children) o.setAttribute('aria-checked', String(o === r));
+        const av = drawPreview(ANIM[id]?.pickme ? 'pickme' : ANIM[id] ? 'happy' : null); burst('sparkles', av);
+      });
       grid.append(r);
+    }
+    const ringGrid = h('div', { class: 'ring-grid', role: 'radiogroup', 'aria-label': t('ring') });
+    for (const id of ['', ...RINGS]) {
+      const r = h('button', { type: 'button', class: 'avatar-opt ring-opt', role: 'radio', 'aria-checked': String(id === ring), 'aria-label': id ? id.replaceAll('-', ' ') : t('noRing') }, id ? ringImg(id) : h('span', { class: 'ring-none' }, t('noRing')));
+      r.addEventListener('click', () => { ring = id; for (const o of ringGrid.children) o.setAttribute('aria-checked', String(o === r)); drawPreview(); });
+      ringGrid.append(r);
     }
     const err = h('p', { class: 'err', role: 'alert' });
     const form = h('form', { class: 'form' }, h('h2', {}, person ? t('edit') : t('add')),
-      field(t('name'), name), field(t('phone'), phone), field(t('email'), email), field(t('group'), group), h('p', { class: 'lbl' }, t('avatar')), grid, err,
+      field(t('name'), name), field(t('phone'), phone), field(t('email'), email), field(t('group'), group), h('p', { class: 'lbl' }, t('avatar')), preview, grid, h('p', { class: 'lbl' }, t('ring')), ringGrid, err,
       h('div', { class: 'row-end' }, button(t('cancel'), close, 'btn ghost'), h('button', { type: 'submit', class: 'btn primary' }, t('save'))));
     form.addEventListener('submit', (e) => {
       e.preventDefault(); if (!name.value.trim()) { err.textContent = t('needName'); name.focus(); return; }
-      const data = { name: name.value, phones: phone.value ? [phone.value] : [], emails: email.value ? [email.value] : [], group: group.value, avatar: avatar ?? person?.avatar };
+      const data = { name: name.value, phones: phone.value ? [phone.value] : [], emails: email.value ? [email.value] : [], group: group.value, avatar: avatar ?? person?.avatar, ring };
       update((s) => (person ? updatePerson(s, person.id, { ...data, phones: merge(person.phones, data.phones), emails: merge(person.emails, data.emails) }) : addPerson(s, data)));
-      close();
+      close(); if (!person) burst('confetti-burst');
     });
     queueMicrotask(() => name.focus()); return form;
   });
@@ -45,7 +66,7 @@ export function personMenu(state, person) {
     const acts = availableActions(person);
     const actionList = h('div', { class: 'choices', role: 'radiogroup', 'aria-label': t('defaultAction') }, acts.map((a) => {
       const b = h('button', { type: 'button', class: 'choice', role: 'radio', 'aria-checked': String(a === person.action) }, icon('check'), h('span', {}, t('a.' + a)));
-      b.addEventListener('click', () => { update((s) => updatePerson(s, person.id, { action: a })); close(); }); return b;
+      b.addEventListener('click', () => { update((s) => updatePerson(s, person.id, { action: a })); close(); if (a !== person.action) burst('heart-burst'); }); return b;
     }));
     const groups = h('div', { class: 'choices' }, state.groups.filter((g) => g.id !== person.group).map((g) => {
       const b = h('button', { type: 'button', class: 'choice' }, h('span', { class: `dot c-${g.color}` }), h('span', {}, groupName(g)));

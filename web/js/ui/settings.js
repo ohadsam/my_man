@@ -3,6 +3,9 @@ import { h, openDialog } from '../util.js';
 import { t } from '../i18n.js';
 import { native } from '../native.js';
 import { getState, setState } from '../store.js';
+import { motionOn, setMotion } from '../motion.js';
+import { openGallery } from './gallery.js';
+import { LANG, setLang } from '../i18n.js';
 import { getUpdate, onUpdate, checkNow, installNow } from '../updates.js';
 import { exportBackup, importBackup, mergeStates, MIN_PASSWORD } from '../backup.js';
 
@@ -57,7 +60,11 @@ export function settingsDialog() {
       updates = [h('h3', {}, t('updates')), h('p', { class: 'hint-s' }, `${t('curVersion')}: ${native.appVersion()}. ${t('updateNote')}`),
         h('label', { class: 'check-row' }, auto, h('span', {}, t('autoCheck'))), check, install, msg];
     }
-    return h('div', { class: 'menu' }, h('h2', {}, t('settings')), updates,
+    return h('div', { class: 'menu' }, h('h2', {}, t('settings')),
+      h('label', { class: 'field' }, t('language'), (() => { const sel = h('select', {}, h('option', { value: 'he' }, t('langHe')), h('option', { value: 'en' }, t('langEn'))); sel.value = LANG; sel.addEventListener('change', () => { setLang(sel.value); location.reload(); }); return sel; })()),
+      h('label', { class: 'check-row' }, (() => { const c = h('input', { type: 'checkbox' }); c.checked = motionOn(); c.addEventListener('change', () => { setMotion(c.checked); location.reload(); }); return c; })(), h('span', {}, t('animations'))),
+      h('p', { class: 'hint-s' }, t('animationsHint')), btn(t('gallery'), 'btn', () => openGallery()),
+      updates,
       h('h3', {}, t('backupTitle')), h('p', { class: 'hint-s' }, t('backupHelp')), pw, make, out, row,
       h('h3', {}, t('importTitle')), inText, inPw, mode, restore, status,
       h('div', { class: 'row-end' }, btn(t('close'), 'btn ghost', close)));

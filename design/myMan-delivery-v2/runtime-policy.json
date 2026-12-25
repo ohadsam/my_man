@@ -1,0 +1,169 @@
+{
+  "stage": 4,
+  "status": "registered facial-swap assets; not fully articulated or Android-tested",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "assetRoot": "stage4/<id>/",
+  "alphaAuthoritative": true,
+  "allReleaseTransforms": {
+    "headDeg": 0,
+    "leftArmDeg": 0,
+    "rightArmDeg": 0,
+    "optionalPartsDeg": 0
+  },
+  "states": {
+    "neutral": {},
+    "blink": {
+      "eyes": "eyes-closed"
+    },
+    "smile": {
+      "mouth": "mouth-open-smile"
+    },
+    "oh": {
+      "mouth": "mouth-oh",
+      "brows": "brows-raised"
+    }
+  },
+  "characters": {
+    "grandpa-guitar": {
+      "manifest": "stage4/grandpa-guitar/manifest.json",
+      "world": "everyday",
+      "layerCount": 13,
+      "anatomicalNA": [],
+      "experimentalEndpointDegreesAbs": {
+        "leftArmProp": 0,
+        "rightArm": 0
+      },
+      "notes": "Guitar two-hand contact; cardigan seams/holes; \u00b11\u00b0 strumming arm conditional only."
+    },
+    "teen-painter": {
+      "manifest": "stage4/teen-painter/manifest.json",
+      "world": "everyday",
+      "layerCount": 13,
+      "anatomicalNA": [],
+      "experimentalEndpointDegreesAbs": {
+        "leftArmProp": 0,
+        "rightArm": 0
+      },
+      "notes": "Hidden shoulders incomplete; sleeve/waist notches at \u00b110\u00b0, possible hair fringe."
+    },
+    "football-kid": {
+      "manifest": "stage4/football-kid/manifest.json",
+      "world": "everyday",
+      "layerCount": 13,
+      "anatomicalNA": [],
+      "experimentalEndpointDegreesAbs": {
+        "leftArmProp": 0,
+        "rightArm": 0
+      },
+      "notes": "Ball and strap contact break at \u00b110\u00b0; neutral only."
+    },
+    "young-wizard": {
+      "manifest": "stage4/young-wizard/manifest.json",
+      "world": "fantasy",
+      "layerCount": 14,
+      "anatomicalNA": [],
+      "experimentalEndpointDegreesAbs": {
+        "leftArmProp": 5,
+        "rightArm": 5
+      },
+      "notes": "Shoulder seams and book/finger collision at large angles."
+    },
+    "dragonfly-fairy": {
+      "manifest": "stage4/dragonfly-fairy/manifest.json",
+      "world": "fantasy",
+      "layerCount": 14,
+      "anatomicalNA": [],
+      "experimentalEndpointDegreesAbs": {
+        "leftArmProp": 3,
+        "rightArm": 3
+      },
+      "notes": "Four wings in one layer; sleeve/wing seams at larger angles."
+    },
+    "dragon-cub": {
+      "manifest": "stage4/dragon-cub/manifest.json",
+      "world": "fantasy",
+      "layerCount": 15,
+      "anatomicalNA": [],
+      "experimentalEndpointDegreesAbs": {
+        "leftArmProp": 5,
+        "rightArm": 5
+      },
+      "notes": "Tail/wings fixed; horn/fin occlusion approximated."
+    },
+    "flower-robot": {
+      "manifest": "stage4/flower-robot/manifest.json",
+      "world": "cosmic-tech",
+      "layerCount": 13,
+      "anatomicalNA": [],
+      "experimentalEndpointDegreesAbs": {
+        "leftArmProp": 10,
+        "rightArm": 10
+      },
+      "notes": "Slight arm silhouette/shading drift, LED glow reduced; shoulder overlaps at larger angles. Normalized manifest bounds."
+    },
+    "camera-alien": {
+      "manifest": "stage4/camera-alien/manifest.json",
+      "world": "cosmic-tech",
+      "layerCount": 13,
+      "anatomicalNA": [
+        "front-hair-hat"
+      ],
+      "experimentalEndpointDegreesAbs": {
+        "leftArmProp": 0,
+        "rightArm": 0
+      },
+      "notes": "Camera two-hand grip restricted; hat N/A. Five near-pure-magenta foreground pixels across two layers."
+    },
+    "backpack-inventor": {
+      "manifest": "stage4/backpack-inventor/manifest.json",
+      "world": "cosmic-tech",
+      "layerCount": 13,
+      "anatomicalNA": [],
+      "experimentalEndpointDegreesAbs": {
+        "leftArmProp": 0,
+        "rightArm": 0
+      },
+      "notes": "Mechanical bird two-hand contact fails at small angles; lock arms."
+    },
+    "barista-cat": {
+      "manifest": "stage4/barista-cat/manifest.json",
+      "world": "animals",
+      "layerCount": 14,
+      "anatomicalNA": [],
+      "experimentalEndpointDegreesAbs": {
+        "leftArmProp": 3,
+        "rightArm": 3
+      },
+      "notes": "Small seams at tail/shoulder, fur/whisker fringe possible."
+    },
+    "shell-otter": {
+      "manifest": "stage4/shell-otter/manifest.json",
+      "world": "animals",
+      "layerCount": 13,
+      "anatomicalNA": [],
+      "experimentalEndpointDegreesAbs": {
+        "leftArmProp": 3,
+        "rightArm": 5
+      },
+      "notes": "Shell/cheek contact constrains arm; reconstructed fur seam possible."
+    },
+    "golden-retriever": {
+      "manifest": "stage4/golden-retriever/manifest.json",
+      "world": "animals",
+      "layerCount": 14,
+      "anatomicalNA": [
+        "left-arm-prop"
+      ],
+      "experimentalEndpointDegreesAbs": {
+        "leftArmProp": 0,
+        "rightArm": 0
+      },
+      "notes": "Left arm N/A; ball in default mouth variant disappears on speech; no drop animation. Foreleg can protrude; lock.",
+      "speechClosedMouth": "mouth-closed",
+      "restMouth": "mouth-ball"
+    }
+  }
+}

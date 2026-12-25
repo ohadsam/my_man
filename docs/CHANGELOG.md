@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0
+- Hebrew is now the default language on every phone, English is one choice away in Settings (Language). The Android texts follow the same rule.
+- The full illustrated cast is alive: the 12 animated characters idle in the list and in the editor, tap the preview to see them react, and the editor plays a happy or "pick me" animation when you choose a character.
+- Profile rings: 8 frames (laurel, neon, vines, stars, clouds, circuit, pearls, watercolour) around any avatar or contact photo, in the app and in the widget.
+- Effects: confetti when you add someone, hearts when you change a default action, sparkles when you choose a character, a bell when an update is waiting, plus music notes, coffee steam and snowflakes in the gallery.
+- Settings: switch character animation off, and a gallery that shows every character, state, expression, effect and ring so the art can be checked on the phone.
+- Respects "reduce motion" and battery: nothing moves while the page is hidden or off-screen. The widget shows still characters (Android widgets cannot play animation reliably).
+
 ## 0.8.1
 - New avatars: the 24 illustrated characters (everyday people, fantasy, cosmic and tech, animals) replace the first simple set in the picker. People without a chosen avatar get one automatically (always the same for the same name). The old simple avatars stay valid so nothing saved breaks.
 

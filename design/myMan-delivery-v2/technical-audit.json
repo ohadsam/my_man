@@ -1,0 +1,4303 @@
+[
+  {
+    "id": "camera-alien",
+    "zip": "recovered/myMan-stage3-camera-alien.zip",
+    "originalCount": 27,
+    "originalSizes": {
+      "(1254, 1254)": 27
+    },
+    "uniqueOriginalFiles": 27,
+    "crossStateFirstEqual": true,
+    "states": [
+      {
+        "id": "camera-alien",
+        "state": "idle",
+        "frameCount": 12,
+        "durationMs": 1600,
+        "frameSize": 640,
+        "stripSize": [
+          7680,
+          640
+        ],
+        "stripBytes": 3047717,
+        "firstLastEqual": true,
+        "uniqueFrames": 11,
+        "bounds": [
+          [
+            128,
+            52,
+            511,
+            588
+          ],
+          [
+            128,
+            53,
+            511,
+            588
+          ],
+          [
+            128,
+            47,
+            511,
+            588
+          ],
+          [
+            129,
+            53,
+            511,
+            588
+          ],
+          [
+            128,
+            52,
+            511,
+            588
+          ],
+          [
+            128,
+            51,
+            511,
+            587
+          ],
+          [
+            128,
+            51,
+            511,
+            587
+          ],
+          [
+            128,
+            51,
+            511,
+            587
+          ],
+          [
+            128,
+            55,
+            511,
+            588
+          ],
+          [
+            128,
+            54,
+            511,
+            587
+          ],
+          [
+            128,
+            57,
+            511,
+            587
+          ],
+          [
+            128,
+            52,
+            511,
+            588
+          ]
+        ],
+        "baseRange": 1,
+        "centerRange": 0.5,
+        "nearMagentaRange": [
+          484,
+          530
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 19.33,
+        "maxDelta": 34.04,
+        "gif": [
+          {
+            "file": "camera-alien/camera-alien-idle-preview.gif",
+            "frames": 12,
+            "durationMs": 1600,
+            "size": [
+              320,
+              320
+            ],
+            "durationPerFrame": [
+              130,
+              130,
+              130,
+              130,
+              140,
+              140,
+              140,
+              130,
+              130,
+              140,
+              130,
+              130
+            ]
+          }
+        ]
+      },
+      {
+        "id": "camera-alien",
+        "state": "happy",
+        "frameCount": 12,
+        "durationMs": 1200,
+        "frameSize": 640,
+        "stripSize": [
+          7680,
+          640
+        ],
+        "stripBytes": 3118915,
+        "firstLastEqual": true,
+        "uniqueFrames": 11,
+        "bounds": [
+          [
+            128,
+            52,
+            511,
+            588
+          ],
+          [
+            130,
+            52,
+            511,
+            588
+          ],
+          [
+            126,
+            54,
+            513,
+            588
+          ],
+          [
+            124,
+            60,
+            516,
+            588
+          ],
+          [
+            121,
+            53,
+            519,
+            588
+          ],
+          [
+            121,
+            53,
+            519,
+            588
+          ],
+          [
+            120,
+            53,
+            518,
+            588
+          ],
+          [
+            122,
+            53,
+            518,
+            588
+          ],
+          [
+            128,
+            50,
+            511,
+            587
+          ],
+          [
+            128,
+            54,
+            511,
+            588
+          ],
+          [
+            128,
+            41,
+            511,
+            587
+          ],
+          [
+            128,
+            52,
+            511,
+            588
+          ]
+        ],
+        "baseRange": 1,
+        "centerRange": 1.5,
+        "nearMagentaRange": [
+          476,
+          517
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 32.52,
+        "maxDelta": 53.87,
+        "gif": [
+          {
+            "file": "camera-alien/camera-alien-happy-preview.gif",
+            "frames": 12,
+            "durationMs": 1200,
+            "size": [
+              320,
+              320
+            ],
+            "durationPerFrame": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ]
+          }
+        ]
+      },
+      {
+        "id": "camera-alien",
+        "state": "tap",
+        "frameCount": 8,
+        "durationMs": 700,
+        "frameSize": 640,
+        "stripSize": [
+          5120,
+          640
+        ],
+        "stripBytes": 1964209,
+        "firstLastEqual": true,
+        "uniqueFrames": 7,
+        "bounds": [
+          [
+            128,
+            52,
+            511,
+            588
+          ],
+          [
+            124,
+            73,
+            515,
+            588
+          ],
+          [
+            128,
+            58,
+            511,
+            587
+          ],
+          [
+            128,
+            43,
+            512,
+            588
+          ],
+          [
+            128,
+            49,
+            511,
+            588
+          ],
+          [
+            128,
+            55,
+            511,
+            588
+          ],
+          [
+            128,
+            51,
+            511,
+            587
+          ],
+          [
+            128,
+            52,
+            511,
+            588
+          ]
+        ],
+        "baseRange": 1,
+        "centerRange": 0.5,
+        "nearMagentaRange": [
+          440,
+          518
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 31.73,
+        "maxDelta": 51.82,
+        "gif": [
+          {
+            "file": "camera-alien/camera-alien-tap-preview.gif",
+            "frames": 8,
+            "durationMs": 700,
+            "size": [
+              320,
+              320
+            ],
+            "durationPerFrame": [
+              90,
+              80,
+              90,
+              90,
+              90,
+              90,
+              80,
+              90
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shell-otter",
+    "zip": "recovered/myMan-stage3-shell-otter.zip",
+    "originalCount": 27,
+    "originalSizes": {
+      "(1254, 1254)": 27
+    },
+    "uniqueOriginalFiles": 27,
+    "crossStateFirstEqual": true,
+    "states": [
+      {
+        "id": "shell-otter",
+        "state": "idle",
+        "frameCount": 12,
+        "durationMs": 1600,
+        "frameSize": 640,
+        "stripSize": [
+          7680,
+          640
+        ],
+        "stripBytes": 3442918,
+        "firstLastEqual": true,
+        "uniqueFrames": 11,
+        "bounds": [
+          [
+            128,
+            60,
+            502,
+            586
+          ],
+          [
+            128,
+            60,
+            502,
+            586
+          ],
+          [
+            128,
+            57,
+            503,
+            586
+          ],
+          [
+            128,
+            51,
+            502,
+            586
+          ],
+          [
+            128,
+            60,
+            502,
+            586
+          ],
+          [
+            128,
+            59,
+            502,
+            585
+          ],
+          [
+            128,
+            59,
+            502,
+            586
+          ],
+          [
+            128,
+            60,
+            502,
+            586
+          ],
+          [
+            128,
+            62,
+            501,
+            586
+          ],
+          [
+            129,
+            59,
+            501,
+            586
+          ],
+          [
+            128,
+            60,
+            502,
+            586
+          ],
+          [
+            128,
+            60,
+            502,
+            586
+          ]
+        ],
+        "baseRange": 1,
+        "centerRange": 1.0,
+        "nearMagentaRange": [
+          534,
+          644
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 15.83,
+        "maxDelta": 34.51,
+        "gif": [
+          {
+            "file": "previews/shell-otter-idle-preview.gif",
+            "frames": 12,
+            "durationMs": 1600,
+            "size": [
+              384,
+              384
+            ],
+            "durationPerFrame": [
+              130,
+              130,
+              140,
+              140,
+              130,
+              130,
+              130,
+              130,
+              140,
+              140,
+              130,
+              130
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shell-otter",
+        "state": "happy",
+        "frameCount": 12,
+        "durationMs": 1200,
+        "frameSize": 640,
+        "stripSize": [
+          7680,
+          640
+        ],
+        "stripBytes": 3474106,
+        "firstLastEqual": true,
+        "uniqueFrames": 11,
+        "bounds": [
+          [
+            128,
+            60,
+            502,
+            586
+          ],
+          [
+            130,
+            52,
+            502,
+            586
+          ],
+          [
+            143,
+            68,
+            491,
+            586
+          ],
+          [
+            128,
+            58,
+            506,
+            586
+          ],
+          [
+            128,
+            52,
+            497,
+            586
+          ],
+          [
+            127,
+            44,
+            493,
+            586
+          ],
+          [
+            129,
+            64,
+            511,
+            586
+          ],
+          [
+            130,
+            63,
+            507,
+            586
+          ],
+          [
+            129,
+            58,
+            500,
+            586
+          ],
+          [
+            130,
+            59,
+            494,
+            586
+          ],
+          [
+            128,
+            54,
+            495,
+            585
+          ],
+          [
+            128,
+            60,
+            502,
+            586
+          ]
+        ],
+        "baseRange": 1,
+        "centerRange": 10.0,
+        "nearMagentaRange": [
+          566,
+          676
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 27.02,
+        "maxDelta": 43.06,
+        "gif": [
+          {
+            "file": "previews/shell-otter-happy-preview.gif",
+            "frames": 12,
+            "durationMs": 1200,
+            "size": [
+              384,
+              384
+            ],
+            "durationPerFrame": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shell-otter",
+        "state": "tap",
+        "frameCount": 8,
+        "durationMs": 700,
+        "frameSize": 640,
+        "stripSize": [
+          5120,
+          640
+        ],
+        "stripBytes": 2226898,
+        "firstLastEqual": true,
+        "uniqueFrames": 7,
+        "bounds": [
+          [
+            128,
+            60,
+            502,
+            586
+          ],
+          [
+            133,
+            80,
+            496,
+            586
+          ],
+          [
+            129,
+            32,
+            502,
+            586
+          ],
+          [
+            111,
+            52,
+            512,
+            586
+          ],
+          [
+            128,
+            65,
+            510,
+            586
+          ],
+          [
+            128,
+            56,
+            502,
+            586
+          ],
+          [
+            128,
+            58,
+            502,
+            586
+          ],
+          [
+            128,
+            60,
+            502,
+            586
+          ]
+        ],
+        "baseRange": 0,
+        "centerRange": 7.5,
+        "nearMagentaRange": [
+          572,
+          662
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 29.22,
+        "maxDelta": 53.97,
+        "gif": [
+          {
+            "file": "previews/shell-otter-tap-preview.gif",
+            "frames": 8,
+            "durationMs": 700,
+            "size": [
+              384,
+              384
+            ],
+            "durationPerFrame": [
+              90,
+              90,
+              80,
+              90,
+              90,
+              90,
+              80,
+              90
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "teen-painter",
+    "zip": "recovered/myMan-stage3-teen-painter.zip",
+    "originalCount": 27,
+    "originalSizes": {
+      "(1254, 1254)": 27
+    },
+    "uniqueOriginalFiles": 27,
+    "crossStateFirstEqual": true,
+    "states": [
+      {
+        "id": "teen-painter",
+        "state": "idle",
+        "frameCount": 12,
+        "durationMs": 1600,
+        "frameSize": 640,
+        "stripSize": [
+          7680,
+          640
+        ],
+        "stripBytes": 3971850,
+        "firstLastEqual": true,
+        "uniqueFrames": 11,
+        "bounds": [
+          [
+            90,
+            52,
+            549,
+            587
+          ],
+          [
+            95,
+            52,
+            549,
+            587
+          ],
+          [
+            98,
+            51,
+            549,
+            587
+          ],
+          [
+            99,
+            44,
+            550,
+            587
+          ],
+          [
+            90,
+            53,
+            548,
+            587
+          ],
+          [
+            91,
+            52,
+            548,
+            587
+          ],
+          [
+            90,
+            51,
+            550,
+            587
+          ],
+          [
+            90,
+            52,
+            548,
+            587
+          ],
+          [
+            86,
+            55,
+            548,
+            587
+          ],
+          [
+            84,
+            56,
+            544,
+            587
+          ],
+          [
+            90,
+            52,
+            549,
+            587
+          ],
+          [
+            90,
+            52,
+            549,
+            587
+          ]
+        ],
+        "baseRange": 0,
+        "centerRange": 10.5,
+        "nearMagentaRange": [
+          1865,
+          2102
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 17.25,
+        "maxDelta": 33.43,
+        "gif": [
+          {
+            "file": "teen-painter-idle-192-preview.gif",
+            "frames": 12,
+            "durationMs": 1600,
+            "size": [
+              192,
+              192
+            ],
+            "durationPerFrame": [
+              130,
+              130,
+              140,
+              130,
+              130,
+              140,
+              130,
+              130,
+              140,
+              130,
+              130,
+              140
+            ]
+          },
+          {
+            "file": "teen-painter-idle-96-preview.gif",
+            "frames": 12,
+            "durationMs": 1600,
+            "size": [
+              96,
+              96
+            ],
+            "durationPerFrame": [
+              130,
+              130,
+              140,
+              130,
+              130,
+              140,
+              130,
+              130,
+              140,
+              130,
+              130,
+              140
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teen-painter",
+        "state": "happy",
+        "frameCount": 12,
+        "durationMs": 1200,
+        "frameSize": 640,
+        "stripSize": [
+          7680,
+          640
+        ],
+        "stripBytes": 3917387,
+        "firstLastEqual": true,
+        "uniqueFrames": 11,
+        "bounds": [
+          [
+            90,
+            52,
+            549,
+            587
+          ],
+          [
+            98,
+            52,
+            548,
+            587
+          ],
+          [
+            85,
+            52,
+            550,
+            587
+          ],
+          [
+            101,
+            52,
+            550,
+            587
+          ],
+          [
+            132,
+            52,
+            548,
+            587
+          ],
+          [
+            118,
+            53,
+            548,
+            587
+          ],
+          [
+            138,
+            52,
+            548,
+            587
+          ],
+          [
+            137,
+            52,
+            549,
+            587
+          ],
+          [
+            121,
+            52,
+            548,
+            587
+          ],
+          [
+            73,
+            53,
+            548,
+            587
+          ],
+          [
+            91,
+            54,
+            544,
+            587
+          ],
+          [
+            90,
+            52,
+            549,
+            587
+          ]
+        ],
+        "baseRange": 0,
+        "centerRange": 32.5,
+        "nearMagentaRange": [
+          1822,
+          2075
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 27.58,
+        "maxDelta": 48.45,
+        "gif": [
+          {
+            "file": "teen-painter-happy-192-preview.gif",
+            "frames": 12,
+            "durationMs": 1200,
+            "size": [
+              192,
+              192
+            ],
+            "durationPerFrame": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ]
+          },
+          {
+            "file": "teen-painter-happy-96-preview.gif",
+            "frames": 12,
+            "durationMs": 1200,
+            "size": [
+              96,
+              96
+            ],
+            "durationPerFrame": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teen-painter",
+        "state": "tap",
+        "frameCount": 8,
+        "durationMs": 700,
+        "frameSize": 640,
+        "stripSize": [
+          5120,
+          640
+        ],
+        "stripBytes": 2543815,
+        "firstLastEqual": true,
+        "uniqueFrames": 7,
+        "bounds": [
+          [
+            90,
+            52,
+            549,
+            587
+          ],
+          [
+            120,
+            58,
+            549,
+            587
+          ],
+          [
+            84,
+            42,
+            551,
+            587
+          ],
+          [
+            82,
+            52,
+            549,
+            587
+          ],
+          [
+            92,
+            52,
+            549,
+            587
+          ],
+          [
+            91,
+            52,
+            549,
+            587
+          ],
+          [
+            89,
+            53,
+            548,
+            587
+          ],
+          [
+            90,
+            52,
+            549,
+            587
+          ]
+        ],
+        "baseRange": 0,
+        "centerRange": 19.0,
+        "nearMagentaRange": [
+          1929,
+          2047
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 30.3,
+        "maxDelta": 55.24,
+        "gif": [
+          {
+            "file": "teen-painter-tap-192-preview.gif",
+            "frames": 8,
+            "durationMs": 700,
+            "size": [
+              192,
+              192
+            ],
+            "durationPerFrame": [
+              90,
+              90,
+              90,
+              80,
+              90,
+              90,
+              90,
+              80
+            ]
+          },
+          {
+            "file": "teen-painter-tap-96-preview.gif",
+            "frames": 8,
+            "durationMs": 700,
+            "size": [
+              96,
+              96
+            ],
+            "durationPerFrame": [
+              90,
+              90,
+              90,
+              80,
+              90,
+              90,
+              90,
+              80
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "backpack-inventor",
+    "zip": "upload/myMan-stage3-backpack-inventor.zip",
+    "originalCount": 33,
+    "originalSizes": {
+      "(1254, 1254)": 33
+    },
+    "uniqueOriginalFiles": 27,
+    "crossStateFirstEqual": true,
+    "states": [
+      {
+        "id": "backpack-inventor",
+        "state": "idle",
+        "frameCount": 12,
+        "durationMs": 1600,
+        "frameSize": 640,
+        "stripSize": [
+          7680,
+          640
+        ],
+        "stripBytes": 3843125,
+        "firstLastEqual": true,
+        "uniqueFrames": 11,
+        "bounds": [
+          [
+            98,
+            50,
+            540,
+            587
+          ],
+          [
+            99,
+            51,
+            539,
+            587
+          ],
+          [
+            99,
+            50,
+            540,
+            587
+          ],
+          [
+            99,
+            51,
+            540,
+            587
+          ],
+          [
+            99,
+            54,
+            538,
+            587
+          ],
+          [
+            99,
+            49,
+            540,
+            587
+          ],
+          [
+            99,
+            49,
+            540,
+            587
+          ],
+          [
+            99,
+            49,
+            540,
+            587
+          ],
+          [
+            99,
+            50,
+            540,
+            587
+          ],
+          [
+            99,
+            49,
+            540,
+            587
+          ],
+          [
+            99,
+            49,
+            540,
+            587
+          ],
+          [
+            98,
+            50,
+            540,
+            587
+          ]
+        ],
+        "baseRange": 0,
+        "centerRange": 1.0,
+        "nearMagentaRange": [
+          0,
+          0
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 15.37,
+        "maxDelta": 26.63,
+        "gif": [
+          {
+            "file": "previews/backpack-inventor-idle.gif",
+            "frames": 12,
+            "durationMs": 1600,
+            "size": [
+              320,
+              320
+            ],
+            "durationPerFrame": [
+              130,
+              130,
+              140,
+              130,
+              130,
+              140,
+              130,
+              130,
+              140,
+              130,
+              130,
+              140
+            ]
+          }
+        ]
+      },
+      {
+        "id": "backpack-inventor",
+        "state": "happy",
+        "frameCount": 12,
+        "durationMs": 1200,
+        "frameSize": 640,
+        "stripSize": [
+          7680,
+          640
+        ],
+        "stripBytes": 3860970,
+        "firstLastEqual": true,
+        "uniqueFrames": 11,
+        "bounds": [
+          [
+            98,
+            50,
+            540,
+            587
+          ],
+          [
+            99,
+            51,
+            539,
+            587
+          ],
+          [
+            99,
+            49,
+            540,
+            587
+          ],
+          [
+            98,
+            48,
+            541,
+            587
+          ],
+          [
+            98,
+            50,
+            541,
+            587
+          ],
+          [
+            98,
+            49,
+            540,
+            587
+          ],
+          [
+            99,
+            49,
+            540,
+            587
+          ],
+          [
+            97,
+            49,
+            541,
+            587
+          ],
+          [
+            99,
+            49,
+            540,
+            587
+          ],
+          [
+            99,
+            51,
+            540,
+            587
+          ],
+          [
+            99,
+            50,
+            540,
+            587
+          ],
+          [
+            98,
+            50,
+            540,
+            587
+          ]
+        ],
+        "baseRange": 0,
+        "centerRange": 0.5,
+        "nearMagentaRange": [
+          0,
+          0
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 20.1,
+        "maxDelta": 40.02,
+        "gif": [
+          {
+            "file": "previews/backpack-inventor-happy.gif",
+            "frames": 12,
+            "durationMs": 1200,
+            "size": [
+              320,
+              320
+            ],
+            "durationPerFrame": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ]
+          }
+        ]
+      },
+      {
+        "id": "backpack-inventor",
+        "state": "tap",
+        "frameCount": 8,
+        "durationMs": 700,
+        "frameSize": 640,
+        "stripSize": [
+          5120,
+          640
+        ],
+        "stripBytes": 2472175,
+        "firstLastEqual": true,
+        "uniqueFrames": 7,
+        "bounds": [
+          [
+            98,
+            50,
+            540,
+            587
+          ],
+          [
+            99,
+            51,
+            539,
+            587
+          ],
+          [
+            98,
+            43,
+            540,
+            587
+          ],
+          [
+            99,
+            46,
+            540,
+            587
+          ],
+          [
+            100,
+            52,
+            537,
+            587
+          ],
+          [
+            99,
+            51,
+            539,
+            587
+          ],
+          [
+            99,
+            51,
+            540,
+            587
+          ],
+          [
+            98,
+            50,
+            540,
+            587
+          ]
+        ],
+        "baseRange": 0,
+        "centerRange": 1.0,
+        "nearMagentaRange": [
+          0,
+          0
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 27.58,
+        "maxDelta": 46.4,
+        "gif": [
+          {
+            "file": "previews/backpack-inventor-tap.gif",
+            "frames": 8,
+            "durationMs": 700,
+            "size": [
+              320,
+              320
+            ],
+            "durationPerFrame": [
+              90,
+              90,
+              90,
+              90,
+              90,
+              90,
+              80,
+              80
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "barista-cat",
+    "zip": "upload/myMan-stage3-barista-cat.zip",
+    "originalCount": 33,
+    "originalSizes": {
+      "(1254, 1254)": 33
+    },
+    "uniqueOriginalFiles": 27,
+    "crossStateFirstEqual": true,
+    "states": [
+      {
+        "id": "barista-cat",
+        "state": "idle",
+        "frameCount": 12,
+        "durationMs": 1600,
+        "frameSize": 640,
+        "stripSize": [
+          7680,
+          640
+        ],
+        "stripBytes": 3593655,
+        "firstLastEqual": true,
+        "uniqueFrames": 11,
+        "bounds": [
+          [
+            92,
+            54,
+            546,
+            587
+          ],
+          [
+            92,
+            62,
+            551,
+            587
+          ],
+          [
+            91,
+            54,
+            556,
+            587
+          ],
+          [
+            99,
+            46,
+            550,
+            587
+          ],
+          [
+            94,
+            54,
+            549,
+            587
+          ],
+          [
+            92,
+            54,
+            547,
+            587
+          ],
+          [
+            91,
+            52,
+            546,
+            587
+          ],
+          [
+            92,
+            54,
+            547,
+            587
+          ],
+          [
+            92,
+            54,
+            546,
+            587
+          ],
+          [
+            93,
+            56,
+            550,
+            587
+          ],
+          [
+            97,
+            52,
+            533,
+            587
+          ],
+          [
+            92,
+            54,
+            546,
+            587
+          ]
+        ],
+        "baseRange": 0,
+        "centerRange": 9.5,
+        "nearMagentaRange": [
+          0,
+          0
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 22.71,
+        "maxDelta": 38.22,
+        "gif": [
+          {
+            "file": "previews/barista-cat-idle-preview.gif",
+            "frames": 12,
+            "durationMs": 1600,
+            "size": [
+              320,
+              320
+            ],
+            "durationPerFrame": [
+              140,
+              130,
+              130,
+              130,
+              130,
+              130,
+              130,
+              130,
+              130,
+              130,
+              130,
+              160
+            ]
+          }
+        ]
+      },
+      {
+        "id": "barista-cat",
+        "state": "happy",
+        "frameCount": 12,
+        "durationMs": 1200,
+        "frameSize": 640,
+        "stripSize": [
+          7680,
+          640
+        ],
+        "stripBytes": 3647828,
+        "firstLastEqual": true,
+        "uniqueFrames": 11,
+        "bounds": [
+          [
+            92,
+            54,
+            546,
+            587
+          ],
+          [
+            115,
+            67,
+            531,
+            587
+          ],
+          [
+            130,
+            52,
+            549,
+            587
+          ],
+          [
+            60,
+            45,
+            546,
+            587
+          ],
+          [
+            79,
+            53,
+            561,
+            587
+          ],
+          [
+            73,
+            52,
+            583,
+            587
+          ],
+          [
+            75,
+            54,
+            573,
+            587
+          ],
+          [
+            100,
+            54,
+            565,
+            587
+          ],
+          [
+            95,
+            54,
+            539,
+            587
+          ],
+          [
+            103,
+            71,
+            557,
+            587
+          ],
+          [
+            95,
+            53,
+            549,
+            587
+          ],
+          [
+            92,
+            54,
+            546,
+            587
+          ]
+        ],
+        "baseRange": 0,
+        "centerRange": 36.5,
+        "nearMagentaRange": [
+          0,
+          0
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 43.35,
+        "maxDelta": 61.66,
+        "gif": [
+          {
+            "file": "previews/barista-cat-happy-preview.gif",
+            "frames": 12,
+            "durationMs": 1200,
+            "size": [
+              320,
+              320
+            ],
+            "durationPerFrame": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ]
+          }
+        ]
+      },
+      {
+        "id": "barista-cat",
+        "state": "tap",
+        "frameCount": 8,
+        "durationMs": 700,
+        "frameSize": 640,
+        "stripSize": [
+          5120,
+          640
+        ],
+        "stripBytes": 2281604,
+        "firstLastEqual": true,
+        "uniqueFrames": 7,
+        "bounds": [
+          [
+            92,
+            54,
+            546,
+            587
+          ],
+          [
+            96,
+            107,
+            553,
+            587
+          ],
+          [
+            92,
+            18,
+            546,
+            587
+          ],
+          [
+            97,
+            25,
+            537,
+            587
+          ],
+          [
+            92,
+            71,
+            546,
+            587
+          ],
+          [
+            92,
+            64,
+            546,
+            587
+          ],
+          [
+            92,
+            55,
+            547,
+            587
+          ],
+          [
+            92,
+            54,
+            546,
+            587
+          ]
+        ],
+        "baseRange": 0,
+        "centerRange": 7.5,
+        "nearMagentaRange": [
+          0,
+          0
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 37.04,
+        "maxDelta": 68.11,
+        "gif": [
+          {
+            "file": "previews/barista-cat-tap-preview.gif",
+            "frames": 8,
+            "durationMs": 700,
+            "size": [
+              320,
+              320
+            ],
+            "durationPerFrame": [
+              90,
+              80,
+              90,
+              90,
+              90,
+              80,
+              90,
+              90
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dragon-cub",
+    "zip": "upload/myMan-stage3-dragon-cub.zip",
+    "originalCount": 33,
+    "originalSizes": {
+      "(1254, 1254)": 33
+    },
+    "uniqueOriginalFiles": 27,
+    "crossStateFirstEqual": true,
+    "states": [
+      {
+        "id": "dragon-cub",
+        "state": "idle",
+        "frameCount": 12,
+        "durationMs": 1600,
+        "frameSize": 640,
+        "stripSize": [
+          7680,
+          640
+        ],
+        "stripBytes": 3847266,
+        "firstLastEqual": true,
+        "uniqueFrames": 11,
+        "bounds": [
+          [
+            88,
+            52,
+            550,
+            587
+          ],
+          [
+            88,
+            52,
+            549,
+            587
+          ],
+          [
+            88,
+            52,
+            550,
+            587
+          ],
+          [
+            87,
+            52,
+            548,
+            587
+          ],
+          [
+            88,
+            53,
+            549,
+            587
+          ],
+          [
+            88,
+            52,
+            550,
+            587
+          ],
+          [
+            88,
+            52,
+            549,
+            587
+          ],
+          [
+            88,
+            52,
+            550,
+            587
+          ],
+          [
+            87,
+            52,
+            544,
+            587
+          ],
+          [
+            88,
+            52,
+            541,
+            587
+          ],
+          [
+            90,
+            52,
+            554,
+            587
+          ],
+          [
+            88,
+            52,
+            550,
+            587
+          ]
+        ],
+        "baseRange": 0,
+        "centerRange": 7.5,
+        "nearMagentaRange": [
+          0,
+          0
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 16.54,
+        "maxDelta": 25.81,
+        "gif": [
+          {
+            "file": "previews/dragon-cub-idle-preview.gif",
+            "frames": 12,
+            "durationMs": 1600,
+            "size": [
+              320,
+              320
+            ],
+            "durationPerFrame": [
+              160,
+              140,
+              140,
+              140,
+              120,
+              100,
+              100,
+              110,
+              140,
+              140,
+              150,
+              160
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dragon-cub",
+        "state": "happy",
+        "frameCount": 12,
+        "durationMs": 1200,
+        "frameSize": 640,
+        "stripSize": [
+          7680,
+          640
+        ],
+        "stripBytes": 3807860,
+        "firstLastEqual": true,
+        "uniqueFrames": 11,
+        "bounds": [
+          [
+            88,
+            52,
+            550,
+            587
+          ],
+          [
+            88,
+            50,
+            549,
+            587
+          ],
+          [
+            87,
+            80,
+            545,
+            587
+          ],
+          [
+            88,
+            51,
+            549,
+            587
+          ],
+          [
+            88,
+            52,
+            549,
+            587
+          ],
+          [
+            88,
+            52,
+            550,
+            587
+          ],
+          [
+            88,
+            51,
+            548,
+            587
+          ],
+          [
+            81,
+            52,
+            547,
+            587
+          ],
+          [
+            70,
+            52,
+            549,
+            587
+          ],
+          [
+            79,
+            52,
+            548,
+            587
+          ],
+          [
+            88,
+            52,
+            554,
+            587
+          ],
+          [
+            88,
+            52,
+            550,
+            587
+          ]
+        ],
+        "baseRange": 0,
+        "centerRange": 11.5,
+        "nearMagentaRange": [
+          0,
+          0
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 30.01,
+        "maxDelta": 62.95,
+        "gif": [
+          {
+            "file": "previews/dragon-cub-happy-preview.gif",
+            "frames": 12,
+            "durationMs": 1200,
+            "size": [
+              320,
+              320
+            ],
+            "durationPerFrame": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dragon-cub",
+        "state": "tap",
+        "frameCount": 8,
+        "durationMs": 700,
+        "frameSize": 640,
+        "stripSize": [
+          5120,
+          640
+        ],
+        "stripBytes": 2397869,
+        "firstLastEqual": true,
+        "uniqueFrames": 7,
+        "bounds": [
+          [
+            88,
+            52,
+            550,
+            587
+          ],
+          [
+            86,
+            96,
+            543,
+            587
+          ],
+          [
+            87,
+            44,
+            552,
+            587
+          ],
+          [
+            87,
+            51,
+            548,
+            587
+          ],
+          [
+            88,
+            53,
+            549,
+            587
+          ],
+          [
+            87,
+            52,
+            546,
+            587
+          ],
+          [
+            88,
+            52,
+            551,
+            587
+          ],
+          [
+            88,
+            52,
+            550,
+            587
+          ]
+        ],
+        "baseRange": 0,
+        "centerRange": 5.0,
+        "nearMagentaRange": [
+          0,
+          0
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 38.42,
+        "maxDelta": 71.51,
+        "gif": [
+          {
+            "file": "previews/dragon-cub-tap-preview.gif",
+            "frames": 8,
+            "durationMs": 700,
+            "size": [
+              320,
+              320
+            ],
+            "durationPerFrame": [
+              90,
+              80,
+              80,
+              100,
+              100,
+              90,
+              80,
+              80
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dragonfly-fairy",
+    "zip": "upload/myMan-stage3-dragonfly-fairy.zip",
+    "originalCount": 32,
+    "originalSizes": {
+      "(1254, 1254)": 32
+    },
+    "uniqueOriginalFiles": 27,
+    "crossStateFirstEqual": true,
+    "states": [
+      {
+        "id": "dragonfly-fairy",
+        "state": "idle",
+        "frameCount": 12,
+        "durationMs": 1600,
+        "frameSize": 640,
+        "stripSize": [
+          7680,
+          640
+        ],
+        "stripBytes": 4397033,
+        "firstLastEqual": true,
+        "uniqueFrames": 11,
+        "bounds": [
+          [
+            65,
+            52,
+            573,
+            587
+          ],
+          [
+            48,
+            51,
+            574,
+            587
+          ],
+          [
+            49,
+            52,
+            574,
+            587
+          ],
+          [
+            47,
+            52,
+            593,
+            587
+          ],
+          [
+            58,
+            53,
+            581,
+            587
+          ],
+          [
+            65,
+            52,
+            574,
+            587
+          ],
+          [
+            65,
+            51,
+            573,
+            587
+          ],
+          [
+            61,
+            52,
+            576,
+            587
+          ],
+          [
+            65,
+            52,
+            574,
+            587
+          ],
+          [
+            65,
+            51,
+            573,
+            587
+          ],
+          [
+            63,
+            52,
+            574,
+            587
+          ],
+          [
+            65,
+            52,
+            573,
+            587
+          ]
+        ],
+        "baseRange": 0,
+        "centerRange": 9.0,
+        "nearMagentaRange": [
+          0,
+          0
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 30.88,
+        "maxDelta": 39.63,
+        "gif": [
+          {
+            "file": "previews/dragonfly-fairy-idle-preview.gif",
+            "frames": 12,
+            "durationMs": 1600,
+            "size": [
+              320,
+              320
+            ],
+            "durationPerFrame": [
+              130,
+              140,
+              130,
+              130,
+              140,
+              130,
+              130,
+              140,
+              130,
+              130,
+              140,
+              130
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dragonfly-fairy",
+        "state": "happy",
+        "frameCount": 12,
+        "durationMs": 1200,
+        "frameSize": 640,
+        "stripSize": [
+          7680,
+          640
+        ],
+        "stripBytes": 4385338,
+        "firstLastEqual": true,
+        "uniqueFrames": 11,
+        "bounds": [
+          [
+            65,
+            52,
+            573,
+            587
+          ],
+          [
+            54,
+            54,
+            583,
+            587
+          ],
+          [
+            66,
+            53,
+            575,
+            587
+          ],
+          [
+            60,
+            52,
+            570,
+            587
+          ],
+          [
+            65,
+            52,
+            573,
+            587
+          ],
+          [
+            69,
+            52,
+            565,
+            587
+          ],
+          [
+            67,
+            52,
+            573,
+            587
+          ],
+          [
+            65,
+            52,
+            574,
+            587
+          ],
+          [
+            65,
+            52,
+            573,
+            587
+          ],
+          [
+            65,
+            52,
+            573,
+            587
+          ],
+          [
+            54,
+            51,
+            573,
+            587
+          ],
+          [
+            65,
+            52,
+            573,
+            587
+          ]
+        ],
+        "baseRange": 0,
+        "centerRange": 7.0,
+        "nearMagentaRange": [
+          0,
+          0
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 36.86,
+        "maxDelta": 62.84,
+        "gif": [
+          {
+            "file": "previews/dragonfly-fairy-happy-preview.gif",
+            "frames": 12,
+            "durationMs": 1200,
+            "size": [
+              320,
+              320
+            ],
+            "durationPerFrame": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dragonfly-fairy",
+        "state": "tap",
+        "frameCount": 8,
+        "durationMs": 700,
+        "frameSize": 640,
+        "stripSize": [
+          5120,
+          640
+        ],
+        "stripBytes": 2805800,
+        "firstLastEqual": true,
+        "uniqueFrames": 7,
+        "bounds": [
+          [
+            65,
+            52,
+            573,
+            587
+          ],
+          [
+            52,
+            76,
+            585,
+            587
+          ],
+          [
+            59,
+            37,
+            573,
+            587
+          ],
+          [
+            56,
+            51,
+            571,
+            587
+          ],
+          [
+            58,
+            53,
+            580,
+            587
+          ],
+          [
+            65,
+            53,
+            573,
+            587
+          ],
+          [
+            59,
+            52,
+            573,
+            587
+          ],
+          [
+            65,
+            52,
+            573,
+            587
+          ]
+        ],
+        "baseRange": 0,
+        "centerRange": 5.5,
+        "nearMagentaRange": [
+          0,
+          0
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 50.25,
+        "maxDelta": 86.77,
+        "gif": [
+          {
+            "file": "previews/dragonfly-fairy-tap-preview.gif",
+            "frames": 8,
+            "durationMs": 700,
+            "size": [
+              320,
+              320
+            ],
+            "durationPerFrame": [
+              90,
+              80,
+              90,
+              90,
+              90,
+              80,
+              90,
+              90
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flower-robot",
+    "zip": "upload/myMan-stage3-flower-robot.zip",
+    "originalCount": 33,
+    "originalSizes": {
+      "(1254, 1254)": 33
+    },
+    "uniqueOriginalFiles": 27,
+    "crossStateFirstEqual": true,
+    "states": [
+      {
+        "id": "flower-robot",
+        "state": "idle",
+        "frameCount": 12,
+        "durationMs": 1600,
+        "frameSize": 640,
+        "stripSize": [
+          7680,
+          640
+        ],
+        "stripBytes": 3617319,
+        "firstLastEqual": true,
+        "uniqueFrames": 11,
+        "bounds": [
+          [
+            78,
+            52,
+            560,
+            587
+          ],
+          [
+            77,
+            48,
+            560,
+            587
+          ],
+          [
+            81,
+            54,
+            560,
+            587
+          ],
+          [
+            78,
+            51,
+            560,
+            587
+          ],
+          [
+            65,
+            52,
+            560,
+            587
+          ],
+          [
+            78,
+            51,
+            560,
+            586
+          ],
+          [
+            78,
+            51,
+            560,
+            586
+          ],
+          [
+            79,
+            52,
+            560,
+            587
+          ],
+          [
+            60,
+            52,
+            560,
+            587
+          ],
+          [
+            78,
+            48,
+            560,
+            587
+          ],
+          [
+            79,
+            55,
+            560,
+            587
+          ],
+          [
+            78,
+            52,
+            560,
+            587
+          ]
+        ],
+        "baseRange": 1,
+        "centerRange": 10.5,
+        "nearMagentaRange": [
+          0,
+          0
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 19.61,
+        "maxDelta": 42.12,
+        "gif": [
+          {
+            "file": "myMan-stage3-flower-robot/flower-robot-idle-preview.gif",
+            "frames": 12,
+            "durationMs": 1600,
+            "size": [
+              320,
+              320
+            ],
+            "durationPerFrame": [
+              130,
+              130,
+              130,
+              130,
+              130,
+              130,
+              130,
+              130,
+              130,
+              130,
+              130,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "id": "flower-robot",
+        "state": "happy",
+        "frameCount": 12,
+        "durationMs": 1200,
+        "frameSize": 640,
+        "stripSize": [
+          7680,
+          640
+        ],
+        "stripBytes": 3594018,
+        "firstLastEqual": true,
+        "uniqueFrames": 11,
+        "bounds": [
+          [
+            78,
+            52,
+            560,
+            587
+          ],
+          [
+            100,
+            56,
+            560,
+            587
+          ],
+          [
+            95,
+            71,
+            559,
+            587
+          ],
+          [
+            66,
+            37,
+            560,
+            587
+          ],
+          [
+            71,
+            52,
+            560,
+            587
+          ],
+          [
+            60,
+            30,
+            559,
+            587
+          ],
+          [
+            71,
+            57,
+            560,
+            587
+          ],
+          [
+            75,
+            53,
+            561,
+            587
+          ],
+          [
+            79,
+            52,
+            560,
+            587
+          ],
+          [
+            128,
+            51,
+            560,
+            586
+          ],
+          [
+            79,
+            52,
+            560,
+            587
+          ],
+          [
+            78,
+            52,
+            560,
+            587
+          ]
+        ],
+        "baseRange": 1,
+        "centerRange": 34.5,
+        "nearMagentaRange": [
+          0,
+          0
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 37.87,
+        "maxDelta": 70.35,
+        "gif": [
+          {
+            "file": "myMan-stage3-flower-robot/flower-robot-happy-preview.gif",
+            "frames": 12,
+            "durationMs": 1200,
+            "size": [
+              320,
+              320
+            ],
+            "durationPerFrame": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ]
+          }
+        ]
+      },
+      {
+        "id": "flower-robot",
+        "state": "tap",
+        "frameCount": 8,
+        "durationMs": 700,
+        "frameSize": 640,
+        "stripSize": [
+          5120,
+          640
+        ],
+        "stripBytes": 2297907,
+        "firstLastEqual": true,
+        "uniqueFrames": 7,
+        "bounds": [
+          [
+            78,
+            52,
+            560,
+            587
+          ],
+          [
+            79,
+            100,
+            560,
+            587
+          ],
+          [
+            78,
+            7,
+            560,
+            587
+          ],
+          [
+            77,
+            35,
+            559,
+            587
+          ],
+          [
+            78,
+            60,
+            560,
+            587
+          ],
+          [
+            79,
+            54,
+            560,
+            586
+          ],
+          [
+            78,
+            52,
+            560,
+            587
+          ],
+          [
+            78,
+            52,
+            560,
+            587
+          ]
+        ],
+        "baseRange": 1,
+        "centerRange": 1.5,
+        "nearMagentaRange": [
+          0,
+          0
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 44.74,
+        "maxDelta": 70.88,
+        "gif": [
+          {
+            "file": "myMan-stage3-flower-robot/flower-robot-tap-preview.gif",
+            "frames": 8,
+            "durationMs": 700,
+            "size": [
+              320,
+              320
+            ],
+            "durationPerFrame": [
+              90,
+              80,
+              80,
+              90,
+              90,
+              90,
+              90,
+              90
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "football-kid",
+    "zip": "upload/myMan-stage3-football-kid.zip",
+    "originalCount": 27,
+    "originalSizes": {
+      "(1254, 1254)": 27
+    },
+    "uniqueOriginalFiles": 27,
+    "crossStateFirstEqual": true,
+    "states": [
+      {
+        "id": "football-kid",
+        "state": "idle",
+        "frameCount": 12,
+        "durationMs": 1600,
+        "frameSize": 640,
+        "stripSize": [
+          7680,
+          640
+        ],
+        "stripBytes": 3119251,
+        "firstLastEqual": true,
+        "uniqueFrames": 11,
+        "bounds": [
+          [
+            128,
+            53,
+            538,
+            587
+          ],
+          [
+            128,
+            51,
+            538,
+            587
+          ],
+          [
+            128,
+            43,
+            539,
+            587
+          ],
+          [
+            128,
+            47,
+            539,
+            587
+          ],
+          [
+            129,
+            54,
+            538,
+            587
+          ],
+          [
+            127,
+            53,
+            538,
+            587
+          ],
+          [
+            128,
+            53,
+            539,
+            587
+          ],
+          [
+            128,
+            53,
+            539,
+            587
+          ],
+          [
+            128,
+            65,
+            537,
+            587
+          ],
+          [
+            129,
+            60,
+            538,
+            587
+          ],
+          [
+            127,
+            54,
+            538,
+            587
+          ],
+          [
+            128,
+            53,
+            538,
+            587
+          ]
+        ],
+        "baseRange": 0,
+        "centerRange": 1.0,
+        "nearMagentaRange": [
+          0,
+          0
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 16.73,
+        "maxDelta": 24.54,
+        "gif": [
+          {
+            "file": "football-kid-idle-preview.gif",
+            "frames": 12,
+            "durationMs": 1600,
+            "size": [
+              640,
+              640
+            ],
+            "durationPerFrame": [
+              130,
+              130,
+              140,
+              130,
+              130,
+              140,
+              130,
+              130,
+              140,
+              130,
+              130,
+              140
+            ]
+          }
+        ]
+      },
+      {
+        "id": "football-kid",
+        "state": "happy",
+        "frameCount": 12,
+        "durationMs": 1200,
+        "frameSize": 640,
+        "stripSize": [
+          7680,
+          640
+        ],
+        "stripBytes": 3238538,
+        "firstLastEqual": true,
+        "uniqueFrames": 11,
+        "bounds": [
+          [
+            128,
+            53,
+            538,
+            587
+          ],
+          [
+            130,
+            65,
+            537,
+            587
+          ],
+          [
+            129,
+            61,
+            537,
+            587
+          ],
+          [
+            97,
+            38,
+            534,
+            587
+          ],
+          [
+            82,
+            53,
+            534,
+            587
+          ],
+          [
+            96,
+            49,
+            533,
+            587
+          ],
+          [
+            102,
+            27,
+            533,
+            587
+          ],
+          [
+            94,
+            27,
+            534,
+            587
+          ],
+          [
+            120,
+            43,
+            544,
+            587
+          ],
+          [
+            126,
+            53,
+            538,
+            587
+          ],
+          [
+            129,
+            51,
+            538,
+            587
+          ],
+          [
+            128,
+            53,
+            538,
+            587
+          ]
+        ],
+        "baseRange": 0,
+        "centerRange": 25.5,
+        "nearMagentaRange": [
+          0,
+          0
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 34.31,
+        "maxDelta": 58.06,
+        "gif": [
+          {
+            "file": "football-kid-happy-preview.gif",
+            "frames": 12,
+            "durationMs": 1200,
+            "size": [
+              640,
+              640
+            ],
+            "durationPerFrame": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ]
+          }
+        ]
+      },
+      {
+        "id": "football-kid",
+        "state": "tap",
+        "frameCount": 8,
+        "durationMs": 700,
+        "frameSize": 640,
+        "stripSize": [
+          5120,
+          640
+        ],
+        "stripBytes": 2044083,
+        "firstLastEqual": true,
+        "uniqueFrames": 7,
+        "bounds": [
+          [
+            128,
+            53,
+            538,
+            587
+          ],
+          [
+            137,
+            85,
+            533,
+            587
+          ],
+          [
+            95,
+            47,
+            534,
+            587
+          ],
+          [
+            96,
+            53,
+            534,
+            587
+          ],
+          [
+            116,
+            53,
+            541,
+            587
+          ],
+          [
+            126,
+            54,
+            539,
+            587
+          ],
+          [
+            128,
+            47,
+            539,
+            587
+          ],
+          [
+            128,
+            53,
+            538,
+            587
+          ]
+        ],
+        "baseRange": 0,
+        "centerRange": 20.5,
+        "nearMagentaRange": [
+          0,
+          0
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 34.69,
+        "maxDelta": 59.93,
+        "gif": [
+          {
+            "file": "football-kid-tap-preview.gif",
+            "frames": 8,
+            "durationMs": 700,
+            "size": [
+              640,
+              640
+            ],
+            "durationPerFrame": [
+              80,
+              90,
+              90,
+              90,
+              90,
+              90,
+              90,
+              80
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "golden-retriever",
+    "zip": "upload/myMan-stage3-golden-retriever.zip",
+    "originalCount": 27,
+    "originalSizes": {
+      "(1254, 1254)": 27
+    },
+    "uniqueOriginalFiles": 27,
+    "crossStateFirstEqual": true,
+    "states": [
+      {
+        "id": "golden-retriever",
+        "state": "idle",
+        "frameCount": 12,
+        "durationMs": 1600,
+        "frameSize": 640,
+        "stripSize": [
+          7680,
+          640
+        ],
+        "stripBytes": 4023464,
+        "firstLastEqual": true,
+        "uniqueFrames": 11,
+        "bounds": [
+          [
+            107,
+            52,
+            531,
+            587
+          ],
+          [
+            106,
+            53,
+            531,
+            587
+          ],
+          [
+            91,
+            50,
+            531,
+            587
+          ],
+          [
+            102,
+            47,
+            531,
+            587
+          ],
+          [
+            114,
+            56,
+            532,
+            587
+          ],
+          [
+            107,
+            52,
+            531,
+            587
+          ],
+          [
+            108,
+            54,
+            531,
+            587
+          ],
+          [
+            108,
+            53,
+            532,
+            587
+          ],
+          [
+            111,
+            55,
+            531,
+            587
+          ],
+          [
+            105,
+            55,
+            532,
+            587
+          ],
+          [
+            108,
+            53,
+            531,
+            587
+          ],
+          [
+            107,
+            52,
+            531,
+            587
+          ]
+        ],
+        "baseRange": 0,
+        "centerRange": 12.0,
+        "nearMagentaRange": [
+          222,
+          306
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 15.85,
+        "maxDelta": 26.84,
+        "gif": [
+          {
+            "file": "previews/golden-retriever-idle.gif",
+            "frames": 12,
+            "durationMs": 1600,
+            "size": [
+              192,
+              192
+            ],
+            "durationPerFrame": [
+              130,
+              130,
+              140,
+              130,
+              130,
+              140,
+              130,
+              130,
+              140,
+              130,
+              130,
+              140
+            ]
+          }
+        ]
+      },
+      {
+        "id": "golden-retriever",
+        "state": "happy",
+        "frameCount": 12,
+        "durationMs": 1200,
+        "frameSize": 640,
+        "stripSize": [
+          7680,
+          640
+        ],
+        "stripBytes": 4039825,
+        "firstLastEqual": true,
+        "uniqueFrames": 11,
+        "bounds": [
+          [
+            107,
+            52,
+            531,
+            587
+          ],
+          [
+            111,
+            58,
+            531,
+            587
+          ],
+          [
+            93,
+            109,
+            531,
+            588
+          ],
+          [
+            96,
+            32,
+            531,
+            587
+          ],
+          [
+            78,
+            34,
+            531,
+            588
+          ],
+          [
+            83,
+            54,
+            531,
+            588
+          ],
+          [
+            93,
+            65,
+            532,
+            588
+          ],
+          [
+            92,
+            38,
+            531,
+            587
+          ],
+          [
+            79,
+            66,
+            531,
+            587
+          ],
+          [
+            108,
+            53,
+            531,
+            587
+          ],
+          [
+            108,
+            55,
+            531,
+            587
+          ],
+          [
+            107,
+            52,
+            531,
+            587
+          ]
+        ],
+        "baseRange": 1,
+        "centerRange": 16.5,
+        "nearMagentaRange": [
+          212,
+          405
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 38.29,
+        "maxDelta": 61.38,
+        "gif": [
+          {
+            "file": "previews/golden-retriever-happy.gif",
+            "frames": 12,
+            "durationMs": 1200,
+            "size": [
+              192,
+              192
+            ],
+            "durationPerFrame": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ]
+          }
+        ]
+      },
+      {
+        "id": "golden-retriever",
+        "state": "tap",
+        "frameCount": 8,
+        "durationMs": 700,
+        "frameSize": 640,
+        "stripSize": [
+          5120,
+          640
+        ],
+        "stripBytes": 2542419,
+        "firstLastEqual": true,
+        "uniqueFrames": 7,
+        "bounds": [
+          [
+            107,
+            52,
+            531,
+            587
+          ],
+          [
+            86,
+            118,
+            531,
+            587
+          ],
+          [
+            103,
+            71,
+            531,
+            587
+          ],
+          [
+            81,
+            42,
+            531,
+            588
+          ],
+          [
+            79,
+            77,
+            532,
+            588
+          ],
+          [
+            115,
+            61,
+            532,
+            587
+          ],
+          [
+            109,
+            54,
+            532,
+            587
+          ],
+          [
+            107,
+            52,
+            531,
+            587
+          ]
+        ],
+        "baseRange": 1,
+        "centerRange": 18.0,
+        "nearMagentaRange": [
+          230,
+          858
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 46.24,
+        "maxDelta": 59.53,
+        "gif": [
+          {
+            "file": "previews/golden-retriever-tap.gif",
+            "frames": 8,
+            "durationMs": 700,
+            "size": [
+              192,
+              192
+            ],
+            "durationPerFrame": [
+              90,
+              90,
+              90,
+              80,
+              90,
+              90,
+              90,
+              80
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "grandpa-guitar",
+    "zip": "upload/myMan-stage3-grandpa-guitar.zip",
+    "originalCount": 32,
+    "originalSizes": {
+      "(1254, 1254)": 32
+    },
+    "uniqueOriginalFiles": 27,
+    "crossStateFirstEqual": true,
+    "states": [
+      {
+        "id": "grandpa-guitar",
+        "state": "idle",
+        "frameCount": 12,
+        "durationMs": 1600,
+        "frameSize": 640,
+        "stripSize": [
+          7680,
+          640
+        ],
+        "stripBytes": 4109708,
+        "firstLastEqual": true,
+        "uniqueFrames": 11,
+        "bounds": [
+          [
+            90,
+            52,
+            548,
+            587
+          ],
+          [
+            91,
+            52,
+            548,
+            587
+          ],
+          [
+            90,
+            52,
+            549,
+            587
+          ],
+          [
+            90,
+            51,
+            548,
+            587
+          ],
+          [
+            90,
+            52,
+            548,
+            588
+          ],
+          [
+            90,
+            52,
+            548,
+            587
+          ],
+          [
+            90,
+            52,
+            548,
+            587
+          ],
+          [
+            90,
+            52,
+            548,
+            587
+          ],
+          [
+            90,
+            53,
+            548,
+            587
+          ],
+          [
+            91,
+            53,
+            547,
+            587
+          ],
+          [
+            90,
+            52,
+            547,
+            588
+          ],
+          [
+            90,
+            52,
+            548,
+            587
+          ]
+        ],
+        "baseRange": 1,
+        "centerRange": 1.0,
+        "nearMagentaRange": [
+          1,
+          6
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 15.9,
+        "maxDelta": 30.19,
+        "gif": [
+          {
+            "file": "grandpa-guitar-idle-preview.gif",
+            "frames": 12,
+            "durationMs": 1600,
+            "size": [
+              640,
+              640
+            ],
+            "durationPerFrame": [
+              130,
+              140,
+              130,
+              130,
+              140,
+              130,
+              130,
+              140,
+              130,
+              130,
+              140,
+              130
+            ]
+          }
+        ]
+      },
+      {
+        "id": "grandpa-guitar",
+        "state": "happy",
+        "frameCount": 12,
+        "durationMs": 1200,
+        "frameSize": 640,
+        "stripSize": [
+          7680,
+          640
+        ],
+        "stripBytes": 4160040,
+        "firstLastEqual": true,
+        "uniqueFrames": 11,
+        "bounds": [
+          [
+            90,
+            52,
+            548,
+            587
+          ],
+          [
+            89,
+            52,
+            548,
+            587
+          ],
+          [
+            87,
+            52,
+            550,
+            587
+          ],
+          [
+            90,
+            52,
+            548,
+            587
+          ],
+          [
+            91,
+            52,
+            547,
+            587
+          ],
+          [
+            91,
+            52,
+            546,
+            587
+          ],
+          [
+            89,
+            52,
+            549,
+            587
+          ],
+          [
+            89,
+            52,
+            549,
+            587
+          ],
+          [
+            91,
+            52,
+            548,
+            587
+          ],
+          [
+            90,
+            52,
+            549,
+            587
+          ],
+          [
+            89,
+            53,
+            548,
+            587
+          ],
+          [
+            90,
+            52,
+            548,
+            587
+          ]
+        ],
+        "baseRange": 0,
+        "centerRange": 1.0,
+        "nearMagentaRange": [
+          1,
+          5
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 23.34,
+        "maxDelta": 36.73,
+        "gif": [
+          {
+            "file": "grandpa-guitar-happy-preview.gif",
+            "frames": 12,
+            "durationMs": 1200,
+            "size": [
+              640,
+              640
+            ],
+            "durationPerFrame": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ]
+          }
+        ]
+      },
+      {
+        "id": "grandpa-guitar",
+        "state": "tap",
+        "frameCount": 8,
+        "durationMs": 700,
+        "frameSize": 640,
+        "stripSize": [
+          5120,
+          640
+        ],
+        "stripBytes": 2637662,
+        "firstLastEqual": true,
+        "uniqueFrames": 7,
+        "bounds": [
+          [
+            90,
+            52,
+            548,
+            587
+          ],
+          [
+            91,
+            64,
+            548,
+            587
+          ],
+          [
+            90,
+            22,
+            549,
+            587
+          ],
+          [
+            90,
+            22,
+            548,
+            587
+          ],
+          [
+            91,
+            52,
+            548,
+            587
+          ],
+          [
+            90,
+            52,
+            548,
+            588
+          ],
+          [
+            90,
+            52,
+            548,
+            587
+          ],
+          [
+            90,
+            52,
+            548,
+            587
+          ]
+        ],
+        "baseRange": 1,
+        "centerRange": 0.5,
+        "nearMagentaRange": [
+          1,
+          6
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 25.93,
+        "maxDelta": 49.41,
+        "gif": [
+          {
+            "file": "grandpa-guitar-tap-preview.gif",
+            "frames": 8,
+            "durationMs": 700,
+            "size": [
+              640,
+              640
+            ],
+            "durationPerFrame": [
+              90,
+              90,
+              80,
+              90,
+              90,
+              80,
+              90,
+              90
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "young-wizard",
+    "zip": "upload/myMan-stage3-young-wizard.zip",
+    "originalCount": 32,
+    "originalSizes": {
+      "(1254, 1254)": 32
+    },
+    "uniqueOriginalFiles": 27,
+    "crossStateFirstEqual": true,
+    "states": [
+      {
+        "id": "young-wizard",
+        "state": "idle",
+        "frameCount": 12,
+        "durationMs": 1600,
+        "frameSize": 640,
+        "stripSize": [
+          7680,
+          640
+        ],
+        "stripBytes": 4501162,
+        "firstLastEqual": true,
+        "uniqueFrames": 11,
+        "bounds": [
+          [
+            52,
+            62,
+            587,
+            588
+          ],
+          [
+            54,
+            62,
+            588,
+            588
+          ],
+          [
+            52,
+            63,
+            587,
+            588
+          ],
+          [
+            53,
+            62,
+            587,
+            588
+          ],
+          [
+            53,
+            62,
+            595,
+            588
+          ],
+          [
+            51,
+            62,
+            586,
+            588
+          ],
+          [
+            52,
+            62,
+            587,
+            588
+          ],
+          [
+            53,
+            63,
+            587,
+            588
+          ],
+          [
+            53,
+            63,
+            590,
+            588
+          ],
+          [
+            53,
+            62,
+            585,
+            588
+          ],
+          [
+            50,
+            62,
+            603,
+            588
+          ],
+          [
+            52,
+            62,
+            587,
+            588
+          ]
+        ],
+        "baseRange": 0,
+        "centerRange": 8.0,
+        "nearMagentaRange": [
+          0,
+          0
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 21.24,
+        "maxDelta": 28.78,
+        "gif": [
+          {
+            "file": "previews/young-wizard-idle-preview.gif",
+            "frames": 12,
+            "durationMs": 1600,
+            "size": [
+              320,
+              320
+            ],
+            "durationPerFrame": [
+              130,
+              130,
+              140,
+              130,
+              130,
+              140,
+              130,
+              130,
+              140,
+              130,
+              130,
+              140
+            ]
+          }
+        ]
+      },
+      {
+        "id": "young-wizard",
+        "state": "happy",
+        "frameCount": 12,
+        "durationMs": 1200,
+        "frameSize": 640,
+        "stripSize": [
+          7680,
+          640
+        ],
+        "stripBytes": 4521829,
+        "firstLastEqual": true,
+        "uniqueFrames": 11,
+        "bounds": [
+          [
+            52,
+            62,
+            587,
+            588
+          ],
+          [
+            51,
+            63,
+            586,
+            588
+          ],
+          [
+            54,
+            62,
+            588,
+            588
+          ],
+          [
+            52,
+            62,
+            586,
+            588
+          ],
+          [
+            52,
+            62,
+            586,
+            588
+          ],
+          [
+            52,
+            62,
+            587,
+            588
+          ],
+          [
+            51,
+            62,
+            586,
+            588
+          ],
+          [
+            53,
+            62,
+            587,
+            588
+          ],
+          [
+            51,
+            62,
+            586,
+            588
+          ],
+          [
+            53,
+            62,
+            587,
+            588
+          ],
+          [
+            52,
+            62,
+            587,
+            588
+          ],
+          [
+            52,
+            62,
+            587,
+            588
+          ]
+        ],
+        "baseRange": 0,
+        "centerRange": 2.5,
+        "nearMagentaRange": [
+          0,
+          0
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 21.75,
+        "maxDelta": 44.75,
+        "gif": [
+          {
+            "file": "previews/young-wizard-happy-preview.gif",
+            "frames": 12,
+            "durationMs": 1200,
+            "size": [
+              320,
+              320
+            ],
+            "durationPerFrame": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ]
+          }
+        ]
+      },
+      {
+        "id": "young-wizard",
+        "state": "tap",
+        "frameCount": 8,
+        "durationMs": 700,
+        "frameSize": 640,
+        "stripSize": [
+          5120,
+          640
+        ],
+        "stripBytes": 2865836,
+        "firstLastEqual": true,
+        "uniqueFrames": 7,
+        "bounds": [
+          [
+            52,
+            62,
+            587,
+            588
+          ],
+          [
+            53,
+            70,
+            586,
+            588
+          ],
+          [
+            54,
+            57,
+            589,
+            588
+          ],
+          [
+            53,
+            62,
+            588,
+            588
+          ],
+          [
+            53,
+            63,
+            587,
+            588
+          ],
+          [
+            51,
+            64,
+            584,
+            588
+          ],
+          [
+            53,
+            63,
+            587,
+            588
+          ],
+          [
+            52,
+            62,
+            587,
+            588
+          ]
+        ],
+        "baseRange": 0,
+        "centerRange": 4.0,
+        "nearMagentaRange": [
+          0,
+          0
+        ],
+        "allCornersPure": true,
+        "edgeClipping": false,
+        "meanDelta": 33.25,
+        "maxDelta": 59.5,
+        "gif": [
+          {
+            "file": "previews/young-wizard-tap-preview.gif",
+            "frames": 8,
+            "durationMs": 700,
+            "size": [
+              320,
+              320
+            ],
+            "durationPerFrame": [
+              90,
+              90,
+              90,
+              90,
+              90,
+              90,
+              80,
+              80
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

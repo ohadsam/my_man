@@ -50,7 +50,7 @@ Also run `/simplify` (reuse, simplification, efficiency) and `/code-review` on t
 Every user-visible change updates `docs/USER_GUIDE.md` (and the in-app guide, once it exists, in en + he; a test should check section titles exist in both). New setting/screen/feature ⇒ guide text, even one sentence.
 
 ## 4. Docs
-`README.md` (feature list, screenshots if UI changed), `docs/ARCHITECTURE.md`, `docs/RELEASING.md` if pipeline/setup changed. New strings go in **both** languages of `js/i18n.js` (parity test enforces keys + `{placeholders}`); Android strings in `values/` **and** `values-he/`.
+`README.md` (feature list, screenshots if UI changed), `docs/ARCHITECTURE.md`, `docs/RELEASING.md` if pipeline/setup changed. New strings go in **both** languages of `js/i18n.js` (parity test enforces keys + `{placeholders}`); Android strings in `values/` (Hebrew = default) **and** `values-en/`.
 
 ## 5. Skills
 If this run revealed a missing step or a wrong claim here, fix this file now (self-review of the checklist).
@@ -64,7 +64,7 @@ npm run e2e        # (ONLY="axe-core" npm run e2e runs one step) Playwright: boo
 New logic ⇒ new unit test; new user flow ⇒ new e2e step; every fixed bug ⇒ a regression test. If e2e fails right at boot, suspect a bad import / stray `*/` in a new module: `node -e "import('./web/js/x.js')"`.
 Gotcha (real, from the sister project): untrusted keys must be checked with `Object.hasOwn(map, key)` - `key in map` / `map[key]` accept `__proto__`/`constructor`.
 Gotcha (real): `page.addInitScript` only applies on the next document load - `reload()` first. e2e starts in Hebrew/RTL (the default): `newPage({ lang: 'en' })` starts in English.
-Gotcha (real): glyphs like ‹ › in Android layouts do not mirror in RTL - put them in `values/` and `values-he/` strings. Native-only features cannot be exercised here: say so in the report and rely on CI compile/lint.
+Gotcha (real): glyphs like ‹ › in Android layouts do not mirror in RTL - put them in `values/` and `values-en/` strings. Native-only features cannot be exercised here: say so in the report and rely on CI compile/lint.
 Gotcha (real): grid/flex children default to `min-width:auto` - a time input or long word makes sheets wider than the screen; keep `min-width:0` on form controls.
 Gotcha (real): `el.replaceChildren(null)` renders the text "null" - use `setChildren()` from `util.js` or `h()` which flatten and skip null.
 

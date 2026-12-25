@@ -10,6 +10,9 @@ export const STRINGS = {
     settings: 'הגדרות', backupTitle: 'גיבוי והעברה למכשיר חדש', backupHelp: 'יוצרים טקסט מוצפן בסיסמה עם כל האנשים, הקבוצות וההגדרות. שולחים אותו לעצמכם (למשל בוואטסאפ) ובמכשיר החדש מדביקים אותו כאן.', password: 'סיסמה (לפחות 6 תווים)', makeBackup: 'יצירת גיבוי', copy: 'העתקה', share: 'שיתוף', copied: 'הועתק', backupText: 'טקסט הגיבוי',
     importTitle: 'שחזור מגיבוי', pasteHere: 'הדביקו כאן את טקסט הגיבוי', importMerge: 'הוספה למה שיש כאן', importReplace: 'החלפת הכול', doImport: 'שחזור', 'e.weak': 'הסיסמה קצרה מדי', 'e.password': 'סיסמה שגויה או גיבוי פגום', 'e.format': 'זה לא נראה כמו גיבוי של myMan', imported: 'שוחזרו {n} אנשים', working: 'רגע...',
     driveMode: 'מצב נהיגה', driveShow: 'הצגה במצב נהיגה',
+    ring: 'מסגרת פרופיל', noRing: 'ללא', avatarPoke: 'לחצו על הדמות', animations: 'דמויות מונפשות', animationsHint: 'ברשימה ובעריכה. בטלפון עם מצב חיסכון או "הפחתת תנועה" הדמויות יישארו עומדות.', gallery: 'גלריית דמויות ואנימציות', galleryHint: 'כל הדמויות המונפשות, ההבעות, האפקטים והמסגרות. לחצו כדי לראות.', galleryChars: 'דמויות', galleryEffects: 'אפקטים', galleryRings: 'מסגרות פרופיל',
+    'st.happy': 'שמחה', 'st.tap': 'נגיעה', 'st.pickme': 'בחרו בי', 'ex.neutral': 'רגיל', 'ex.blink': 'קריצה', 'ex.smile': 'חיוך', 'ex.oh': 'וואו',
+    language: 'שפה', langHe: 'עברית', langEn: 'English',
     updates: 'עדכונים', curVersion: 'הגרסה שלך', checkNow: 'בדיקת עדכון', autoCheck: 'בדיקה אוטומטית פעם ביום', 'u.checking': 'בודק...', 'u.latest': 'יש לך את הגרסה האחרונה', 'u.available': 'גרסה {v} זמינה', installUpdate: 'הורדה והתקנה', 'u.downloading': 'מוריד... {p}%', 'u.installing': 'ההתקנה מתחילה, אשרו במסך שייפתח', 'u.permission': 'אפשרו התקנה מ-myMan במסך שנפתח, ואז לחצו שוב', 'u.error': 'לא הצלחנו (בדקו חיבור לאינטרנט). אפשר לנסות שוב', 'u.sha': 'הקובץ שהורד לא תקין ולכן לא הותקן', updateBanner: 'גרסה חדשה של myMan זמינה', updateNote: 'הבדיקה פונה רק אל GitHub של האפליקציה ולא שולחת מידע אישי.',
     needName: 'כתבו שם', moveUp: 'למעלה', moveDown: 'למטה', close: 'סגירה', search: 'חיפוש', noResults: 'לא נמצא',
     'a.call': 'שיחה', 'a.whatsapp': 'וואטסאפ', 'a.whatsappCall': 'שיחת וואטסאפ', 'a.whatsappVideo': 'וידאו בוואטסאפ', 'a.sms': 'הודעת SMS', 'a.email': 'אימייל',
@@ -26,6 +29,9 @@ export const STRINGS = {
     settings: 'Settings', backupTitle: 'Backup and move to a new device', backupHelp: 'Creates a password-encrypted text with all your people, groups and settings. Send it to yourself (e.g. on WhatsApp) and paste it here on the new device.', password: 'Password (at least 6 characters)', makeBackup: 'Create backup', copy: 'Copy', share: 'Share', copied: 'Copied', backupText: 'Backup text',
     importTitle: 'Restore from a backup', pasteHere: 'Paste the backup text here', importMerge: 'Add to what is here', importReplace: 'Replace everything', doImport: 'Restore', 'e.weak': 'The password is too short', 'e.password': 'Wrong password or damaged backup', 'e.format': 'This does not look like a myMan backup', imported: 'Restored {n} people', working: 'One moment...',
     driveMode: 'Driving mode', driveShow: 'Show in driving mode',
+    ring: 'Profile ring', noRing: 'None', avatarPoke: 'Tap the character', animations: 'Animated characters', animationsHint: 'In the list and the editor. With battery saver or "reduce motion" on the phone, characters stay still.', gallery: 'Characters and animations gallery', galleryHint: 'All animated characters, expressions, effects and rings. Tap to see them move.', galleryChars: 'Characters', galleryEffects: 'Effects', galleryRings: 'Profile rings',
+    'st.happy': 'Happy', 'st.tap': 'Tap', 'st.pickme': 'Pick me', 'ex.neutral': 'Neutral', 'ex.blink': 'Blink', 'ex.smile': 'Smile', 'ex.oh': 'Oh',
+    language: 'Language', langHe: 'עברית', langEn: 'English',
     updates: 'Updates', curVersion: 'Your version', checkNow: 'Check for update', autoCheck: 'Check automatically once a day', 'u.checking': 'Checking...', 'u.latest': 'You have the latest version', 'u.available': 'Version {v} is available', installUpdate: 'Download and install', 'u.downloading': 'Downloading... {p}%', 'u.installing': 'Installing - confirm on the screen that opens', 'u.permission': 'Allow installs from myMan on the screen that opened, then tap again', 'u.error': 'Could not finish (check your internet connection). You can try again', 'u.sha': 'The downloaded file did not check out, so it was not installed', updateBanner: 'A new version of myMan is available', updateNote: 'The check talks only to the app\'s GitHub page and sends no personal data.',
     needName: 'Enter a name', moveUp: 'Up', moveDown: 'Down', close: 'Close', search: 'Search', noResults: 'No results',
     'a.call': 'Call', 'a.whatsapp': 'WhatsApp', 'a.whatsappCall': 'WhatsApp call', 'a.whatsappVideo': 'WhatsApp video', 'a.sms': 'SMS', 'a.email': 'E-mail',
@@ -33,5 +39,8 @@ export const STRINGS = {
     'c.coral': 'Coral', 'c.violet': 'Violet', 'c.teal': 'Teal', 'c.amber': 'Amber', 'c.green': 'Green', 'c.ink': 'Dark',
   },
 };
-export const LANG = (globalThis.navigator?.language || 'he').toLowerCase().startsWith('en') ? 'en' : 'he';
+/** Hebrew is the default on every phone; English only when the person chose it in Settings (stored per device). */
+const saved = (() => { try { return globalThis.localStorage?.getItem('myman.lang'); } catch { return null; } })();
+export const LANG = saved === 'en' ? 'en' : 'he';
+export const setLang = (l) => { try { globalThis.localStorage?.setItem('myman.lang', l === 'en' ? 'en' : 'he'); } catch { /* ignore */ } };
 export const t = (k, lang = LANG) => STRINGS[lang]?.[k] ?? STRINGS.he[k] ?? k;

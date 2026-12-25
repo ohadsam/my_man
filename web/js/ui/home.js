@@ -10,6 +10,7 @@ import { settingsDialog } from './settings.js';
 import { native } from '../native.js';
 import { run } from '../actions.js';
 import { getUpdate, onUpdate, installNow } from '../updates.js';
+import { burst } from '../motion.js';
 import { personForm, personMenu, groupManager } from './dialogs.js';
 
 let active = null;
@@ -57,7 +58,9 @@ export function renderHome(root) {
     handle.addEventListener('pointerdown', (e) => startDrag(e, p, li, root));
     return li;
   };
-  subscribe(draw); onUpdate(draw); draw();
+  let belled = false;
+  const ring = () => { const b = root.querySelector('.banner'); if (b && !belled) { belled = true; burst('bell-ring', b); } };
+  subscribe(draw); onUpdate(() => { draw(); ring(); }); draw(); ring();
 }
 
 /** Pointer-based drag: over a row = reorder before/after it; over a tab = move to that group (end). */

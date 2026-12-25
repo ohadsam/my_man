@@ -43,4 +43,10 @@ class WidgetLogicTest {
         assertEquals(listOf("call", "whatsapp", "whatsappCall", "whatsappVideo", "sms"), ActionLinks.available(s.people[0]))
         assertEquals(listOf("email"), ActionLinks.available(s.people[1]))
     }
+
+    @Test fun readsTheProfileRing() {
+        val json = """{"groups":[{"id":"g","name":"F","color":"coral"}],"people":[{"id":"p1","name":"A","group":"g","avatar":"mum-tote","ring":"neon","phones":["0501234567"]},{"id":"p2","name":"B","group":"g","phones":[]}]}"""
+        val s = StateParser.parse(json)
+        assertEquals("neon", s.people[0].ring); assertEquals("", s.people[1].ring)
+    }
 }

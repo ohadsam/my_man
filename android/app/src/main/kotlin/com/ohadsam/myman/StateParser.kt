@@ -6,7 +6,7 @@ import org.json.JSONObject
 data class Group(val id: String, val name: String, val color: String)
 data class Person(
     val id: String, val name: String, val group: String, val action: String, val avatar: String,
-    val contactKey: String, val phones: List<String>, val emails: List<String>, val drive: Boolean = false,
+    val contactKey: String, val phones: List<String>, val emails: List<String>, val drive: Boolean = false, val ring: String = "",
 )
 data class AppState(val groups: List<Group>, val people: List<Person>)
 
@@ -27,7 +27,7 @@ object StateParser {
                 if (!ID.matches(id) || name.isBlank()) null else Person(
                     id, name, it.optString("group").takeIf { g -> g in ids } ?: groups.firstOrNull()?.id ?: "",
                     it.optString("action", "call"), it.optString("avatar", "adult-neutral"), it.optString("contactKey"),
-                    it.optJSONArray("phones").strings(), it.optJSONArray("emails").strings(), it.optBoolean("drive", false),
+                    it.optJSONArray("phones").strings(), it.optJSONArray("emails").strings(), it.optBoolean("drive", false), it.optString("ring"),
                 )
             }
             AppState(groups, people)
