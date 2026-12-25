@@ -16,6 +16,7 @@ class SecureStore(context: Context) {
     private val tmp = File(context.filesDir, "state.enc.tmp")
 
     private fun key(): SecretKey {
+        testKey?.let { return it }
         val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
         (ks.getKey(ALIAS, null) as? SecretKey)?.let { return it }
         val gen = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
@@ -47,5 +48,9 @@ class SecureStore(context: Context) {
         } catch (e: Exception) { null }
     }
 
-    private companion object { const val ALIAS = "myman_state_key" }
+    companion object {
+        private const val ALIAS = "myman_state_key"
+        /** Tests only: the JVM has no Android Keystore, so a plain AES key stands in for it. Always null in the app. */
+        @JvmField @Volatile var testKey: SecretKey? = null
+    }
 }

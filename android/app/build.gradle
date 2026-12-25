@@ -23,9 +23,11 @@ android {
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = '17' }
     lint { abortOnError true; warningsAsErrors false }
+    testOptions { unitTests { includeAndroidResources = true } }
 }
 dependencies {
     implementation 'androidx.webkit:webkit:1.11.0'
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.json:json:20240303'
+    testImplementation 'org.robolectric:robolectric:4.12.2'   // inflates the widget layouts and runs the widget code on the JVM (no device needed)
 }
