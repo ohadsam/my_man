@@ -129,7 +129,7 @@ class WidgetRobolectricTest {
     @Test fun ownColourShowsTheBackgroundBitmapAndAThemeDoesNot() {
         val id = widget(); WidgetPrefs(ctx).setConfig(id, WidgetStyle.DEFAULT.copy(color = "#2F6FED"))
         assertEquals(View.VISIBLE, drawn(id).findViewById<View>(R.id.bg).visibility)
-        WidgetPrefs(ctx).setConfig(id, WidgetStyle.DEFAULT); assertEquals(View.GONE, drawn(id).findViewById<View>(R.id.bg).visibility)
+        val plain = widget(); WidgetPrefs(ctx).setConfig(plain, WidgetStyle.DEFAULT.copy(theme = "ocean")); assertEquals(View.GONE, drawn(plain).findViewById<View>(R.id.bg).visibility)
     }
     @Test fun ownColourAndPictureRowsDraw() {
         val id = widget(); WidgetPrefs(ctx).setConfig(id, WidgetStyle.DEFAULT.copy(color = "#FFFFFF", size = "compact")); assertTrue(rows(id).isNotEmpty()); assertTrue(drawn(id) != null)
