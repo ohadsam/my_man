@@ -1,13 +1,12 @@
 // Widget manager: every widget on the home screen with a live preview, its look (design, size, group, title) and saved designs.
 // On Android it reads/writes the real widgets through the bridge; in a plain browser it edits a demo so designs can still be saved.
-import { h, openDialog, setChildren } from '../util.js';
+import { h, button as btn, openDialog, setChildren } from '../util.js';
 import { t } from '../i18n.js';
 import { native } from '../native.js';
 import { getState, update } from '../store.js';
 import { addDesign, removeDesign } from '../model.js';
 import { WIDGET_THEMES, WIDGET_SIZES, MAX_WIDGET_TITLE } from '../widgetThemes.js';
 
-const btn = (label, cls, fn) => { const b = h('button', { type: 'button', class: cls }, label); b.addEventListener('click', fn); return b; };
 const themeOf = (id) => WIDGET_THEMES.find((x) => x.id === id) ?? WIDGET_THEMES[0];
 
 /** A small picture of the widget in a given look, using the real group/people of the app. */
@@ -43,8 +42,9 @@ function editor(state, w, onSaved) {
   const apply = h('select', {}, h('option', { value: '' }, t('wApplyDesign')), ...designs.map((d) => h('option', { value: d.id }, d.name)));
   apply.addEventListener('change', () => { const d = designs.find((x) => x.id === apply.value); if (!d) return; Object.assign(cfg, { theme: d.theme, size: d.size, pinned: d.pinned, title: d.title, mode: d.mode }); onSaved(cfg, 'redraw'); });
   const save = btn(t('wSave'), 'btn primary', () => { cfg.title = title.value; const ok = native ? native.saveWidget(w.id, cfg) : true; status.textContent = ok ? t('wSaved') : t('wSaveFailed'); });
+  const designName = h('input', { type: 'text', maxlength: 30, autocomplete: 'off', placeholder: t('wDesignName') });
   const saveDesign = btn(t('wSaveDesign'), 'btn', () => {
-    const name = prompt0(t('wDesignName')); if (!name) return;
+    const name = designName.value.trim() || `${t('wDesign')} ${(getState().designs ?? []).length + 1}`;
     update((s) => addDesign(s, { ...cfg, name })); status.textContent = t('wDesignSaved'); onSaved(cfg, 'designs');
   });
   draw();
@@ -52,10 +52,8 @@ function editor(state, w, onSaved) {
     h('p', { class: 'lbl' }, t('wTheme')), themes, h('p', { class: 'lbl' }, t('wSize')), radios('size', WIDGET_SIZES, t('wSize'), 'ws.'),
     h('label', { class: 'field' }, h('span', {}, t('wGroup')), group), h('label', { class: 'field' }, h('span', {}, t('wTitle')), title),
     h('p', { class: 'lbl' }, t('wMode')), mode, designs.length ? h('label', { class: 'field' }, h('span', {}, t('wDesigns')), apply) : null,
-    h('div', { class: 'row-end' }, saveDesign, save), status);
+    h('label', { class: 'field' }, h('span', {}, t('wDesignName')), designName), h('div', { class: 'row-end' }, saveDesign, save), status);
 }
-// window.prompt is unavailable in some WebViews: a tiny inline dialog would be nicer, but a name is optional here -> default name
-const prompt0 = (label) => (typeof globalThis.prompt === 'function' ? globalThis.prompt(label, '') : `${t('wDesign')} ${(getState().designs ?? []).length + 1}`);
 
 export function openWidgetManager(focusId = -1) {
   return openDialog(t('wManager'), (close) => {

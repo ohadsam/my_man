@@ -6,6 +6,7 @@
 - Only counts are kept: message text is never read, saved or sent. Missed calls need the call-log permission; messages need notification access. Both are asked only when you turn the feature on.
 - New "Permissions" screen in Settings: every permission, why it is needed and whether it is on, with a button to change it.
 - Long names now wrap to two lines instead of being cut off.
+- Fixes found by the release review: "Save as design" now has its own name field (it silently did nothing on the phone before), the widget set-up screen only accepts this app's widgets, and message counting refreshes the widget only when a count changes.
 
 ## 0.10.0
 - Widget manager (Settings -> Manage widgets): every widget on the home screen gets its own design (7 looks: follow phone, light, dark, sunset, ocean, forest, glass), row size (regular or compact), a single group or all groups, tabs or folders view, and an optional title.

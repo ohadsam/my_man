@@ -65,6 +65,7 @@ New logic ⇒ new unit test; new user flow ⇒ new e2e step; every fixed bug ⇒
 Gotcha (real, from the sister project): untrusted keys must be checked with `Object.hasOwn(map, key)` - `key in map` / `map[key]` accept `__proto__`/`constructor`.
 Gotcha (real): `page.addInitScript` only applies on the next document load - `reload()` first. e2e starts in Hebrew/RTL (the default): `newPage({ lang: 'en' })` starts in English.
 Gotcha (real): glyphs like ‹ › in Android layouts do not mirror in RTL - put them in `values/` and `values-en/` strings. Native-only features cannot be exercised here: say so in the report and rely on CI compile/lint.
+Gotcha (real, 0.11.0 review): `window.prompt/alert/confirm` do nothing in an Android WebView without a WebChromeClient - never use them for a flow (use an inline input). The CSP forbids `style=""` attributes: set `el.style.x = ...` from JS instead. A NotificationListener must redraw widgets only when a count really changed. An exported configure activity must check the widget id belongs to this app. `aria-label` on a bare `span` needs `role="img"`. Interactive controls are >= 44 px everywhere, including gallery/debug screens. The ledger (`docs/REQUESTS.md`) goes stale fast: tick finished items every release.
 Gotcha (real): grid/flex children default to `min-width:auto` - a time input or long word makes sheets wider than the screen; keep `min-width:0` on form controls.
 Gotcha (real): `el.replaceChildren(null)` renders the text "null" - use `setChildren()` from `util.js` or `h()` which flatten and skip null.
 
@@ -80,6 +81,8 @@ An update that never reaches the phone is a failed release, so check the whole p
 
 ## 6c. End of a big stage - FULL regression with screenshots (owner's rule)
 At the end of every big stage (feature batch, version with several changes, asset integration, refactor, before a phone test) run everything, not just the touched steps: `npm run check` + `npm test` + `npm run e2e` (every step, axe) + `node tests/e2e/journey.mjs <dir>` (every screen, he + en, usability audit, contact sheets - open and LOOK at them) + regenerate the guide JPEGs (`GUIDE_DIR=web/art/guide node tests/e2e/journey.mjs <dir>`) when the UI changed. Screenshots always come from the tests, never by hand; the in-app guide, `docs/USER_GUIDE.md`, search and What's New are updated with every visible change. Report counts, the findings table and what needs a phone.
+
+## 6d. In this repo the `/code-review` and `/simplify` skills assume the session's git repo is the working directory (they failed once from os_app_store): `cd` into my_man first, or do the pass by hand and say so.
 
 ## 7. Android verification = CI
 No Android SDK in the sandbox (`dl.google.com` blocked), so Kotlin is only compiled by GitHub Actions (`ci.yml` → *android*: unit tests, lint, release APK). Treat "push, wait, read the log" as mandatory - and after a `/simplify` pass that deletes "dead" Kotlin, grep every deleted name first (0.24.0: `notificationPermission()` was removed while `trackStart` still used it, and only CI caught it) (`get_job_logs` for failures). Pure logic that can be unit-tested on the JVM goes in `BridgeLimits`-style objects (no Android types) with tests in `android/app/src/test`.

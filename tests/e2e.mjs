@@ -45,12 +45,12 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   await page.getByRole('button', { name: L.settings, exact: true }).click(); await page.getByRole('button', { name: L.gallery }).click(); await page.waitForSelector('.gallery .sprite');
   await axe('gallery'); await noScroll('gallery'); await shot('3b-gallery'); await page.locator('.gallery .row .btn').nth(0).click(); await page.getByRole('button', { name: L.close }).last().click();
   // widget manager (browser demo): live preview follows the choices, a design can be saved and applied
-  page.once('dialog', (d) => d.accept('Mine')); await page.getByRole('button', { name: L.wManager }).click(); await page.waitForSelector('.wprev');
-  await page.locator('.wcard .swatch-theme').nth(3).click(); await page.locator('.wcard input[type=text]').fill('My widget');
+  await page.getByRole('button', { name: L.wManager }).click(); await page.waitForSelector('.wprev');
+  await page.locator('.wcard .swatch-theme').nth(3).click(); await page.locator('.wcard input[maxlength="20"]').fill('My widget');
   if (!(await page.locator('.wprev .wp-title').textContent()).includes('My widget')) fail(at('widget preview shows the title'));
   if (!(await page.locator('.wprev').evaluate((e) => e.style.background)).includes('gradient')) fail(at('widget preview follows the theme'));
   await axe('widget manager'); await noScroll('widget manager'); await shot('3c-widgets');
-  await page.getByRole('button', { name: L.wSaveDesign }).click(); await page.waitForSelector('.widgets h3:has-text("' + L.wDesigns + '")');
+  await page.locator('.wcard input[maxlength="30"]').fill('Mine'); await page.getByRole('button', { name: L.wSaveDesign }).click(); await page.waitForSelector('.widgets h3:has-text("' + L.wDesigns + '")');
   await page.getByRole('button', { name: L.close }).last().click(); await page.keyboard.press('Escape');
 
   // burger: change default action, then move to another group

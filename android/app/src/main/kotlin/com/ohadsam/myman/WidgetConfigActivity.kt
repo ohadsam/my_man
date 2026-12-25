@@ -13,7 +13,8 @@ class WidgetConfigActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID)
-        if (id == AppWidgetManager.INVALID_APPWIDGET_ID) { setResult(RESULT_CANCELED); finish(); return }
+        val ours = AppWidgetManager.getInstance(this).getAppWidgetIds(android.content.ComponentName(this, MyManWidget::class.java))
+        if (id == AppWidgetManager.INVALID_APPWIDGET_ID || id !in ours) { setResult(RESULT_CANCELED); finish(); return }
         MyManWidget.refresh(this, id)
         setResult(RESULT_OK, Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id))
         startActivity(Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_WIDGET, id).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP))

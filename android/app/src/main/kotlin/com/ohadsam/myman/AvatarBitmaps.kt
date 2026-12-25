@@ -16,11 +16,12 @@ import android.provider.ContactsContract
 object AvatarBitmaps {
     private const val SIZE = 96
     private val SAFE = Regex("^[a-z0-9-]{1,40}$")
+    private val rings = HashMap<String, Bitmap?>()   // at most 8 small bitmaps, reused for every row of every refresh
 
     fun forPerson(ctx: Context, p: Person): Bitmap? {
         val photo = if (p.contactKey.isNotEmpty()) contactPhoto(ctx, p.contactKey) else null
         val src = photo ?: avatar(ctx, p.avatar) ?: return null
-        val ring = if (p.ring.isNotEmpty()) asset(ctx, "art/rings/${p.ring}.webp", p.ring) else null
+        val ring = if (p.ring.isNotEmpty()) synchronized(rings) { rings.getOrPut(p.ring) { asset(ctx, "art/rings/${p.ring}.webp", p.ring) } } else null
         return if (ring == null) round(src) else withRing(src, ring)
     }
 

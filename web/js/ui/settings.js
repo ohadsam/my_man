@@ -1,5 +1,5 @@
 // Settings: encrypted backup / transfer (export, copy, share, restore with merge or replace).
-import { h, openDialog } from '../util.js';
+import { h, button as btn, openDialog } from '../util.js';
 import { t } from '../i18n.js';
 import { native } from '../native.js';
 import { getState, setState } from '../store.js';
@@ -14,7 +14,6 @@ import { exportBackup, importBackup, mergeStates, MIN_PASSWORD } from '../backup
 
 const names = () => ({ family: t('g.family'), friends: t('g.friends'), work: t('g.work') });
 const field = (label, input) => h('label', { class: 'field' }, h('span', {}, label), input);
-const btn = (label, cls, fn) => { const b = h('button', { type: 'button', class: cls }, label); b.addEventListener('click', fn); return b; };
 
 /** After a restore on Android: re-link people to this device's contacts (photos) by phone number. */
 function relink(state) {

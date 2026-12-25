@@ -15,3 +15,6 @@ export function openDialog(label, build) {
   d.addEventListener('click', (e) => { if (e.target === d) close(); });
   document.body.append(d); d.showModal(); return d;
 }
+
+/** A text button: `cls` is the class list (e.g. 'btn primary'). One helper for every dialog. */
+export function button(label, cls, onClick) { const b = h('button', { type: 'button', class: cls }, label); b.addEventListener('click', onClick); return b; }

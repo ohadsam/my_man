@@ -1,11 +1,10 @@
 // Indicators settings: what to show (missed calls, SMS, WhatsApp; number and/or sparkle) and the two permissions behind it. Off by default.
-import { h, openDialog, setChildren } from '../util.js';
+import { h, button as btn, openDialog, setChildren } from '../util.js';
 import { t } from '../i18n.js';
 import { native, onNativeEvent } from '../native.js';
 import { onIndicators, indicatorSettings, saveIndicatorSettings, clearIndicators } from '../indicators.js';
 import { permRow } from './permissions.js';
 
-const btn = (label, cls, fn) => { const b = h('button', { type: 'button', class: cls }, label); b.addEventListener('click', fn); return b; };
 const check = (key, label) => { const c = h('input', { type: 'checkbox' }); c.checked = !!indicatorSettings()[key]; c.addEventListener('change', () => saveIndicatorSettings({ [key]: c.checked }));
   return h('label', { class: 'check-row' }, c, h('span', {}, label)); };
 

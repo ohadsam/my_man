@@ -45,16 +45,16 @@ export function animate(box, id, { idle = true } = {}) {
   if (!def || !motionOn()) return ctl;
   const sp = sprite(src('anim', `${id}-idle`), def.idle.n); showFrame(sp, 0); box.append(sp);
   const pre = new Image(); pre.onload = () => { const a = box.querySelector('.avatar'); if (a && !a.classList.contains('photo')) a.style.visibility = 'hidden'; }; pre.src = src('anim', `${id}-idle`);
-  let stop = () => {}, visible = !io, current = 'idle', running = false;
+  let stop = () => {}, visible = !io, running = false;
   const start = (state, once) => {
-    stop(); current = state; const d = def[state === 'pickme' ? 'pickme' : state]; if (!d) return;
-    sp.style.backgroundImage = `url("${src(state === 'pickme' ? 'pickme' : 'anim', state === 'pickme' ? id : `${id}-${state}`)}")`; sp.style.backgroundSize = `${d.n * 100}% 100%`; sp.dataset.n = String(d.n);
+    stop(); const d = def[state]; if (!d) return;
+    sp.style.backgroundImage = `url("${state === 'pickme' ? src('pickme', id) : src('anim', `${id}-${state}`)}")`; sp.style.backgroundSize = `${d.n * 100}% 100%`; sp.dataset.n = String(d.n);
     running = true;
     stop = playClip(sp, d.n, d.ms, { loop: !once, onEnd: () => { start('idle', false); } });
   };
-  sp._visible = (v) => { visible = v; if (!v) { stop(); running = false; } else if (!running && idle) start(current === 'idle' ? 'idle' : 'idle', false); };
+  sp._visible = (v) => { visible = v; if (!v) { stop(); running = false; } else if (!running && idle) start('idle', false); };
   if (io) io.observe(sp); else if (idle) start('idle', false);
-  return { play: (state) => { if (visible && def[state === 'pickme' ? 'pickme' : state]) start(state, true); }, stop: () => { stop(); io?.unobserve(sp); } };
+  return { play: (state) => { if (visible && def[state]) start(state, true); }, stop: () => { stop(); io?.unobserve(sp); } };
 }
 
 /** One-shot (or short loop) effect centred on an element or on the screen. Cleans itself up. */

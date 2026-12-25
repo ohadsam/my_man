@@ -44,7 +44,7 @@ export function renderHome(root) {
   };
   const indLine = (p) => {
     const c = countsFor(p.id); if (p.quiet || !indicatorSettings().enabled || totalOf(c) === 0) return null;
-    const part = (n, icon, key) => (n > 0 ? h('span', { title: `${n} ${t(key)}`, 'aria-label': `${n} ${t(key)}` }, `${icon} `, h('b', {}, String(n))) : null);
+    const part = (n, icon, key) => (n > 0 ? h('span', { role: 'img', title: `${n} ${t(key)}`, 'aria-label': `${n} ${t(key)}` }, `${icon} `, h('b', {}, String(n))) : null);
     return h('div', { class: 'ind-line', role: 'status' }, part(c.calls, '📞', 'indCalls'), part(c.sms, '✉', 'indSms'), part(c.wa, '🟢', 'indWa'));
   };
   const row = (p, list) => {

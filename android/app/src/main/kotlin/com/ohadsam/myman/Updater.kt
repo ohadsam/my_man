@@ -68,9 +68,13 @@ class Updater(private val ctx: Context) {
 
     private fun get(url: String, max: Int): ByteArray {
         val c = open(url)
-        val bytes = try { c.inputStream.use { it.readBytes() } } finally { c.disconnect() }
-        if (bytes.size > max) throw Failure("size")
-        return bytes
+        try {
+            c.inputStream.use { input ->
+                val out = java.io.ByteArrayOutputStream(); val buf = ByteArray(8 * 1024)
+                while (true) { val n = input.read(buf); if (n < 0) break; if (out.size() + n > max) throw Failure("size"); out.write(buf, 0, n) }
+                return out.toByteArray()
+            }
+        } finally { c.disconnect() }
     }
 
     private companion object { const val MAX_APK = 80L * 1024 * 1024 }
