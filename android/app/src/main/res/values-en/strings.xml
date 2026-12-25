@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">myMan</string>
+    <string name="app_name">MyMan</string>
     <string name="widget_description">Your favourite people, one tap away</string>
-    <string name="widget_empty">Open myMan and add your favourite people</string>
+    <string name="widget_empty">Open MyMan and add your favourite people</string>
     <string name="cd_mode">Switch between tabs and folders</string>
     <string name="cd_menu">Menu</string>
     <string name="mode_folders_label">Folders</string>
@@ -27,7 +27,7 @@
     <string name="cd_drive">Driving mode</string>
     <string name="close">Close</string>
     <string name="cd_counts">%1$d missed calls, %2$d SMS, %3$d WhatsApp messages</string>
-    <string name="lock_title">myMan is locked</string>
+    <string name="lock_title">MyMan is locked</string>
     <string name="lock_text">To open it, confirm with your phone\'s screen lock (fingerprint, face, PIN or pattern).</string>
     <string name="lock_unlock">Unlock</string>
     <string name="car_channel">Driving mode in the car</string>

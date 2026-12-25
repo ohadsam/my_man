@@ -61,7 +61,7 @@ class Updater(private val ctx: Context) {
         if (!url.startsWith("https://")) throw Failure("url")
         val c = URL(url).openConnection() as HttpURLConnection
         c.connectTimeout = 10_000; c.readTimeout = 20_000; c.instanceFollowRedirects = true
-        c.setRequestProperty("User-Agent", "myMan-updater"); c.setRequestProperty("Accept", "application/vnd.github+json, application/octet-stream")
+        c.setRequestProperty("User-Agent", "MyMan-updater"); c.setRequestProperty("Accept", "application/vnd.github+json, application/octet-stream")
         if (c.responseCode != 200) { c.disconnect(); throw Failure("http") }
         return c
     }

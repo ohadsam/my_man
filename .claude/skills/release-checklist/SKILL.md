@@ -1,9 +1,9 @@
 ---
 name: release-checklist
-description: Mandatory checklist for every change to myMan (the owner's favourites-widget Android app, repo ohadsam/myMan) - standing rules, five reviews, tests with screenshots, docs, store catalog sync, ship and live verification. Use before calling anything done and whenever the owner says "run the release checklist".
+description: Mandatory checklist for every change to MyMan (the owner's favourites-widget Android app, repo ohadsam/MyMan) - standing rules, five reviews, tests with screenshots, docs, store catalog sync, ship and live verification. Use before calling anything done and whenever the owner says "run the release checklist".
 ---
 
-# Release checklist - myMan (specialised)
+# Release checklist - MyMan (specialised)
 App specifics: native Kotlin widgets + JS-in-WebView management UI; audience = the owner, Hebrew first/RTL, English equal; privacy first (contacts, call/notification counts never leave the device, no INTERNET by default); every release also updates the store entry in ohadsam/os_app_store (`docs/CATALOG.md` there). Kotlin builds only in CI - read the CI log, never claim success without it. Widget/permission/WhatsApp/Truecaller behaviour is verified only on a real phone - say so.
 
 

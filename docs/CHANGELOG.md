@@ -1,12 +1,13 @@
 # Changelog
 
-## Unreleased (next: 0.13.0)
+## 0.13.0
+- The app name is written "MyMan" everywhere (screens, manifest, Android label, texts, docs). The two logo lockup images still spell "myMan"; a ChatGPT prompt to redo them is ready (docs/prompts/MYMAN_LOCKUP_FIX_PROMPT.md).
 - My cars (Settings -> My cars): tick which paired Bluetooth devices are your cars (up to 10, e.g. one per car). When the phone connects to one, a notification appears; one tap opens driving mode. Android does not let an app open a screen by itself from the background, so it is a tap, not automatic. Asks for Bluetooth and notification permission only there. The list is per phone and not part of the backup.
 
 ## 0.12.0
 - WhatsApp country code is now a setting (Settings -> "Country code for WhatsApp", default 972): a number starting with 0 gets it, a number starting with + is never changed. Works in the app, widget, search and driving mode.
 - Restoring a backup with "add to what is there" now also brings saved widget designs (names that already exist are kept as they are); your own settings stay.
-- App lock (Settings -> Permissions -> App lock): myMan opens only after the phone's own unlock (fingerprint, face, PIN or pattern); it asks again after 30 seconds away. While it is on, screenshots and the recent-apps picture show nothing of the app. The widget and driving mode are not locked on purpose.
+- App lock (Settings -> Permissions -> App lock): MyMan opens only after the phone's own unlock (fingerprint, face, PIN or pattern); it asks again after 30 seconds away. While it is on, screenshots and the recent-apps picture show nothing of the app. The widget and driving mode are not locked on purpose.
 - Search box on the main screen (appears from 4 people): finds people in every group by name (with or without niqqud) or phone digits; clearing it brings the groups back.
 - Widget tests that run without a phone (Robolectric): every layout inflates and every look, size, mode and indicator combination draws in CI.
 
@@ -41,10 +42,10 @@
 
 ## 0.7.0
 - Driving mode: a dark, high-contrast full screen with one huge Speak button and big buttons for the people marked "Show in driving mode" (set in each person's menu; the first people are shown until you mark any). One tap runs the default action; "call Moshe" works by voice, and an unclear name shows the closest few to pick. The screen stays on. Open it from the widget header (car), the app header, or the long-press shortcut on the app icon.
-- App icon: the real myMan icon (adaptive, with a single-colour themed version).
+- App icon: the real MyMan icon (adaptive, with a single-colour themed version).
 
 ## 0.6.0
-Widget search and voice: a search button in the widget header opens a small window where you type or speak "call Moshe" / "תתקשר למשה" / "whatsapp Dana" / "שלח הודעה לדנה" (Hebrew and English). A clear match runs at once, otherwise the matches are listed to tap. The Pages deployment workflow was removed (myMan is an Android app; the page was never published).
+Widget search and voice: a search button in the widget header opens a small window where you type or speak "call Moshe" / "תתקשר למשה" / "whatsapp Dana" / "שלח הודעה לדנה" (Hebrew and English). A clear match runs at once, otherwise the matches are listed to tap. The Pages deployment workflow was removed (MyMan is an Android app; the page was never published).
 
 ## 0.5.0
 Settings with encrypted backup and device transfer: one password-protected text (AES-256-GCM, PBKDF2) holds all people, groups and settings; copy or share it, and restore on the new device either by adding to what is there (people matched by phone number) or by replacing everything; contact photos are re-linked by phone number on Android. Wrong password or damaged text is explained, never crashes.

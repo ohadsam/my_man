@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">myMan</string>
+    <string name="app_name">MyMan</string>
     <string name="widget_description">האנשים הקרובים שלי, במרחק לחיצה</string>
-    <string name="widget_empty">פתחו את myMan והוסיפו את האנשים הקרובים אליכם</string>
+    <string name="widget_empty">פתחו את MyMan והוסיפו את האנשים הקרובים אליכם</string>
     <string name="cd_mode">מעבר בין טאבים לתיקיות</string>
     <string name="cd_menu">תפריט</string>
     <string name="mode_folders_label">תיקיות</string>
@@ -27,7 +27,7 @@
     <string name="cd_drive">מצב נהיגה</string>
     <string name="close">סגירה</string>
     <string name="cd_counts">%1$d שיחות שלא נענו, %2$d הודעות SMS, %3$d הודעות WhatsApp</string>
-    <string name="lock_title">myMan נעולה</string>
+    <string name="lock_title">MyMan נעולה</string>
     <string name="lock_text">לפתיחה, אשרו עם נעילת המסך של הטלפון (טביעת אצבע, פנים, קוד או תבנית).</string>
     <string name="lock_unlock">פתיחה</string>
     <string name="car_channel">מצב נהיגה ברכב</string>

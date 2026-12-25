@@ -15,7 +15,7 @@ export async function exportBackup(state, password, iter = ITER) {
   const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await keyFor(password, salt, iter), enc.encode(JSON.stringify({ app: 'myman', exported: new Date().toISOString().slice(0, 10), state }))));
   return PREFIX + btoa(JSON.stringify({ i: iter, s: b64(salt), n: b64(iv), c: b64(ct) }));
 }
-/** Returns a sanitised state. Throws 'format' (not a myMan backup / damaged) or 'password' (wrong password or tampered). */
+/** Returns a sanitised state. Throws 'format' (not a MyMan backup / damaged) or 'password' (wrong password or tampered). */
 export async function importBackup(text, password, names) {
   const t = String(text).trim(); if (!t.startsWith(PREFIX) || t.length > 3_000_000) throw new Error('format');
   let box; try { box = JSON.parse(atob(t.slice(PREFIX.length))); } catch { throw new Error('format'); }

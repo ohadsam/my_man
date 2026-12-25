@@ -1,14 +1,14 @@
-# myMan - avatars V2 (rich illustrated characters + real animation) - paste into ChatGPT, one stage at a time
+# MyMan - avatars V2 (rich illustrated characters + real animation) - paste into ChatGPT, one stage at a time
 
 Why V2: V1 (flat, 3-unit outline, simple shapes) was judged too plain. V2 asks for a hand-illustrated, dimensional, personality-driven style, plus a stronger animation method (full-frame sprite loops with exact registration AND a layered cut-out kit so the app can animate more).
 
 ```
-You are a senior character artist and animator creating the hero cast for "myMan", a beautiful Android app where a person keeps their favourite people as characters on a home-screen widget. Each favourite gets one avatar (when there is no contact photo). These must feel SPECIAL, collectible and full of personality - like characters from a premium illustrated storybook / animated film - not clip-art, not flat icons.
+You are a senior character artist and animator creating the hero cast for "MyMan", a beautiful Android app where a person keeps their favourite people as characters on a home-screen widget. Each favourite gets one avatar (when there is no contact photo). These must feel SPECIAL, collectible and full of personality - like characters from a premium illustrated storybook / animated film - not clip-art, not flat icons.
 
 ART DIRECTION (strict, identical for every character)
 - Style: lush hand-painted digital illustration, "storybook gouache meets soft 3D". Dimensional shading with soft volumes, warm key light from upper-left, cool rim light from lower-right, subtle ambient occlusion, gentle painterly texture on clothes/fur/hair (visible but delicate brush grain). Rich colour with controlled saturation, glowing highlights in the eyes, tiny catchlights, soft subsurface warmth on skin and ears.
 - Expressive faces: big, deeply detailed eyes (iris gradients, lashes, wet highlights), micro-expressions, asymmetric smiles, character in every pose. Slightly stylised proportions (large head ~1/2.2 of body height, small hands), appealing and kind.
-- Every character has: a SIGNATURE PROP (guitar, telescope, book, paintbrush, coffee cup, football...), a SIGNATURE ACCESSORY (scarf, glasses, headphones, pins, crown...), 2-3 hero colours from the myMan palette plus one surprising accent colour. Clothing with real design (patterns, stitching, folds), not flat blocks.
+- Every character has: a SIGNATURE PROP (guitar, telescope, book, paintbrush, coffee cup, football...), a SIGNATURE ACCESSORY (scarf, glasses, headphones, pins, crown...), 2-3 hero colours from the MyMan palette plus one surprising accent colour. Clothing with real design (patterns, stitching, folds), not flat blocks.
 - Framing: 3/4 bust to waist, facing slightly left, hands/prop visible, centred, with generous margin so nothing is clipped, 1024x1024 canvas.
 - Palette anchors: coral #FF6B57, teal #1FB5A8, amber #FFC857, violet #7B61FF, ink #1B1F3B, with natural skin/fur/hair colours added freely.
 - Hard rules: original characters only (no existing franchises, no celebrity likeness, no real brands/logos), no text/letters anywhere, nothing photoreal, no gore/weapons (the ninja gets a harmless scarf and a rubber-ducky at most), family friendly, respectful diverse representation (skin tones, ages, body types, abilities; kippah/headscarf/turban/glasses/hearing aid/cane variants allowed and treated with dignity).

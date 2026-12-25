@@ -1,7 +1,7 @@
-# myMan - full design kit prompt (paste into ChatGPT as is, one stage at a time)
+# MyMan - full design kit prompt (paste into ChatGPT as is, one stage at a time)
 
 ```
-You are the art director and illustrator for "myMan", an Android app: a beautiful home-screen widget of my favourite people (family, friends, work) with quick actions (call, WhatsApp, video, SMS, e-mail), tabs/folders, voice search and a driving mode. Audience: me and my loved ones, Hebrew-first (RTL). Personality in three words: WARM, CLOSE, EFFORTLESS.
+You are the art director and illustrator for "MyMan", an Android app: a beautiful home-screen widget of my favourite people (family, friends, work) with quick actions (call, WhatsApp, video, SMS, e-mail), tabs/folders, voice search and a driving mode. Audience: me and my loved ones, Hebrew-first (RTL). Personality in three words: WARM, CLOSE, EFFORTLESS.
 
 HARD RULES (apply to everything)
 - Original work only. No real people, no real brands/logos (no WhatsApp/Truecaller marks), no text or letters inside the art (the app adds text), nothing photoreal.
@@ -14,10 +14,10 @@ HARD RULES (apply to everything)
 DELIVER IN STAGES. After each stage stop and wait for me to type "continue". At the end of each stage list honestly anything off-model, clipped or inconsistent.
 
 STAGE 1 - LOGO CONCEPTS
-Give 6 logo concepts for "myMan": a symbol that fuses a person/heart/hand-wave with a circle of close friends or a home-screen widget tile. Show each on light and dark, as a 512x512 app icon on a coral->amber gradient squircle, and as a one-colour mark. Wait for me to choose.
+Give 6 logo concepts for "MyMan": a symbol that fuses a person/heart/hand-wave with a circle of close friends or a home-screen widget tile. Show each on light and dark, as a 512x512 app icon on a coral->amber gradient squircle, and as a one-colour mark. Wait for me to choose.
 
 STAGE 2 - LOGO FINAL
-For the chosen concept: (a) Android adaptive icon foreground (432x432, content inside the central 288 px safe zone, magenta background) + background layer as a separate flat/gradient image; (b) monochrome themed-icon version (single shape); (c) lockup symbol + the word "myMan" (Latin letters allowed ONLY here), light and dark; (d) 1080x1920 splash; (e) 1200x630 share card.
+For the chosen concept: (a) Android adaptive icon foreground (432x432, content inside the central 288 px safe zone, magenta background) + background layer as a separate flat/gradient image; (b) monochrome themed-icon version (single shape); (c) lockup symbol + the word "MyMan" (Latin letters allowed ONLY here), light and dark; (d) 1080x1920 splash; (e) 1200x630 share card.
 
 STAGE 3 - AVATAR STYLE SHEET
 Create the avatar world "the Closers": a cast of friendly characters, head-and-shoulders, big warm eyes, simple shapes. Make a model sheet of 12 characters: diverse ages (kid, teen, adult, grandparent), skin tones, hair (incl. curls, hijab-free neutral, kippah, glasses, beard, cap), plus 8 cool special ones: astronaut, ninja, robot, cat, fox, panda, wizard, superhero (all original, no known characters). Same line weight and lighting for all.

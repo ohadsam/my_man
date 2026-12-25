@@ -1,4 +1,4 @@
-# myMan - context
+# MyMan - context
 Status: 0.11.0 - management UI, encrypted store, contacts, action links, first widget (tabs/folders, row burger), encrypted backup/transfer. Released: build-11 = 0.5.0 (store lists it); 0.6.0 released as build-13; 0.7.0 = build-16; 0.8.0 = build-19; 0.8.1 = new avatars; 0.9.0 = build-22 (art, Hebrew default); 0.10.0 = build-24 (widget manager); 0.11.0 (indicators, permissions screen) on the branch. Widget + bridge verified only by JVM unit tests, a mock e2e and the CI build - NOT on a real phone yet. Read docs/REQUESTS.md (ledger) and docs/ARCHITECTURE.md.
 Audience: the owner (Hebrew first, RTL; English equal), Android phone. Rules: owner's standing rules from .claude/skills/release-checklist (to be copied and specialised).
 Next: multiple widget designs + in-app widget manager, widget search/voice, export/import, driving mode, updates, indicators, integrate logo/animations.

@@ -160,7 +160,7 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   // updates: check from settings -> banner -> install
   await page.getByRole('button', { name: 'הגדרות', exact: true }).click(); await axe('settings with updates'); await page.getByRole('button', { name: 'בדיקת עדכון' }).click();
   await page.getByText('גרסה 0.8.0 זמינה').waitFor(); await page.getByRole('button', { name: 'סגירה' }).click();
-  await page.getByText('גרסה חדשה של myMan זמינה').waitFor(); await axe('update banner'); await page.locator('.banner .btn').click();
+  await page.getByText('גרסה חדשה של MyMan זמינה').waitFor(); await axe('update banner'); await page.locator('.banner .btn').click();
   if (!(await page.evaluate(() => window.__installed))) fail('native: update banner calls installUpdate');
   // widget manager with real widgets: two cards, edit + save goes to the bridge, add-widget asks the launcher
   await page.getByRole('button', { name: 'הגדרות', exact: true }).click(); await page.getByRole('button', { name: 'ניהול ווידג׳טים' }).click(); await page.waitForSelector('.wcard');

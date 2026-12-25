@@ -7,7 +7,7 @@ import android.os.Bundle
 
 /**
  * Shown by Android when a widget is added (and when it is reconfigured): confirms the widget at once with the default look, then opens
- * myMan on the widget manager for that widget, where design, size, group and title are chosen.
+ * MyMan on the widget manager for that widget, where design, size, group and title are chosen.
  */
 class WidgetConfigActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
