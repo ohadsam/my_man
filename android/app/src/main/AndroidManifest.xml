@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- INTERNET is used ONLY by Updater.kt (api.github.com / github.com releases of this app) for the update check and download. The WebView itself blocks network loads. See docs/ARCHITECTURE.md D17. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- INTERNET is used ONLY by Updater.kt (update check and download from this app's GitHub releases). The WebView blocks network loads. See docs/ARCHITECTURE.md D17. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- READ_CONTACTS is requested at runtime only when the person taps "add from contacts". -->
     <uses-permission android:name="android.permission.READ_CONTACTS"/>
     <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:allowBackup="false" android:supportsRtl="true"
