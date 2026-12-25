@@ -4,6 +4,7 @@
 - WhatsApp country code is now a setting (Settings -> "Country code for WhatsApp", default 972): a number starting with 0 gets it, a number starting with + is never changed. Works in the app, widget, search and driving mode.
 - Restoring a backup with "add to what is there" now also brings saved widget designs (names that already exist are kept as they are); your own settings stay.
 - App lock (Settings -> Permissions -> App lock): myMan opens only after the phone's own unlock (fingerprint, face, PIN or pattern); it asks again after 30 seconds away. While it is on, screenshots and the recent-apps picture show nothing of the app. The widget and driving mode are not locked on purpose.
+- Search box on the main screen (appears from 4 people): finds people in every group by name (with or without niqqud) or phone digits; clearing it brings the groups back.
 - Widget tests that run without a phone (Robolectric): every layout inflates and every look, size, mode and indicator combination draws in CI.
 
 ## 0.11.0

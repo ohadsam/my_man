@@ -35,6 +35,13 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   await addP('Dana', '054 987 6543'); await addP('Avi', '052 111 2222');
   if ((await names()).length !== 3) fail(at(`3 people, got ${await names()}`));
   await axe('list'); await noScroll('list'); await shot('3-list');
+  await addP('Eli', '053 000 1111');                                          // 4 people -> the search box appears
+  await page.locator('.find').fill('dan'); if ((await names()).join() !== 'Dana') fail(at(`search finds Dana only, got ${await names()}`));
+  if (await page.locator('.tabbar').isVisible()) fail(at('tabs hidden while searching')); await shot('3d-search');
+  await page.locator('.find').fill('0530001'); if ((await names()).join() !== 'Eli') fail(at('search by phone digits'));
+  await page.locator('.find').fill('zzz'); if (!(await page.locator('p.hint[role=status]').isVisible())) fail(at('no results message'));
+  await axe('search'); await page.locator('.find').fill(''); if ((await names()).length !== 4) fail(at('clearing search shows the group again')); if (!(await page.locator('.tabbar').isVisible())) fail(at('tabs back'));
+  await page.evaluate(() => { const k = 'myman.state.v1'; const st = JSON.parse(localStorage.getItem(k)); st.people = st.people.filter((p) => p.name !== 'Eli'); localStorage.setItem(k, JSON.stringify(st)); }); await page.reload(); await page.waitForSelector('.person');
   // art: animated character (frames really advance), profile ring, motion switch, gallery
   await page.waitForSelector('.person .sprite'); const pos = () => page.evaluate(() => document.querySelector('.person .sprite').style.backgroundPositionX);
   const seen = new Set(); for (let i = 0; i < 12; i++) { seen.add(await pos()); await page.waitForTimeout(150); } if (seen.size < 3) fail(at(`idle animation does not advance (${[...seen]})`));

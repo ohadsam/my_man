@@ -12,6 +12,7 @@
 - **Updates:** Settings -> Updates shows your version, a switch for the daily automatic check and a "Check for update" button. If a newer version exists, tap "Download and install" (the first time Android asks you to allow installs from myMan), then confirm on the screen that opens.
 - **Characters and rings:** when adding or editing a person, tap a character to see it move (tap the big picture to poke it), and pick a profile ring under it. Settings -> "Characters and animations gallery" shows everything; the switch there turns animation off.
 - **Language:** Settings -> Language (Hebrew is the default).
+- **Search:** with 4 or more people a search box appears under the title. Type part of a name or a phone number; people from all groups show. Clear the box to go back to the groups.
 - **Lock:** Settings -> Permissions -> App lock -> Turn on (the phone must have a screen lock). myMan then asks for your fingerprint/face/PIN when you open it and after you were away for more than 30 seconds. The widget and driving mode still work without it.
 - **WhatsApp country code:** Settings -> "Country code for WhatsApp" (default 972, Israel). A saved number that starts with 0 becomes +code in the WhatsApp link; numbers that already start with + stay as they are.
 - **Widgets:** when you add a widget, myMan opens on its design page. Later: Settings -> Manage widgets. Pick a look, row size, one group or all, and a title, then "Save to widget". "Save as design" keeps the look so you can give it to another widget.

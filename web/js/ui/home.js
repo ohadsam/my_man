@@ -3,7 +3,7 @@ import { h, setChildren } from '../util.js';
 import { t } from '../i18n.js';
 import { icon } from '../icons.js';
 import { getState, update, subscribe } from '../store.js';
-import { peopleIn, movePerson } from '../model.js';
+import { peopleIn, movePerson, search } from '../model.js';
 import { personAvatar } from './avatar.js';
 import { contactPicker } from './contacts.js';
 import { settingsDialog } from './settings.js';
@@ -15,11 +15,12 @@ import { countsFor, totalOf, indicatorSettings, onIndicators } from '../indicato
 import { personForm, personMenu, groupManager } from './dialogs.js';
 
 let active = null;
+let query = '';   // in-app search (people from every group); filters reset on reload, like the owner's rules say
 
 export function renderHome(root) {
   const draw = () => {
     const s = getState(); if (!s.groups.some((g) => g.id === active)) active = s.groups[0].id;
-    const list = peopleIn(s, active);
+    const grouped = peopleIn(s, active); const list = query ? search(s, query) : grouped;
     const tabs = h('div', { class: 'tabs', role: 'tablist', 'aria-label': t('groups') }, s.groups.map((g) => {
       const b = h('button', { type: 'button', class: `tab c-${g.color}`, role: 'tab', id: 'tab-' + g.id, 'data-group': g.id, 'aria-selected': String(g.id === active), 'aria-controls': 'panel' },
         h('span', { class: `dot c-${g.color}` }), h('span', { class: 'tab-name' }, g.name), h('span', { class: 'count' }, peopleIn(s, g.id).length));
@@ -35,12 +36,20 @@ export function renderHome(root) {
     add.addEventListener('click', () => personForm(getState(), null, { group: active }));
     const fromContacts = native ? h('button', { type: 'button', class: 'btn' }, h('span', {}, t('fromContacts'))) : null;
     fromContacts?.addEventListener('click', () => contactPicker(getState(), active));
-    const ul = h('div', { class: 'panel', id: 'panel', role: 'tabpanel', 'aria-labelledby': 'tab-' + active }, h('ul', { class: 'people' }, list.map((p) => row(p, list))));
+    const ul = h('div', { class: 'panel', id: 'panel', role: 'tabpanel', 'aria-labelledby': 'tab-' + active }, h('ul', { class: query ? 'people searching' : 'people' }, list.map((p) => row(p, list))));
+    const box = s.people.length >= 4 ? h('input', { type: 'search', class: 'find', value: query, placeholder: t('findPeople'), 'aria-label': t('findPeople'), autocomplete: 'off', maxlength: 40 }) : null;
+    box?.addEventListener('input', () => {                       // update only the list so the keyboard stays open
+      query = box.value; const found = query ? search(getState(), query) : peopleIn(getState(), active);
+      const inner = ul.querySelector('ul'); inner.classList.toggle('searching', !!query); inner.replaceChildren(...found.map((p) => row(p, found))); tabbar.hidden = !!query;
+      hint.textContent = query && !found.length ? t('noResults') : ''; hint.hidden = !hint.textContent;
+    });
+    const tabbar = h('div', { class: 'tabbar' }, tabs, manage); tabbar.hidden = !!query;
+    const hint = h('p', { class: 'hint', role: 'status' }, query && !list.length ? t('noResults') : ''); hint.hidden = !hint.textContent;
     setChildren(root, h('main', { class: 'home' },
       h('header', { class: 'top' }, h('h1', {}, t('appName')), h('div', { class: 'row-end' }, fromContacts, add, drive, cog)),
-      h('div', { class: 'tabbar' }, tabs, manage),
+      box, tabbar,
       getUpdate().state === 'available' ? h('div', { class: 'banner', role: 'status' }, h('span', {}, `${t('updateBanner')} (${getUpdate().version})`), (() => { const b = h('button', { type: 'button', class: 'btn primary' }, t('installUpdate')); b.addEventListener('click', installNow); return b; })()) : null,
-      s.people.length === 0 ? h('p', { class: 'hint' }, t('empty')) : list.length === 0 ? h('p', { class: 'hint' }, t('emptyGroup')) : null, ul));
+      s.people.length === 0 ? h('p', { class: 'hint' }, t('empty')) : !query && list.length === 0 ? h('p', { class: 'hint' }, t('emptyGroup')) : null, hint, ul));
   };
   const indLine = (p) => {
     const c = countsFor(p.id); if (p.quiet || !indicatorSettings().enabled || totalOf(c) === 0) return null;
