@@ -48,7 +48,8 @@ class WidgetRobolectricTest {
     private fun widget(): Int = shadowOf(mgr).createWidget(MyManWidget::class.java, R.layout.widget)
     private fun drawn(id: Int): View { MyManWidget.update(ctx, mgr, id); return shadowOf(mgr).getViewFor(id) }
     private fun factory(id: Int): android.widget.RemoteViewsService.RemoteViewsFactory {
-        val f = WidgetService().onGetViewFactory(Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)); f.onDataSetChanged(); return f
+        val svc = org.robolectric.Robolectric.buildService(WidgetService::class.java).create().get()
+        val f = svc.onGetViewFactory(Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)); f.onDataSetChanged(); return f
     }
     private fun rows(id: Int): List<View> { val f = factory(id); return (0 until f.count).map { apply(f.getViewAt(it)) } }
 
