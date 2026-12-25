@@ -44,3 +44,5 @@ h3 { margin:8px 0 0; font-size:1.05rem; } .hint-s { margin:0; color:var(--muted)
 .blob { font:13px/1.3 ui-monospace,monospace; color:inherit; background:var(--bg); border:2px solid var(--line); border-radius:12px; padding:8px; inline-size:100%; resize:vertical; }
 .status { margin:0; min-block-size:1.4em; font-weight:600; }
 [hidden] { display:none !important; }
+.banner { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; background:var(--card); border:2px solid var(--primary); border-radius:var(--r); padding:10px 12px; font-weight:600; }
+.check-row { display:flex; align-items:center; gap:10px; min-block-size:48px; } .check-row input { inline-size:24px; block-size:24px; min-block-size:0; }

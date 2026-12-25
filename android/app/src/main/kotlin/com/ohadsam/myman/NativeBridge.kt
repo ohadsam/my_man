@@ -57,6 +57,55 @@ class NativeBridge(private val activity: MainActivity, private val web: WebView)
     /** Opens the large, voice-first driving screen. */
     @JavascriptInterface fun openDriving() { activity.runOnUiThread { activity.startActivity(Intent(activity, DrivingActivity::class.java)) } }
 
+    // ---- updates (opt-in network use: only api.github.com / github.com releases of this app) ----
+    private val updater = Updater(activity)
+    private val prefs = activity.getSharedPreferences("settings", android.content.Context.MODE_PRIVATE)
+    @Volatile private var latest: UpdateInfo? = null
+    @Volatile private var busy = false
+
+    @JavascriptInterface fun appVersion(): String = updater.installedVersion()
+    @JavascriptInterface fun autoCheck(): Boolean = prefs.getBoolean("autoCheck", true)
+    @JavascriptInterface fun setAutoCheck(on: Boolean) { prefs.edit().putBoolean("autoCheck", on).apply() }
+
+    private fun emit(json: JSONObject) { web.post { web.evaluateJavascript("window.__myManEvent&&window.__myManEvent('update'," + json.toString() + ")", null) } }
+
+    /** Looks for a newer release in the background; the answer arrives as an 'update' event: state latest | available | error. */
+    @JavascriptInterface fun checkUpdate() {
+        if (busy) return; busy = true
+        Thread {
+            try {
+                prefs.edit().putLong("lastCheck", System.currentTimeMillis()).apply()
+                val info = updater.fetchLatest()
+                if (info == null) emit(JSONObject().put("state", "error").put("reason", "network"))
+                else if (UpdateLogic.isNewer(info.version, updater.installedVersion())) { latest = info; emit(JSONObject().put("state", "available").put("version", info.version)) }
+                else emit(JSONObject().put("state", "latest").put("version", info.version))
+            } finally { busy = false }
+        }.start()
+    }
+
+    /** Daily automatic check (if switched on); called when the app opens. */
+    fun autoCheckIfDue() { if (autoCheck() && System.currentTimeMillis() - prefs.getLong("lastCheck", 0) > 24L * 3600 * 1000) checkUpdate() }
+
+    /** Downloads, verifies and installs the update found by checkUpdate(). */
+    @JavascriptInterface fun installUpdate() {
+        val info = latest ?: return
+        if (busy) return
+        if (!activity.packageManager.canRequestPackageInstalls()) {
+            emit(JSONObject().put("state", "permission"))
+            activity.runOnUiThread { activity.startActivity(Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + activity.packageName)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+            return
+        }
+        busy = true
+        Thread {
+            try {
+                val apk = updater.download(info) { pct -> emit(JSONObject().put("state", "downloading").put("pct", pct)) }
+                updater.install(apk); emit(JSONObject().put("state", "installing"))
+            } catch (e: Updater.Failure) { emit(JSONObject().put("state", "error").put("reason", e.reason))
+            } catch (e: Exception) { emit(JSONObject().put("state", "error").put("reason", "network"))
+            } finally { busy = false }
+        }.start()
+    }
+
     @JavascriptInterface fun hasContacts(): Boolean =
         activity.checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED
 

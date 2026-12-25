@@ -9,6 +9,7 @@ import { contactPicker } from './contacts.js';
 import { settingsDialog } from './settings.js';
 import { native } from '../native.js';
 import { run } from '../actions.js';
+import { getUpdate, onUpdate, installNow } from '../updates.js';
 import { personForm, personMenu, groupManager } from './dialogs.js';
 
 let active = null;
@@ -36,6 +37,7 @@ export function renderHome(root) {
     setChildren(root, h('main', { class: 'home' },
       h('header', { class: 'top' }, h('h1', {}, t('appName')), h('div', { class: 'row-end' }, fromContacts, add, drive, cog)),
       h('div', { class: 'tabbar' }, tabs, manage),
+      getUpdate().state === 'available' ? h('div', { class: 'banner', role: 'status' }, h('span', {}, `${t('updateBanner')} (${getUpdate().version})`), (() => { const b = h('button', { type: 'button', class: 'btn primary' }, t('installUpdate')); b.addEventListener('click', installNow); return b; })()) : null,
       s.people.length === 0 ? h('p', { class: 'hint' }, t('empty')) : list.length === 0 ? h('p', { class: 'hint' }, t('emptyGroup')) : null, ul));
   };
   const row = (p, list) => {
@@ -55,7 +57,7 @@ export function renderHome(root) {
     handle.addEventListener('pointerdown', (e) => startDrag(e, p, li, root));
     return li;
   };
-  subscribe(draw); draw();
+  subscribe(draw); onUpdate(draw); draw();
 }
 
 /** Pointer-based drag: over a row = reorder before/after it; over a tab = move to that group (end). */

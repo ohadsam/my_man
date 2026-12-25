@@ -3,6 +3,7 @@ import { h, openDialog } from '../util.js';
 import { t } from '../i18n.js';
 import { native } from '../native.js';
 import { getState, setState } from '../store.js';
+import { getUpdate, onUpdate, checkNow, installNow } from '../updates.js';
 import { exportBackup, importBackup, mergeStates, MIN_PASSWORD } from '../backup.js';
 
 const names = () => ({ family: t('g.family'), friends: t('g.friends'), work: t('g.work') });
@@ -41,7 +42,22 @@ export function settingsDialog() {
         setState(next); say(t('imported').replace('{n}', String(inc.people.length))); inText.value = ''; inPw.value = '';
       } catch (e) { say(t('e.' + (e.message === 'password' ? 'password' : 'format')), true); }
     });
-    return h('div', { class: 'menu' }, h('h2', {}, t('settings')),
+    // updates (Android only)
+    let updates = null;
+    if (native) {
+      const msg = h('p', { class: 'status', role: 'status' });
+      const auto = h('input', { type: 'checkbox' }); auto.checked = native.autoCheck(); auto.addEventListener('change', () => native.setAutoCheck(auto.checked));
+      const check = btn(t('checkNow'), 'btn', checkNow); const install = btn(t('installUpdate'), 'btn primary', installNow); install.hidden = true;
+      const draw = (u) => {
+        const key = u.state === 'error' ? (u.reason === 'sha' ? 'u.sha' : 'u.error') : 'u.' + u.state;
+        msg.textContent = u.state === 'idle' ? '' : t(key).replace('{v}', u.version ?? '').replace('{p}', String(u.pct ?? 0));
+        install.hidden = !['available', 'permission'].includes(u.state); check.disabled = ['checking', 'downloading', 'installing'].includes(u.state);
+      };
+      draw(getUpdate()); const off = onUpdate(draw); queueMicrotask(() => document.querySelector('dialog[open]')?.addEventListener('close', off));
+      updates = [h('h3', {}, t('updates')), h('p', { class: 'hint-s' }, `${t('curVersion')}: ${native.appVersion()}. ${t('updateNote')}`),
+        h('label', { class: 'check-row' }, auto, h('span', {}, t('autoCheck'))), check, install, msg];
+    }
+    return h('div', { class: 'menu' }, h('h2', {}, t('settings')), updates,
       h('h3', {}, t('backupTitle')), h('p', { class: 'hint-s' }, t('backupHelp')), pw, make, out, row,
       h('h3', {}, t('importTitle')), inText, inPw, mode, restore, status,
       h('div', { class: 'row-end' }, btn(t('close'), 'btn ghost', close)));

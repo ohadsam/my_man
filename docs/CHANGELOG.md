@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.0
+- Updates from inside the app: a daily automatic check (can be switched off in Settings) and a "Check for update" button; when a newer version exists a banner offers "Download and install". The file comes only from this app's GitHub releases, is verified against its published SHA-256 and is installed by Android's installer over the existing app (your data stays).
+- New permissions, used only for this: Internet and "install apps". The app screens themselves still cannot load anything from the network.
+
 ## 0.7.0
 - Driving mode: a dark, high-contrast full screen with one huge Speak button and big buttons for the people marked "Show in driving mode" (set in each person's menu; the first people are shown until you mark any). One tap runs the default action; "call Moshe" works by voice, and an unclear name shows the closest few to pick. The screen stays on. Open it from the widget header (car), the app header, or the long-press shortcut on the app icon.
 - App icon: the real myMan icon (adaptive, with a single-colour themed version).

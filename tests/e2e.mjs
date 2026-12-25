@@ -93,6 +93,8 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
     window.__opened = JSON.parse(sessionStorage.getItem('mock.opened') || '[]');
     window.MyManNative = {
       loadState: () => sessionStorage.getItem('mock.state') || '', saveState: (j) => { sessionStorage.setItem('mock.state', j); return true; },
+      appVersion: () => '0.7.0', autoCheck: () => true, setAutoCheck: () => {}, installUpdate: () => { window.__installed = true; },
+      checkUpdate: () => setTimeout(() => window.__myManEvent('update', { state: 'available', version: '0.8.0' }), 20),
       openDriving: () => { window.__driving = (window.__driving || 0) + 1; },
       openUri: (u) => { window.__opened.push(u); sessionStorage.setItem('mock.opened', JSON.stringify(window.__opened)); return true; },
       hasContacts: () => granted, requestContacts: () => { granted = true; sessionStorage.setItem('mock.granted', '1'); setTimeout(() => window.__myManEvent('contacts', true), 20); },
@@ -114,6 +116,11 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   if (!(await page.evaluate(() => window.__opened)).includes('tel:0541112222')) fail('native: default action opened tel: link');
   await page.reload(); await page.waitForSelector('.person'); if ((await page.locator('.person .pname').textContent()) !== 'Dana Mock') fail('native: state persisted through the bridge');
   if (await page.evaluate(() => localStorage.getItem('myman.state.v1'))) fail('native: state must NOT be in localStorage');
+  // updates: check from settings -> banner -> install
+  await page.getByRole('button', { name: 'הגדרות', exact: true }).click(); await axe('settings with updates'); await page.getByRole('button', { name: 'בדיקת עדכון' }).click();
+  await page.getByText('גרסה 0.8.0 זמינה').waitFor(); await page.getByRole('button', { name: 'סגירה' }).click();
+  await page.getByText('גרסה חדשה של myMan זמינה').waitFor(); await axe('update banner'); await page.locator('.banner .btn').click();
+  if (!(await page.evaluate(() => window.__installed))) fail('native: update banner calls installUpdate');
   // driving mode: header button opens the native screen; the burger switch marks the person
   await page.getByRole('button', { name: 'מצב נהיגה' }).click(); if ((await page.evaluate(() => window.__driving)) !== 1) fail('native: driving button calls the bridge');
   await page.locator('.person').getByRole('button', { name: /תפריט/ }).click(); await axe('menu with driving switch'); await page.getByRole('switch', { name: 'הצגה במצב נהיגה' }).click();

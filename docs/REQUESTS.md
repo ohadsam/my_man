@@ -19,7 +19,7 @@ Status: [ ] planned · [~] in progress · [x] done · [!] limited (see note)
 - [x] R12 Several favourite groups: tabs in the app, and tabs or collapsible folders in the widget (code-verified, phone check pending). (family, friends, work...), navigable: tabs inside widget or collapse/expand (group-by).
 - [~] R13 (0.6.0: header search button + voice + command parser he/en; phone check pending, in-app global search still to do) Search in widget: typed or voice; "call Moshe" understood and executed from favourites.
 - [~] R14 (0.7.0 built; phone check pending, auto-start with car Bluetooth not done) Driving mode: large, minimal, voice-first.
-- [ ] R15 Auto update check + download/install updates from our GitHub releases.
+- [~] R15 (0.8.0 built; first real update can only be proven when a newer release exists; phone check pending) Auto update check + download/install updates from our GitHub releases.
 - [ ] R16 Published in the store OS APPs & Downs (catalog entry, kept current each release).
 - [!] R17 Truecaller integration - no public API: see ARCHITECTURE decision D5.
 - [!] R18 Per-person indicators: missed call / SMS / WhatsApp message waiting - see decision D4.
@@ -33,3 +33,4 @@ Status: [ ] planned · [~] in progress · [x] done · [!] limited (see note)
 
 ## Decisions to confirm
 - WhatsApp numbers: a number starting with a single 0 is treated as Israel (+972). Make the country configurable in settings (pending).
+- Updates default: daily automatic check is ON (owner asked for automatic checks); it only contacts GitHub and sends nothing personal; switch in Settings.

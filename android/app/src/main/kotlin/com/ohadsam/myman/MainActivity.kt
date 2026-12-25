@@ -25,6 +25,7 @@ class MainActivity : Activity() {
             javaScriptEnabled = true
             allowFileAccess = false
             allowContentAccess = false
+            blockNetworkLoads = true   // the page can only ever load the bundled assets
             cacheMode = WebSettings.LOAD_NO_CACHE
         }
         web.webViewClient = object : WebViewClient() {
@@ -35,6 +36,7 @@ class MainActivity : Activity() {
         bridge = NativeBridge(this, web)
         web.addJavascriptInterface(bridge!!, "MyManNative")
         setContentView(web)
+        bridge?.autoCheckIfDue()
         web.loadUrl("https://appassets.androidplatform.net/index.html")
     }
 

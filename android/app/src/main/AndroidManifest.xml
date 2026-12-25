@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- No INTERNET permission: the management UI is fully offline. An opt-in update check will add it later, with a written reason in ARCHITECTURE.md. -->
+<!-- INTERNET is used ONLY by Updater.kt (api.github.com / github.com releases of this app) for the update check and download. The WebView itself blocks network loads. See docs/ARCHITECTURE.md D17. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- READ_CONTACTS is requested at runtime only when the person taps "add from contacts". -->
     <uses-permission android:name="android.permission.READ_CONTACTS"/>
@@ -16,6 +18,7 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info"/>
         </receiver>
+        <receiver android:name=".InstallResultReceiver" android:exported="false"/>
         <service android:name=".WidgetService" android:exported="false" android:permission="android.permission.BIND_REMOTEVIEWS"/>
         <activity android:name=".DrivingActivity" android:exported="true" android:excludeFromRecents="true" android:taskAffinity=""
             android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>
