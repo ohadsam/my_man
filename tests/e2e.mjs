@@ -7,8 +7,8 @@ const server = await serve('web', 8099);
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const AXE = readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
 let bad = 0; const fail = (m) => { console.error('✖', m); bad++; };
-const T = { he: { add: 'הוספת איש', save: 'שמירה', groups: 'קבוצות', family: 'משפחה', friends: 'חברים', work: 'עבודה', menu: 'תפריט', settings: 'הגדרות', wManager: 'ניהול ווידג׳טים', wSaveDesign: 'שמירה כעיצוב', wDesigns: 'עיצובים שמורים', gallery: 'גלריית דמויות ואנימציות', close: 'סגירה', needName: 'כתבו שם', newGroup: 'קבוצה חדשה', remove: 'הסרה', del: 'מחיקת הקבוצה' },
-            en: { add: 'Add person', save: 'Save', groups: 'Groups', family: 'Family', friends: 'Friends', work: 'Work', menu: 'Menu', settings: 'Settings', wManager: 'Manage widgets', wSaveDesign: 'Save as design', wDesigns: 'Saved designs', gallery: 'Characters and animations gallery', close: 'Close', needName: 'Enter a name', newGroup: 'New group', remove: 'Remove', del: 'Delete group' } };
+const T = { he: { modeDark: 'כהה', accentViolet: 'סגול', modeAuto: 'לפי הטלפון', accentCoral: 'אלמוג', add: 'הוספת איש', save: 'שמירה', groups: 'קבוצות', family: 'משפחה', friends: 'חברים', work: 'עבודה', menu: 'תפריט', settings: 'הגדרות', wManager: 'ניהול ווידג׳טים', wSaveDesign: 'שמירה כעיצוב', wDesigns: 'עיצובים שמורים', gallery: 'גלריית דמויות ואנימציות', close: 'סגירה', needName: 'כתבו שם', newGroup: 'קבוצה חדשה', remove: 'הסרה', del: 'מחיקת הקבוצה' },
+            en: { modeDark: 'Dark', accentViolet: 'Violet', modeAuto: 'Follow phone', accentCoral: 'Coral', add: 'Add person', save: 'Save', groups: 'Groups', family: 'Family', friends: 'Friends', work: 'Work', menu: 'Menu', settings: 'Settings', wManager: 'Manage widgets', wSaveDesign: 'Save as design', wDesigns: 'Saved designs', gallery: 'Characters and animations gallery', close: 'Close', needName: 'Enter a name', newGroup: 'New group', remove: 'Remove', del: 'Delete group' } };
 
 for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   const L = T[lang]; const at = (m) => `${lang}/${theme}: ${m}`;
@@ -51,6 +51,13 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   await page.evaluate(() => localStorage.removeItem('myman.anim')); await page.reload(); await page.waitForSelector('.person .sprite');
   await page.getByRole('button', { name: L.settings, exact: true }).click(); await page.getByRole('button', { name: L.gallery }).click(); await page.waitForSelector('.gallery .sprite');
   await axe('gallery'); await noScroll('gallery'); await shot('3b-gallery'); await page.locator('.gallery .row .btn').nth(0).click(); await page.getByRole('button', { name: L.close }).last().click();
+  // app look: mode + accent apply at once and survive a reload
+  await page.getByRole('radio', { name: L.modeDark }).click(); await page.getByRole('radio', { name: L.accentViolet }).click();
+  if ((await page.evaluate(() => document.documentElement.dataset.theme + '/' + document.documentElement.dataset.accent)) !== 'dark/violet') fail(at('look applies at once'));
+  await axe('settings dark violet'); await page.reload(); await page.waitForSelector('.person');
+  if ((await page.evaluate(() => document.documentElement.dataset.theme + '/' + document.documentElement.dataset.accent)) !== 'dark/violet') fail(at('look survives reload'));
+  await page.getByRole('button', { name: L.settings, exact: true }).click(); await page.getByRole('radio', { name: L.modeAuto }).click(); await page.getByRole('radio', { name: L.accentCoral }).click();
+  if ((await page.evaluate(() => document.documentElement.dataset.accent)) !== 'coral') fail(at('look reset'));
   // country code setting persists (Settings -> WhatsApp country code)
   const reg = page.locator('dialog input[inputmode=numeric]'); if ((await reg.inputValue()) !== '972') fail(at('default country code is 972'));
   for (let i = 0; i < 5 && (await page.evaluate(() => JSON.parse(localStorage.getItem('myman.state.v1') ?? '{}').settings?.region)) !== '44'; i++) { await reg.fill('+44'); await reg.dispatchEvent('change'); await page.waitForTimeout(150); }

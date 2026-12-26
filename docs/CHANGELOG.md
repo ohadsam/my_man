@@ -1,9 +1,11 @@
 # Changelog
 
+## 0.15.0
+- App look (Settings -> App look): day/night mode (follow the phone, light, dark) and seven main colours. A colour list, not a free picker, so text always stays readable: a test checks every colour for contrast in light and dark.
 ## 0.14.0
 - Widgets: your own background colour (any colour; the text turns light or dark by itself so it stays readable) and your own background picture (chosen from the phone, cropped to the widget's shape and darkened a little). Both are in Settings -> Manage widgets, per widget; saved designs keep the colour (a picture stays on this phone and is not part of designs or the backup). Removing a widget deletes its picture.
 ## 0.13.0
-- The app name is written "MyMan" everywhere (screens, manifest, Android label, texts, docs). The two logo lockup images still spell "myMan"; a ChatGPT prompt to redo them is ready (docs/prompts/MYMAN_LOCKUP_FIX_PROMPT.md).
+- The app name is written "MyMan" everywhere (screens, manifest, Android label, texts, docs). The two logo lockup images were re-drawn by ChatGPT with "MyMan" (docs/prompts/MYMAN_LOCKUP_FIX_PROMPT.md).
 - My cars (Settings -> My cars): add as many cars as you have (up to 10). Each has a name, an icon and the paired Bluetooth device that means "I am in this car"; tap a car to edit or delete it. Cars are saved with everything else (encrypted, and in the backup; a car restored on a new phone matches by device name until you pick the device again). When the phone connects to a car's device, a notification "Connected: <car>" appears and one tap opens driving mode; each car can switch that off. Built the way findMyCar does it: a small background service (with its own notification) that also checks the connected devices every minute as a safety net, and comes back after a reboot. Android does not let an app open a screen by itself from the background, so it is a tap, not automatic.
 - Permissions screen now covers everything: contacts, call log, notification access, Bluetooth, notifications, running in the background, installing updates and the app lock. Every row has "Change in settings" that opens the right phone page (also after you said "no" and Android stopped asking), plus a button for the app's whole settings page.
 - A warning bar on the main screen when a feature you turned on (missed-call or message indicators, a car) is missing its permission, with a button to the Permissions screen.

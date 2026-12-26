@@ -5,4 +5,4 @@
 | Avatars V2: richer illustrated cast (24 characters, 4 worlds), 12-frame idle/happy/tap sprite loops, layered cut-out kit, effects, profile frames | prompt ready: `docs/prompts/MYMAN_AVATARS_V2_PROMPT.md` (the V1 avatars in 0.2.0 are placeholders) | nothing - V1 avatars are used meanwhile |
 | Avatars V2 delivery | 24 static avatars integrated in 0.8.1; animations (36 strips), layers, effects, rings, pick-me received in pieces - integration pending until all 26 packs are here | animated avatars in driving mode / selection |
 | Art V2 final delivery | RECEIVED and integrated in 0.9.0 | - |
-| Fix the wordmark in the two logo lockups to read MyMan (capital M) | `docs/prompts/MYMAN_LOCKUP_FIX_PROMPT.md` | waiting for the owner to run it |
+| Fix the wordmark in the two logo lockups to read MyMan (capital M) | `docs/prompts/MYMAN_LOCKUP_FIX_PROMPT.md` | RECEIVED: lockup-light.png and lockup-dark.png (1000x300, transparent, MyMan) replaced in design/myMan-kit/02-logo/; SVG outlines were not delivered (not needed: the lockups are not used in the app yet) |

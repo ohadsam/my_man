@@ -8,7 +8,7 @@ Status: [ ] planned · [~] in progress · [x] done · [!] limited (see note)
 - [x] R3 (done) ChatGPT prompts for logo, avatars, animations (docs/prompts/, PENDING_CHATGPT_PROMPTS.md); the final delivery was integrated in 0.9.0.
 - [~] R4 (illustrated cast, rings, effects, widget looks done; phone check pending) Very beautiful, very easy management; consistent design language.
 - [~] R5 (default per person + links done; WhatsApp call/video open the chat; widget pending) Per-person quick actions: call, WhatsApp chat/call/video, SMS, e-mail; per-person default + alternatives.
-- [~] R6 (language, animation switch, widget manager, indicators, permissions screen done; in-app search done in 0.12.0; app-wide colours/backgrounds still to do) In-app: management, settings, global search, views, colours, backgrounds.
+- [~] R6 (language, animation switch, widget manager, indicators, permissions screen done; in-app search done in 0.12.0; day/night mode + 7 accent colours in 0.15.0 (free colour or background picture for the whole app deliberately not offered: readability cannot be guaranteed)) In-app: management, settings, global search, views, colours, backgrounds.
 - [~] R7 (encrypted store, INTERNET only for updates, strict link allow-list done; app lock with the phone's own unlock done in 0.12.0 (phone check pending); encrypted export done (R11)) High security/privacy (INTERNET only for updates permission by default, encrypted store, optional biometric lock).
 - [x] R8 (done) GitHub Actions build (web checks, Kotlin tests, lint, signed APK, GitHub Release); repo ohadsam/my_man.
 - [x] R9 (done) release-checklist + app-development skills copied and specialised (.claude/skills).
@@ -19,7 +19,7 @@ Status: [ ] planned · [~] in progress · [x] done · [!] limited (see note)
 - [x] R24 (this release, phone check pending) WhatsApp country code configurable (default +972).
 - [~] R11 (encrypted backup + restore + merge + share done in 0.5.0; saved widget designs are part of it (0.10.0); live per-widget settings are not (ids differ per phone)) Export / import, share, and device-to-device migration of contacts, favourites, settings, widgets.
 - [x] R12 Several favourite groups: tabs in the app, and tabs or collapsible folders in the widget (code-verified, phone check pending). (family, friends, work...), navigable: tabs inside widget or collapse/expand (group-by).
-- [~] R13 (0.6.0: header search button + voice + command parser he/en; phone check pending, in-app global search still to do) Search in widget: typed or voice; "call Moshe" understood and executed from favourites.
+- [~] R13 (0.6.0: header search button + voice + command parser he/en; phone check pending; in-app global search done in 0.12.0) Search in widget: typed or voice; "call Moshe" understood and executed from favourites.
 - [~] R14 (0.7.0 built; 0.13.0: several cars with name/icon/device, saved + editable + in the backup, background watcher like findMyCar -> notification -> one tap; fully automatic start is blocked by Android 10+; phone check pending) Driving mode: large, minimal, voice-first.
 - [~] R15 (0.8.0 built; first real update can only be proven when a newer release exists; phone check pending) Auto update check + download/install updates from our GitHub releases.
 - [x] R16 (done, updated every release) Published in the store OS APPs & Downs (catalog entry, kept current each release).

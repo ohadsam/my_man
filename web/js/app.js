@@ -3,6 +3,7 @@ import { t, LANG } from './i18n.js';
 import { initStore } from './store.js';
 import { renderHome } from './ui/home.js';
 import { native } from './native.js';
+import './appLook.js';
 document.documentElement.lang = LANG;
 document.documentElement.dir = LANG === 'he' ? 'rtl' : 'ltr';
 document.title = t('appName');

@@ -84,3 +84,12 @@ h3 { margin:8px 0 0; font-size:1.05rem; } .hint-s { margin:0; color:var(--muted)
 .perm-act { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:flex-end; } .banner.warn { border-color:var(--primary); } .banner.warn ul { margin:4px 0 0; padding-inline-start:18px; }
 select { min-block-size:44px; font:inherit; max-inline-size:100%; }
 .own-color { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-block:8px; } .own-color input[type=color] { inline-size:64px; block-size:44px; padding:2px; border:1px solid var(--line); border-radius:10px; background:var(--card); }
+/* accent presets (checked for contrast in tests/look.test.js): [data-accent] sets the primary colour for light and dark */
+[data-accent=violet] { --primary:#5B3FD1; } [data-accent=violet][data-theme=dark] { --primary:#B4A3FF; }
+[data-accent=teal] { --primary:#0B7A71; } [data-accent=teal][data-theme=dark] { --primary:#4FD6C8; }
+[data-accent=green] { --primary:#1E7A4D; } [data-accent=green][data-theme=dark] { --primary:#5FD99A; }
+[data-accent=blue] { --primary:#1F5FBF; } [data-accent=blue][data-theme=dark] { --primary:#8DB8FF; }
+[data-accent=brown] { --primary:#8A5A00; } [data-accent=brown][data-theme=dark] { --primary:#FFC857; }
+[data-accent=ink] { --primary:#1B1F3B; } [data-accent=ink][data-theme=dark] { --primary:#F2F3FA; }
+.accent-grid { display:flex; flex-wrap:wrap; gap:8px; } .accent-grid button { inline-size:44px; block-size:44px; border-radius:50%; border:2px solid var(--line); cursor:pointer; padding:0; }
+.accent-grid button[aria-checked=true] { box-shadow:0 0 0 3px var(--ink); }
