@@ -44,3 +44,9 @@ Permissions: `NativeBridge.permissions()` reports contacts, callLog, notificatio
 
 ### D26 App look
 `js/appLook.js` stores `{mode, accent}` in localStorage `myman.look` (per phone, like the language) and sets `data-theme`/`data-accent` on `<html>`; `theme-boot.js` does the same before first paint. Accents are CSS presets overriding `--primary`; `tests/look.test.js` parses the CSS and fails if any accent has < 4.5:1 contrast as button text, on cards or on the page in light or dark. No free colour or background picture for the app itself, on purpose.
+
+### D27 No animation in driving mode
+Decision (0.15.0 review): `DrivingActivity` keeps still avatars. Moving pictures on a screen meant for a driver's glance are a safety cost, not a feature; the sprite player stays in the management UI and the widget. Revisit only if the owner asks.
+
+### Performance log
+0.15.0 (24 people, 4x CPU throttle): 60 fps, ~20 MB worst-case decoded art, 1 long task (~100 ms) at load, JS heap 3 MB; APK 5.8 MB.
