@@ -139,14 +139,16 @@ class WidgetRobolectricTest {
         MyManWidget().onDeleted(ctx, intArrayOf(id)); assertTrue(!WidgetImages.has(ctx, id))
     }
 
-    @Test fun smallAndWideWidgetsStartCompactInFolders() {
+    @Test fun smallAndWideWidgetsAreCountedAndStartCompactInFolders() {
         for (cls in listOf(MyManWidgetSmall::class.java, MyManWidgetWide::class.java)) {
             val id = shadowOf(mgr).createWidget(cls, R.layout.widget)
-            MyManWidget.update(ctx, mgr, id)
-            val c = WidgetPrefs(ctx).config(id)
-            assertEquals(WidgetStyle.SIZE_COMPACT, c.size); assertEquals(WidgetPrefs.MODE_FOLDERS, c.mode)
+            MyManWidget.update(ctx, mgr, id); assertNotNull(shadowOf(mgr).getViewFor(id))
             assertTrue(id in MyManWidget.allIds(ctx))
+            val kind = MyManWidget.kindForClass(cls.name); val c = WidgetStyle.defaultsFor(kind)
+            assertEquals(WidgetStyle.SIZE_COMPACT, c.size); assertEquals(WidgetPrefs.MODE_FOLDERS, c.mode)
         }
+        assertEquals(WidgetStyle.KIND_LARGE, MyManWidget.kindForClass(MyManWidget::class.java.name)); assertEquals(WidgetStyle.KIND_LARGE, MyManWidget.kindForClass(null))
+        assertEquals(WidgetStyle.DEFAULT, WidgetStyle.defaultsFor(WidgetStyle.KIND_LARGE))
     }
 
     @Test fun emergencyWidgetShowsTheChosenPersonOrAskToChoose() {

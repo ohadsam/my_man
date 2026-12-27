@@ -43,10 +43,9 @@ open class MyManWidget : AppWidgetProvider() {
             val mgr = AppWidgetManager.getInstance(context)
             return PROVIDERS.values.flatMap { mgr.getAppWidgetIds(ComponentName(context, it)).toList() }
         }
-        private fun kindOf(manager: AppWidgetManager, id: Int): String {
-            val cls = manager.getAppWidgetInfo(id)?.provider?.className
-            return PROVIDERS.entries.firstOrNull { it.value.name == cls }?.key ?: WidgetStyle.KIND_LARGE
-        }
+        /** Which size a provider class is (unknown or missing = large). Pure, so it can be tested without a launcher. */
+        fun kindForClass(className: String?): String = PROVIDERS.entries.firstOrNull { it.value.name == className }?.key ?: WidgetStyle.KIND_LARGE
+        private fun kindOf(manager: AppWidgetManager, id: Int): String = kindForClass(manager.getAppWidgetInfo(id)?.provider?.className)
 
         fun refresh(context: Context, id: Int) {
             val mgr = AppWidgetManager.getInstance(context)
