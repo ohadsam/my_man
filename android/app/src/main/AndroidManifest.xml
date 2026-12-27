@@ -7,6 +7,9 @@
     <uses-permission android:name="android.permission.READ_CONTACTS"/>
     <!-- READ_CALL_LOG: optional, only when the person turns on "missed call" indicators and allows it. Counts only; see docs/ARCHITECTURE.md D21. -->
     <uses-permission android:name="android.permission.READ_CALL_LOG"/>
+    <!-- Optional: only to put "my location" into the emergency message the person sends themselves. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
     <!-- Cars (Bluetooth): BLUETOOTH_CONNECT lists paired devices and tells which one connected; POST_NOTIFICATIONS shows the "open driving mode" tap;
          the foreground service keeps watching (as in findMyCar); BOOT_COMPLETED restarts it after a reboot. All asked only in Settings -> Permissions / My cars. -->
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
@@ -24,9 +27,21 @@
             </intent-filter>
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts"/>
         </activity>
-        <receiver android:name=".MyManWidget" android:exported="true" android:label="@string/app_name">
+        <receiver android:name=".MyManWidget" android:exported="true" android:label="@string/widget_label_large">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info"/>
+        </receiver>
+        <receiver android:name=".MyManWidgetSmall" android:exported="true" android:label="@string/widget_label_small">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_small"/>
+        </receiver>
+        <receiver android:name=".MyManWidgetWide" android:exported="true" android:label="@string/widget_label_wide">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_wide"/>
+        </receiver>
+        <receiver android:name=".EmergencyWidget" android:exported="true" android:label="@string/emergency_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_emergency"/>
         </receiver>
         <!-- Watches the saved cars' Bluetooth in the background (foreground service, see CarWatchService.kt). Never started unless a car has a linked device. -->
         <service android:name=".CarWatchService" android:exported="false" android:foregroundServiceType="connectedDevice|specialUse">
@@ -47,6 +62,8 @@
         </activity>
         <activity android:name=".DrivingActivity" android:exported="true" android:excludeFromRecents="true" android:taskAffinity=""
             android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>
+        <activity android:name=".EmergencyActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity=""
+            android:theme="@android:style/Theme.DeviceDefault.Light.Dialog"/>
         <activity android:name=".SearchActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity=""
             android:theme="@android:style/Theme.DeviceDefault.Light.Dialog" android:windowSoftInputMode="stateVisible|adjustResize"/>
         <activity android:name=".ActionActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity=""

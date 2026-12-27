@@ -38,3 +38,17 @@ Status: [ ] planned · [~] in progress · [x] done · [!] limited (see note)
 - Updates default: daily automatic check is ON (owner asked for automatic checks); it only contacts GitHub and sends nothing personal; switch in Settings.
 - R22 (0.9.0) Final ChatGPT art delivery integrated: 24 characters, 36 animations, 12 layer kits, 8 effects, 8 rings, 4 pick-me; Hebrew default language. Phone check pending.
 - R23 (0.11.0) Permissions screen listing every permission with its state.
+
+## Added in message 5 (all built in 0.16.0, phone check pending for the Android parts)
+- [~] R26 Quick dial: long-press an action button for every way to reach the person; launcher shortcuts for up to four favourites.
+- [~] R27 Emergency button: red widget + sheet (call, location by SMS/WhatsApp), contact chosen in Settings; nothing is sent automatically.
+- [~] R28 Widgets in several sizes: large, small (2x2), wide (4x2).
+- [~] R29 Last action in driving mode: one "again" button.
+- [~] R30 Seasonal / holiday themes (automatic by the Hebrew calendar or chosen).
+- [~] R31 Faces on the card (surprised when something waits, smile on tap) for the 12 characters that have expressions; not in the widget.
+- [x] R32 Soft sounds with an off switch.
+- [x] R33 Text size (normal / large / extra large).
+- [~] R34 TalkBack support: spoken names for every control (tested in the browser; a real TalkBack session on a phone is still needed).
+- [~] R35 Backup to Google Drive: through the phone's file picker (no Google account or network code in MyMan).
+- [x] R36 Family and sharing: send the app, share/import a widget design, setup file for a relative.
+

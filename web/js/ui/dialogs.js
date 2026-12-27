@@ -1,5 +1,7 @@
 // Dialogs: person form (add/edit), burger menu for one person, group manager.
+import { play } from '../sound.js';
 import { h, openDialog, setChildren } from '../util.js';
+import { run } from '../actions.js';
 import { t } from '../i18n.js';
 import { icon } from '../icons.js';
 import { avatarImg, personAvatar, ringImg } from './avatar.js';
@@ -26,7 +28,7 @@ export function personForm(state, person, defaults = {}) {
     const shown = () => ({ avatar: avatar ?? person?.avatar ?? defaultAvatar(name.value || '?'), ring, contactKey: '' });
     const drawPreview = (state) => {
       const av = personAvatar(shown()); av.setAttribute('role', 'button'); av.tabIndex = 0; av.setAttribute('aria-label', t('avatarPoke'));
-      const poke = () => { av.play('tap'); burst(themeEffect(shown().avatar), av); };
+      const poke = () => { play('happy'); av.play('tap'); burst(themeEffect(shown().avatar), av); };
       av.addEventListener('click', poke); av.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); poke(); } });
       setChildren(preview, av); if (state) setTimeout(() => av.play(state), 60); return av;
     };
@@ -62,6 +64,13 @@ export function personForm(state, person, defaults = {}) {
 const merge = (old, first) => (first.length ? [first[0], ...old.slice(1).filter((x) => x !== first[0])] : old.slice(1));
 
 /** Burger menu for one person: default action, move to group, edit, remove. Each choice applies immediately. */
+/** Long-press the action chip: every way to reach this person, one big button each, run right now (the default action is not changed). */
+export function quickDial(person) {
+  return openDialog(person.name, (close) => h('div', { class: 'menu' }, h('h2', {}, person.name), h('div', { class: 'choices' }, availableActions(person).map((a) => {
+    const b = h('button', { type: 'button', class: 'choice big' }, h('span', {}, t('a.' + a))); b.addEventListener('click', () => { close(); run(person, a); }); return b;
+  })), h('div', { class: 'row-end' }, button(t('close'), close, 'btn ghost'))));
+}
+
 export function personMenu(state, person) {
   return openDialog(person.name, (close) => {
     const acts = availableActions(person);

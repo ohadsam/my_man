@@ -4,6 +4,8 @@ import { initStore } from './store.js';
 import { renderHome } from './ui/home.js';
 import { native } from './native.js';
 import './appLook.js';
+import { installTapSound } from './sound.js';
+installTapSound();
 document.documentElement.lang = LANG;
 document.documentElement.dir = LANG === 'he' ? 'rtl' : 'ltr';
 document.title = t('appName');

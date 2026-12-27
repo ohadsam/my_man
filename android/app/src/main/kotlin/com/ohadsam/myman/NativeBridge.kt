@@ -21,7 +21,7 @@ class NativeBridge(private val activity: MainActivity, private val web: WebView)
 
     @JavascriptInterface fun saveState(json: String): Boolean {
         if (json.length > MAX_STATE) return false
-        return try { store.save(json); MyManWidget.refreshAll(activity); CarWatch.sync(activity); true } catch (e: Exception) { false }
+        return try { store.save(json); MyManWidget.refreshAll(activity); EmergencyWidget.refreshAll(activity); QuickDial.sync(activity); CarWatch.sync(activity); true } catch (e: Exception) { false }
     }
 
     /** Opens dialer/SMS/e-mail/WhatsApp chat. Never places a call by itself (tel: only opens the dialer). */
@@ -127,7 +127,7 @@ class NativeBridge(private val activity: MainActivity, private val web: WebView)
         return JSONObject().put("contacts", granted(Manifest.permission.READ_CONTACTS)).put("callLog", Indicators.hasCallLog(activity)).put("notifications", Indicators.hasNotificationAccess(activity))
             .put("install", activity.packageManager.canRequestPackageInstalls()).put("bluetooth", btGranted())
             .put("postNotifications", Build.VERSION.SDK_INT < 33 || granted(Manifest.permission.POST_NOTIFICATIONS))
-            .put("battery", pm.isIgnoringBatteryOptimizations(activity.packageName)).put("carWatch", CarWatch.running(activity)).toString()
+            .put("location", granted(Manifest.permission.ACCESS_COARSE_LOCATION) || granted(Manifest.permission.ACCESS_FINE_LOCATION)).put("battery", pm.isIgnoringBatteryOptimizations(activity.packageName)).put("carWatch", CarWatch.running(activity)).toString()
     }
     @JavascriptInterface fun requestCallLog() { activity.runOnUiThread { activity.requestPermissions(arrayOf(Manifest.permission.READ_CALL_LOG), REQ_CALLLOG) } }
     @JavascriptInterface fun openNotificationAccess() { activity.runOnUiThread { activity.startActivity(Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
@@ -152,6 +152,7 @@ class NativeBridge(private val activity: MainActivity, private val web: WebView)
         "callLog" -> listOf(Manifest.permission.READ_CALL_LOG)
         "bluetooth" -> if (Build.VERSION.SDK_INT >= 31) listOf(Manifest.permission.BLUETOOTH_CONNECT) else emptyList()
         "notifications" -> if (Build.VERSION.SDK_INT >= 33) listOf(Manifest.permission.POST_NOTIFICATIONS) else emptyList()
+        "location" -> listOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION)
         else -> null
     }
     /** Shows the system dialog; after "don't ask again" Android shows nothing, so the screen also offers the app's settings page. */
@@ -180,8 +181,7 @@ class NativeBridge(private val activity: MainActivity, private val web: WebView)
     fun onLockResult(ok: Boolean) { if (ok) { activity.lock.enabled = true; activity.lock.onUnlocked() }; web.post { web.evaluateJavascript("window.__myManEvent&&window.__myManEvent('permissions',null)", null) } }
 
     // ---- widget manager ----
-    private fun widgetIds(): List<Int> = android.appwidget.AppWidgetManager.getInstance(activity)
-        .getAppWidgetIds(android.content.ComponentName(activity, MyManWidget::class.java)).sorted()
+    private fun widgetIds(): List<Int> = MyManWidget.allIds(activity).sorted()
 
     /** The widgets currently on the home screen with their look: [{id,theme,size,pinned,title,mode}]. */
     @JavascriptInterface fun widgets(): String {
@@ -217,11 +217,48 @@ class NativeBridge(private val activity: MainActivity, private val web: WebView)
         } catch (e: Exception) { false }
     }
 
+    // ---- backup to a file (the system file picker lists Google Drive when it is installed; MyMan has no Google account or network code of its own) ----
+    private var pendingBackup: String? = null
+    /** Opens "save as" with the encrypted backup text. Only text that looks like a MyMan backup is accepted. */
+    @JavascriptInterface fun saveBackupFile(text: String): Boolean {
+        if (!BackupFileLogic.validText(text)) return false
+        pendingBackup = text
+        val name = BackupFileLogic.fileName(java.time.LocalDate.now().toString())
+        activity.runOnUiThread { try { @Suppress("DEPRECATION") activity.startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/octet-stream").putExtra(Intent.EXTRA_TITLE, name), MainActivity.REQ_BACKUP_SAVE) } catch (e: Exception) { pendingBackup = null } }
+        return true
+    }
+    @JavascriptInterface fun pickBackupFile(): Boolean {
+        activity.runOnUiThread { try { @Suppress("DEPRECATION") activity.startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), MainActivity.REQ_BACKUP_OPEN) } catch (e: Exception) { } }
+        return true
+    }
+    fun onBackupSaved(uri: Uri?) {
+        val text = pendingBackup; pendingBackup = null
+        if (uri == null || text == null) return
+        Thread {
+            val ok = try { activity.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.US_ASCII)) } != null } catch (e: Exception) { false }
+            web.post { web.evaluateJavascript("window.__myManEvent&&window.__myManEvent('backupSaved'," + ok + ")", null) }
+        }.start()
+    }
+    private fun readCapped(input: java.io.InputStream, max: Int): ByteArray {
+        val out = java.io.ByteArrayOutputStream(); val buf = ByteArray(8192)
+        while (out.size() <= max) { val n = input.read(buf); if (n <= 0) break; out.write(buf, 0, n) }
+        return out.toByteArray()
+    }
+    fun onBackupPicked(uri: Uri?) {
+        if (uri == null) return
+        Thread {
+            val text = try { activity.contentResolver.openInputStream(uri)?.use { readCapped(it, BackupFileLogic.MAX_BYTES + 1) }?.toString(Charsets.US_ASCII)?.trim() } catch (e: Exception) { null }
+            val ok = text != null && BackupFileLogic.validText(text)
+            web.post { web.evaluateJavascript("window.__myManEvent&&window.__myManEvent('backupFile'," + (if (ok) JSONObject.quote(text) else "null") + ")", null) }
+        }.start()
+    }
+
     @JavascriptInterface fun canPinWidget(): Boolean = android.appwidget.AppWidgetManager.getInstance(activity).isRequestPinAppWidgetSupported
     /** Asks the launcher to add another widget (the person confirms in the system dialog). */
-    @JavascriptInterface fun pinWidget(): Boolean {
+    @JavascriptInterface fun pinWidget(kind: String): Boolean {
         val mgr = android.appwidget.AppWidgetManager.getInstance(activity); if (!mgr.isRequestPinAppWidgetSupported) return false
-        activity.runOnUiThread { mgr.requestPinAppWidget(android.content.ComponentName(activity, MyManWidget::class.java), null, null) }; return true
+        val provider = MyManWidget.PROVIDERS[kind] ?: return false                // only the known sizes
+        activity.runOnUiThread { mgr.requestPinAppWidget(android.content.ComponentName(activity, provider), null, null) }; return true
     }
     /** The widget this launch is configuring (-1 = none); returned once. */
     @JavascriptInterface fun pendingWidget(): Int { val v = activity.pendingWidget; activity.pendingWidget = -1; return v }

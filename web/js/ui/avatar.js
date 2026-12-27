@@ -1,7 +1,8 @@
 // A person's picture: the contact's photo (Android) or the chosen illustrated avatar, optionally inside a profile ring, optionally animated.
 import { h } from '../util.js';
 import { native } from '../native.js';
-import { RINGS } from '../artList.js';
+import { RINGS, EXPR } from '../artList.js';
+import { moodOf } from '../mood.js';
 import { animate, ambient } from '../motion.js';
 import { countsFor, totalOf, indicatorSettings } from '../indicators.js';
 
@@ -24,8 +25,15 @@ export function personAvatar(p, { motion = true, size } = {}) {
   }
   if (box.classList.contains('ringed')) box.append(ringImg(p.ring));
   let ctl = { play() {}, stop() {} }, hasPhoto = false;
-  if (motion) ctl = animate(box, p.avatar);
-  box.play = (state) => { if (!hasPhoto) ctl.play(state); };
+  const faces = EXPR[p.avatar]; const face = (name) => `art/expr/${p.avatar}-${name}.webp`;
+  const mood = faces && indicatorSettings().enabled ? moodOf(totalOf(c), p.quiet) : 'neutral';
+  if (mood === 'oh') { img.src = face('oh'); box.dataset.mood = 'oh'; } else if (motion) ctl = animate(box, p.avatar);
+  let back = 0;
+  box.play = (state) => {
+    if (hasPhoto) return;
+    if (box.dataset.mood !== 'oh') ctl.play(state);
+    else { img.src = face('smile'); clearTimeout(back); back = setTimeout(() => { img.src = face('oh'); }, 1400); }
+  };
   if (native && p.contactKey) {
     const apply = (uri) => { if (uri) { hasPhoto = true; ctl.stop(); box.querySelector('.sprite:not(.ambient)')?.remove(); img.src = uri; img.style.visibility = ''; img.classList.add('photo'); } };
     if (photos.has(p.contactKey)) apply(photos.get(p.contactKey));

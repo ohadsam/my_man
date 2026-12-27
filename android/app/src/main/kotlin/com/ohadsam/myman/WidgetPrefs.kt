@@ -20,6 +20,7 @@ class WidgetPrefs(context: Context) {
     fun pinned(id: Int): String = sp.getString("pin$id", "") ?: ""
     fun title(id: Int): String = sp.getString("title$id", "") ?: ""
     fun color(id: Int): String = WidgetStyle.normColor(sp.getString("color$id", ""))
+    fun has(id: Int): Boolean = sp.contains("theme$id")
     fun config(id: Int) = WidgetStyle.Config(theme(id), size(id), pinned(id), title(id), mode(id), color(id))
     fun setConfig(id: Int, c: WidgetStyle.Config) = sp.edit().putString("theme$id", c.theme).putString("size$id", c.size).putString("pin$id", c.pinned)
         .putString("title$id", c.title).putString("mode$id", c.mode).putString("color$id", c.color).apply()

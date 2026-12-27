@@ -10,7 +10,7 @@ import android.net.Uri
 import android.widget.RemoteViews
 
 /** The home-screen widget: header (open app, tabs/folders switch), optional tab row, and a scrolling list of people. */
-class MyManWidget : AppWidgetProvider() {
+open class MyManWidget : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) { ids.forEach { update(context, manager, it) } }
 
     override fun onDeleted(context: Context, ids: IntArray) { val prefs = WidgetPrefs(context); ids.forEach { prefs.forget(it); WidgetImages.delete(context, it) } }
@@ -35,9 +35,17 @@ class MyManWidget : AppWidgetProvider() {
         private val TAB_IDS = intArrayOf(R.id.tab0, R.id.tab1, R.id.tab2, R.id.tab3, R.id.tab4)
 
         /** Re-reads the data and redraws every widget (called after the app saved or an action changed the state). */
-        fun refreshAll(context: Context) {
+        fun refreshAll(context: Context) { allIds(context).forEach { refresh(context, it) } }
+
+        /** The three sizes offered in the widget picker share all their code; only the first look differs (see WidgetStyle.defaultsFor). */
+        val PROVIDERS: Map<String, Class<out MyManWidget>> = mapOf(WidgetStyle.KIND_LARGE to MyManWidget::class.java, WidgetStyle.KIND_SMALL to MyManWidgetSmall::class.java, WidgetStyle.KIND_WIDE to MyManWidgetWide::class.java)
+        fun allIds(context: Context): List<Int> {
             val mgr = AppWidgetManager.getInstance(context)
-            mgr.getAppWidgetIds(ComponentName(context, MyManWidget::class.java)).forEach { refresh(context, it) }
+            return PROVIDERS.values.flatMap { mgr.getAppWidgetIds(ComponentName(context, it)).toList() }
+        }
+        private fun kindOf(manager: AppWidgetManager, id: Int): String {
+            val cls = manager.getAppWidgetInfo(id)?.provider?.className
+            return PROVIDERS.entries.firstOrNull { it.value.name == cls }?.key ?: WidgetStyle.KIND_LARGE
         }
 
         fun refresh(context: Context, id: Int) {
@@ -54,6 +62,7 @@ class MyManWidget : AppWidgetProvider() {
 
         fun update(context: Context, manager: AppWidgetManager, id: Int) {
             val prefs = WidgetPrefs(context); val state = StateParser.parse(SecureStore(context).load())
+            if (!prefs.has(id)) { val first = WidgetStyle.defaultsFor(kindOf(manager, id)); if (first != WidgetStyle.DEFAULT) prefs.setConfig(id, first) }
             val cfg = prefs.config(id); val picture = WidgetImages.picture(context, id)
             val look = WidgetTheming(context, cfg.theme, cfg.color, picture != null)
             val pinned = state.groups.firstOrNull { it.id == cfg.pinned }
@@ -100,3 +109,7 @@ class MyManWidget : AppWidgetProvider() {
         }
     }
 }
+
+/** Smaller sizes in the widget picker. Same widget, a different first size and look. */
+class MyManWidgetSmall : MyManWidget()
+class MyManWidgetWide : MyManWidget()

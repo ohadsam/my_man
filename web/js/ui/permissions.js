@@ -33,6 +33,7 @@ function rows(p) {
     permRow(t('permNotif'), t('permNotifWhy'), p.notifications, button(t('permOpen'), 'btn', () => native.openNotificationAccess()), () => native.openNotificationAccess()),
     permRow(t('permBluetooth'), t('permBluetoothWhy'), p.bluetooth, ask('bluetooth'), app),
     permRow(t('permPostNotif'), t('permPostNotifWhy'), p.postNotifications, ask('notifications'), () => native.openNotificationSettings()),
+    permRow(t('permLocation'), t('permLocationWhy'), p.location, ask('location'), app),
     permRow(t('permBattery'), t('permBatteryWhy'), p.battery, button(t('permOpen'), 'btn', () => native.openBatterySettings()), () => native.openBatterySettings()),
     permRow(t('permInstall'), t('permInstallWhy'), p.install, button(t('permOpen'), 'btn', () => native.openInstallSettings()), () => native.openInstallSettings()),
     lockRow(),

@@ -76,6 +76,8 @@ class MainActivity : Activity() {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == REQ_UNLOCK && resultCode == RESULT_OK) { lock.onUnlocked(); hideCover() }
         if (requestCode == REQ_PICTURE) bridge?.onPictureChosen(if (resultCode == RESULT_OK) data?.data else null)
+        if (requestCode == REQ_BACKUP_SAVE) bridge?.onBackupSaved(if (resultCode == RESULT_OK) data?.data else null)
+        if (requestCode == REQ_BACKUP_OPEN) bridge?.onBackupPicked(if (resultCode == RESULT_OK) data?.data else null)
         if (requestCode == REQ_LOCK_ENABLE) bridge?.onLockResult(resultCode == RESULT_OK)
     }
 
@@ -85,5 +87,5 @@ class MainActivity : Activity() {
         if (requestCode == NativeBridge.REQ_CONTACTS) bridge?.onPermissionResult(grantResults.firstOrNull() == android.content.pm.PackageManager.PERMISSION_GRANTED)
     }
 
-    companion object { const val EXTRA_WIDGET = "widgetId"; const val REQ_UNLOCK = 31; const val REQ_LOCK_ENABLE = 32; const val REQ_PICTURE = 33 }
+    companion object { const val EXTRA_WIDGET = "widgetId"; const val REQ_UNLOCK = 31; const val REQ_LOCK_ENABLE = 32; const val REQ_PICTURE = 33; const val REQ_BACKUP_SAVE = 34; const val REQ_BACKUP_OPEN = 35 }
 }

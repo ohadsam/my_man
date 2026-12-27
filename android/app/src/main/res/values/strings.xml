@@ -35,4 +35,19 @@
     <string name="car_notif_text">לחצו כדי לפתוח את מצב הנהיגה</string>
     <string name="car_watch_channel">מעקב אחר הרכב</string>
     <string name="car_watch_title">MyMan ממתינה לחיבור הרכב</string>
+    <string name="widget_label_large">MyMan - גדול</string>
+    <string name="widget_label_small">MyMan - קטן</string>
+    <string name="widget_label_wide">MyMan - רחב</string>
+    <string name="widget_description_emergency">כפתור חירום: חיוג ושליחת המיקום שלי לאדם שבחרתי</string>
+    <string name="emergency_label">🆘 חירום</string>
+    <string name="emergency_choose">בחרו איש קשר</string>
+    <string name="emergency_title">חירום</string>
+    <string name="emergency_call">📞  חיוג ל%1$s</string>
+    <string name="emergency_sms">📍  שליחת המיקום שלי ב-SMS</string>
+    <string name="emergency_wa">📍  שליחת המיקום שלי בווטסאפ</string>
+    <string name="emergency_text_loc">אני זקוק/ה לעזרה. המיקום שלי: %s</string>
+    <string name="emergency_text_noloc">אני זקוק/ה לעזרה. התקשרו אליי.</string>
+    <string name="emergency_cd">חירום: חיוג ל%1$s</string>
+    <string name="drive_again">↩  שוב: %1$s, %2$s</string>
+    <string name="shortcut_long">%1$s</string>
 </resources>

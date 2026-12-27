@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.16.0
+- **Text size** (Settings -> App look): normal / large / extra large; the whole app scales, no sideways scrolling.
+- **Soft sounds**: tiny synthesised tones on taps, poking a character and saving; one switch turns them off. No audio files.
+- **Season and holiday theme**: Hanukkah, Purim, Passover, Rosh Hashana, Sukkot, New Year, winter, summer. Taken from the phone's own Hebrew calendar (automatic) or chosen by hand; an emoji, a coloured line under the header and one friendly effect per visit. Decoration only.
+- **Faces on the card**: the 12 characters with expressions look surprised when a missed call or message waits for that person; tapping the action makes them smile.
+- **Family and sharing** (Settings): send the app to a relative with download steps; share a saved widget design as a pasteable code (and add one you received); prepare a password-protected setup (people, groups, designs) for a relative and import one you received. Cars, permissions and contact links are never included.
+- **Quick dial**: long-press a person's action button to see every way to reach them; long-press the MyMan icon on the home screen for one-tap shortcuts to up to four favourites.
+- **Emergency**: choose an emergency contact in Settings and add the red "Emergency" widget. Tapping it offers: call, send my location by SMS, send it on WhatsApp. Nothing is sent by itself; location is optional and only from the phone's last known position.
+- **Widget sizes**: the widget picker now offers Large (as before), Small (2x2) and Wide (4x2); small ones start compact and in folders.
+- **Driving mode**: one big "again" button for the last thing done from the driving screen.
+- **Backup to a file or Google Drive**: the encrypted backup can be saved through the phone's own file picker (Drive appears there if installed) and restored from a file. MyMan has no Google account or network code of its own.
+- **TalkBack**: a test now checks that every control has a spoken name; decoration is hidden from screen readers.
+- Not done on purpose: no animation in driving mode (driver safety); expressions are not shown in the widget (it only has still pictures).
+
 ## 0.15.0
 - App look (Settings -> App look): day/night mode (follow the phone, light, dark) and seven main colours. A colour list, not a free picker, so text always stays readable: a test checks every colour for contrast in light and dark.
 ## 0.14.0

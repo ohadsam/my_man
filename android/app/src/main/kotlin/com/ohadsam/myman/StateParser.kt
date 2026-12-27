@@ -8,7 +8,7 @@ data class Person(
     val id: String, val name: String, val group: String, val action: String, val avatar: String,
     val contactKey: String, val phones: List<String>, val emails: List<String>, val drive: Boolean = false, val ring: String = "", val quiet: Boolean = false, val region: String = ActionLinks.DEFAULT_REGION,
 )
-data class AppState(val groups: List<Group>, val people: List<Person>, val cars: List<CarLogic.Car> = emptyList())
+data class AppState(val groups: List<Group>, val people: List<Person>, val cars: List<CarLogic.Car> = emptyList(), val emergencyId: String = "")
 
 /** Reads the same JSON the web UI saves. Tolerant: anything malformed yields an empty state, never a crash. */
 object StateParser {
@@ -38,7 +38,8 @@ object StateParser {
                     CarLogic.Car(id, name.take(40), it.optString("icon", "🚗"), CarLogic.normAddress(d?.optString("a")), (d?.optString("n") ?: "").trim().take(40), it.optBoolean("notify", true))
                 }
             }.take(10)
-            AppState(groups, people, cars)
+            val emergency = root.optJSONObject("settings")?.optString("emergency").orEmpty().takeIf { id -> people.any { it.id == id } } ?: ""
+            AppState(groups, people, cars, emergency)
         } catch (e: Exception) { AppState(emptyList(), emptyList()) }
     }
 

@@ -21,6 +21,10 @@ object WidgetStyle {
     /** [color] = "#RRGGBB" for an own background colour (overrides the theme's background), or "". */
     data class Config(val theme: String, val size: String, val pinned: String, val title: String, val mode: String, val color: String = "")
     val DEFAULT = Config("auto", SIZE_COMFORTABLE, "", "", WidgetPrefs.MODE_TABS)
+    /** The first look of a freshly added widget, by the provider it came from: the small and wide widgets start compact, in folders (one list, no tab row). */
+    fun defaultsFor(kind: String): Config = when (kind) { KIND_SMALL, KIND_WIDE -> Config("auto", SIZE_COMPACT, "", "", WidgetPrefs.MODE_FOLDERS); else -> DEFAULT }
+    const val KIND_LARGE = "large"; const val KIND_SMALL = "small"; const val KIND_WIDE = "wide"
+    val KINDS = listOf(KIND_LARGE, KIND_SMALL, KIND_WIDE)
 
     fun theme(id: String): Theme = THEMES.firstOrNull { it.id == id } ?: THEMES[0]
 

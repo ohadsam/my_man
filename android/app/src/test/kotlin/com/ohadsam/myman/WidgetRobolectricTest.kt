@@ -138,4 +138,21 @@ class WidgetRobolectricTest {
         assertTrue(WidgetImages.has(ctx, id)); assertEquals(View.VISIBLE, drawn(id).findViewById<View>(R.id.bg).visibility); assertTrue(rows(id).isNotEmpty())
         MyManWidget().onDeleted(ctx, intArrayOf(id)); assertTrue(!WidgetImages.has(ctx, id))
     }
+
+    @Test fun smallAndWideWidgetsStartCompactInFolders() {
+        for (cls in listOf(MyManWidgetSmall::class.java, MyManWidgetWide::class.java)) {
+            val id = shadowOf(mgr).createWidget(cls, R.layout.widget)
+            MyManWidget.update(ctx, mgr, id)
+            val c = WidgetPrefs(ctx).config(id)
+            assertEquals(WidgetStyle.SIZE_COMPACT, c.size); assertEquals(WidgetPrefs.MODE_FOLDERS, c.mode)
+            assertTrue(id in MyManWidget.allIds(ctx))
+        }
+    }
+
+    @Test fun emergencyWidgetShowsTheChosenPersonOrAskToChoose() {
+        val id = shadowOf(mgr).createWidget(EmergencyWidget::class.java, R.layout.widget_emergency)
+        EmergencyWidget.draw(ctx, mgr, id); assertTrue(texts(shadowOf(mgr).getViewFor(id)).contains(ctx.getString(R.string.emergency_choose)))
+        SecureStore(ctx).save(state.replace("\"people\"", "\"settings\":{\"emergency\":\"p2\"},\"people\""))
+        EmergencyWidget.draw(ctx, mgr, id); assertTrue(texts(shadowOf(mgr).getViewFor(id)).contains("Dana"))
+    }
 }

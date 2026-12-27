@@ -1,11 +1,11 @@
 :root { --ink:#1B1F3B; --bg:#F7F7FC; --card:#fff; --line:#DCDDEB; --muted:#565A78; --primary:#C8412F; --on-primary:#fff; --coral:#FF6B57; --violet:#7B61FF; --teal:#1FB5A8; --amber:#FFC857; --green:#2BB673; --alert:#B3261E; --r:18px; }
 [data-theme=dark] { --ink:#F2F3FA; --bg:#14172B; --card:#1D2140; --line:#343960; --muted:#B5B9D6; --primary:#FF8573; --on-primary:#1B1F3B; --alert:#FF8F8A; --ink-dot:#F2F3FA; }
 * { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--ink); font:18px/1.45 system-ui,sans-serif; }
+body { margin:0; background:var(--bg); color:var(--ink); font:1.125rem/1.45 system-ui,sans-serif; }
 .ic { inline-size:24px; block-size:24px; flex:none; }
 h1,h2 { margin:0; } h1 { font-size:1.7rem; color:var(--primary); } h2 { font-size:1.3rem; }
 .home { max-inline-size:640px; margin-inline:auto; padding:16px; display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
-.top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px; }
 .btn,.icon-btn,.choice,.tab,.handle,.avatar-opt,.swatch { font:inherit; color:inherit; cursor:pointer; min-block-size:48px; border:2px solid var(--line); background:var(--card); border-radius:var(--r); display:inline-flex; align-items:center; justify-content:center; gap:8px; }
 .btn { padding:0 18px; font-weight:600; } .btn.primary { background:var(--primary); border-color:var(--primary); color:var(--on-primary); }
 .btn.ghost { background:transparent; } .btn.danger,.icon-btn.danger { color:var(--alert); border-color:var(--alert); }
@@ -93,3 +93,11 @@ select { min-block-size:44px; font:inherit; max-inline-size:100%; }
 [data-accent=ink] { --primary:#1B1F3B; } [data-accent=ink][data-theme=dark] { --primary:#F2F3FA; }
 .accent-grid { display:flex; flex-wrap:wrap; gap:8px; } .accent-grid button { inline-size:44px; block-size:44px; border-radius:50%; border:2px solid var(--line); cursor:pointer; padding:0; }
 .accent-grid button[aria-checked=true] { box-shadow:0 0 0 3px var(--ink); }
+/* text size (Settings -> App look): everything is in rem, so one root size scales the whole app */
+html[data-text=large] { font-size:19px; } html[data-text=xlarge] { font-size:22px; }
+/* season ribbon (js/seasons.js): a thin coloured line under the header and a small emoji; colours are decoration only, text colours never change */
+.season { margin-inline-start:6px; } html[data-season] .top { border-block-end:3px solid var(--season, var(--line)); padding-block-end:6px; }
+html[data-season=hanukkah] { --season:#1F5FBF; } html[data-season=purim] { --season:#C2185B; } html[data-season=pesach] { --season:#2BB673; }
+html[data-season=roshhashana] { --season:#C8412F; } html[data-season=sukkot] { --season:#1E7A4D; } html[data-season=newyear] { --season:#FFC857; }
+html[data-season=winter] { --season:#8DB8FF; } html[data-season=summer] { --season:#FFC857; }
+.mood-note { color:var(--muted); font-size:.85rem; }

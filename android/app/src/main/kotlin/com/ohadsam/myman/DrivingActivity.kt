@@ -28,6 +28,7 @@ class DrivingActivity : Activity() {
     private lateinit var state: AppState
     private lateinit var content: LinearLayout
     private lateinit var title: TextView
+    private lateinit var again: LinearLayout
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -41,16 +42,35 @@ class DrivingActivity : Activity() {
             addView(title, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)); addView(close, LinearLayout.LayoutParams(dp(120), dp(56)))
         }
         val speak = big("🎤  " + getString(R.string.drive_speak), Color.parseColor("#C8412F"), 24f, 128).apply { setOnClickListener { listen() } }
+        again = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         content = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         val scroll = ScrollView(this).apply { addView(content) }
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL; setBackgroundColor(Color.parseColor("#0E1020")); setPadding(dp(16), dp(16), dp(16), dp(16))
             addView(top)
             addView(speak, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(128)).apply { topMargin = dp(12); bottomMargin = dp(12) })
+            addView(again)
             addView(scroll, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         }
         setContentView(root)
         showPeople(chosen(), null)
+        showAgain()
+    }
+
+    /** One big "again" button for the last thing done from this screen (the most common next tap). */
+    private fun showAgain() {
+        again.removeAllViews()
+        val (id, action) = LastAction.decode(getSharedPreferences("driving", MODE_PRIVATE).getString("last", null)) ?: return
+        val p = state.people.firstOrNull { it.id == id } ?: return
+        if (ActionLinks.uriFor(action, p.phones, p.emails, p.region) == null) return
+        val b = big(getString(R.string.drive_again, p.name, ActionLabels.label(this, action)), Color.parseColor("#1F6F4A"), 20f, 72).apply { setOnClickListener { launch(p, action) } }
+        again.addView(b, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(72)).apply { bottomMargin = dp(12) })
+    }
+
+    private fun launch(p: Person, action: String): Boolean {
+        val ok = ActionRunner.open(this, action, p)
+        if (ok) { getSharedPreferences("driving", MODE_PRIVATE).edit().putString("last", LastAction.encode(p.id, action)).apply(); showAgain() }
+        return ok
     }
 
     private fun chosen(): List<Person> {
@@ -82,7 +102,7 @@ class DrivingActivity : Activity() {
         gravity = Gravity.CENTER; setPadding(dp(8), dp(8), dp(8), dp(8))
         background = GradientDrawable().apply { setColor(Color.parseColor("#1D2140")); cornerRadius = dp(28).toFloat(); setStroke(dp(3), groupColor) }
         AvatarBitmaps.forPerson(this@DrivingActivity, p)?.let { setCompoundDrawablesRelativeWithIntrinsicBounds(BitmapDrawable(resources, it).apply { setBounds(0, 0, dp(48), dp(48)) }, null, null, null) }
-        setOnClickListener { if (!ActionRunner.open(this@DrivingActivity, p.action, p)) Toast.makeText(this@DrivingActivity, R.string.no_match, Toast.LENGTH_SHORT).show() }
+        setOnClickListener { if (!launch(p, p.action)) Toast.makeText(this@DrivingActivity, R.string.no_match, Toast.LENGTH_SHORT).show() }
         }
     }
 
@@ -104,7 +124,7 @@ class DrivingActivity : Activity() {
         if (best == null) { Toast.makeText(this, R.string.no_match, Toast.LENGTH_SHORT).show(); return }
         if (ms.size == 1 || best.score >= ms[1].score + 15) {
             val action = cmd.action?.takeIf { ActionLinks.uriFor(it, best.person.phones, best.person.emails, best.person.region) != null } ?: best.person.action
-            ActionRunner.open(this, action, best.person)
+            launch(best.person, action)
         } else showPeople(ms.take(4).map { it.person }, getString(R.string.drive_which))
     }
 

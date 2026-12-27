@@ -1,9 +1,9 @@
 // Settings: encrypted backup / transfer (export, copy, share, restore with merge or replace).
 import { h, button as btn, openDialog } from '../util.js';
 import { t } from '../i18n.js';
-import { native } from '../native.js';
+import { native, onNativeEvent } from '../native.js';
 import { getState, setState, update } from '../store.js';
-import { setRegion } from '../model.js';
+import { setRegion, setEmergency } from '../model.js';
 import { motionOn, setMotion } from '../motion.js';
 import { openGallery } from './gallery.js';
 import { openWidgetManager } from './widgets.js';
@@ -13,16 +13,15 @@ import { openCars } from './cars.js';
 import { MODES, ACCENTS, getLook, setLook } from '../appLook.js';
 import { LANG, setLang } from '../i18n.js';
 import { getUpdate, onUpdate, checkNow, installNow } from '../updates.js';
+import { relink } from '../relink.js';
+import { openFamily } from './family.js';
+import { TEXTS } from '../appLook.js';
+import { soundOn, setSound, play } from '../sound.js';
+import { SEASON_IDS, seasonPref, setSeasonPref } from '../seasons.js';
 import { exportBackup, importBackup, mergeStates, MIN_PASSWORD } from '../backup.js';
 
 const names = () => ({ family: t('g.family'), friends: t('g.friends'), work: t('g.work') });
 const field = (label, input) => h('label', { class: 'field' }, h('span', {}, label), input);
-
-/** After a restore on Android: re-link people to this device's contacts (photos) by phone number. */
-function relink(state) {
-  if (!native || !native.hasContacts()) return state;
-  return { ...state, people: state.people.map((p) => (p.contactKey || !p.phones[0] ? p : { ...p, contactKey: native.findContactKey(p.phones[0]) || '' })) };
-}
 
 export function settingsDialog() {
   return openDialog(t('settings'), (close) => {
@@ -42,6 +41,11 @@ export function settingsDialog() {
     const inText = h('textarea', { class: 'blob', rows: 3, 'aria-label': t('pasteHere'), placeholder: t('pasteHere'), dir: 'ltr' });
     const inPw = h('input', { type: 'password', autocomplete: 'current-password', 'aria-label': t('password'), placeholder: t('password') });
     const mode = h('select', { 'aria-label': t('importTitle') }, h('option', { value: 'merge' }, t('importMerge')), h('option', { value: 'replace' }, t('importReplace')));
+    // backup to a file / Google Drive through the phone's own file picker (Android)
+    if (native) row.append(btn(t('saveFile'), 'btn', () => native.saveBackupFile(out.value)));
+    const pickFile = native ? btn(t('openFile'), 'btn', () => native.pickBackupFile()) : null;
+    const off = native ? onNativeEvent((n, v) => { if (n === 'backupFile') { if (v) { inText.value = v; say(t('fileLoaded')); } else say(t('e.format'), true); } if (n === 'backupSaved') say(v ? t('fileSaved') : t('fileFailed'), !v); }) : null;
+    queueMicrotask(() => document.querySelector('dialog[open]')?.addEventListener('close', () => off?.()));
     const restore = btn(t('doImport'), 'btn primary', async () => {
       say(t('working'));
       try {
@@ -72,16 +76,21 @@ export function settingsDialog() {
         b.addEventListener('click', () => { onPick(id); for (const o of row.children) o.setAttribute('aria-checked', String(o === b)); }); row.append(b); } return row; };
     const appearance = h('div', {}, h('h3', {}, t('lookTitle')),
       group(MODES, look.mode, t('lookMode'), (m) => t('mode.' + m), (m) => setLook({ mode: m }), 'choices'),
-      h('p', { class: 'lbl' }, t('lookAccent')), group(ACCENTS, look.accent, t('lookAccent'), (a) => t('accent.' + a), (a) => setLook({ accent: a }), 'accent-grid'));
+      h('p', { class: 'lbl' }, t('lookText')), group(TEXTS, look.text, t('lookText'), (x) => t('text.' + x), (x) => setLook({ text: x }), 'choices'),
+      h('p', { class: 'lbl' }, t('lookAccent')), group(ACCENTS, look.accent, t('lookAccent'), (a) => t('accent.' + a), (a) => setLook({ accent: a }), 'accent-grid'),
+      (() => { const sel = h('select', {}, ...['auto', 'off', ...SEASON_IDS].map((id) => h('option', { value: id }, t('season.' + id)))); sel.value = seasonPref(); sel.addEventListener('change', () => { setSeasonPref(sel.value); location.reload(); }); return h('label', { class: 'field' }, h('span', {}, t('seasonLabel')), sel); })(),
+      (() => { const c = h('input', { type: 'checkbox' }); c.checked = soundOn(); c.addEventListener('change', () => { setSound(c.checked); if (c.checked) play('happy'); }); return h('label', { class: 'check-row' }, c, h('span', {}, t('soundLabel'))); })());
     return h('div', { class: 'menu' }, h('h2', {}, t('settings')), appearance,
       h('label', { class: 'field' }, t('language'), (() => { const sel = h('select', {}, h('option', { value: 'he' }, t('langHe')), h('option', { value: 'en' }, t('langEn'))); sel.value = LANG; sel.addEventListener('change', () => { setLang(sel.value); location.reload(); }); return sel; })()),
       h('label', { class: 'check-row' }, (() => { const c = h('input', { type: 'checkbox' }); c.checked = motionOn(); c.addEventListener('change', () => { setMotion(c.checked); location.reload(); }); return c; })(), h('span', {}, t('animations'))),
-      h('p', { class: 'hint-s' }, t('animationsHint')), btn(t('gallery'), 'btn', () => openGallery()), btn(t('wManager'), 'btn', () => openWidgetManager()), (native ? btn(t('carsTitle'), 'btn', () => openCars()) : null), btn(t('indTitle'), 'btn', () => openIndicators()), btn(t('permissions'), 'btn', () => openPermissions()),
+      h('p', { class: 'hint-s' }, t('animationsHint')), btn(t('gallery'), 'btn', () => openGallery()), btn(t('wManager'), 'btn', () => openWidgetManager()), (native ? btn(t('carsTitle'), 'btn', () => openCars()) : null), btn(t('familyTitle'), 'btn', () => openFamily()), btn(t('indTitle'), 'btn', () => openIndicators()), btn(t('permissions'), 'btn', () => openPermissions()),
+      (() => { const sel = h('select', {}, h('option', { value: '' }, t('emergencyNone')), ...getState().people.map((p) => h('option', { value: p.id }, p.name))); sel.value = getState().settings?.emergency ?? ''; sel.addEventListener('change', () => update((st) => setEmergency(st, sel.value)));
+        return h('div', {}, h('label', { class: 'field' }, h('span', {}, t('emergencyWho')), sel), h('p', { class: 'hint-s' }, t('emergencyHint'))); })(),
       h('label', { class: 'field' }, h('span', {}, t('region')), (() => { const r = h('input', { type: 'text', inputmode: 'numeric', dir: 'ltr', maxlength: 4, autocomplete: 'off', value: getState().settings?.region ?? '972' });
         r.addEventListener('change', () => { update((s) => setRegion(s, r.value)); r.value = getState().settings.region; }); return r; })()), h('p', { class: 'hint-s' }, t('regionHint')),
       updates,
       h('h3', {}, t('backupTitle')), h('p', { class: 'hint-s' }, t('backupHelp')), pw, make, out, row,
-      h('h3', {}, t('importTitle')), inText, inPw, mode, restore, status,
+      h('h3', {}, t('importTitle')), inText, pickFile, inPw, mode, restore, status,
       h('div', { class: 'row-end' }, btn(t('close'), 'btn ghost', close)));
   });
 }

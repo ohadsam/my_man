@@ -50,3 +50,12 @@ Decision (0.15.0 review): `DrivingActivity` keeps still avatars. Moving pictures
 
 ### Performance log
 0.15.0 (24 people, 4x CPU throttle): 60 fps, ~20 MB worst-case decoded art, 1 long task (~100 ms) at load, JS heap 3 MB; APK 5.8 MB.
+
+### D28 Text size, sound, seasons
+Text size is `data-text` on `<html>` (root font-size; the CSS is all rem). Sounds are WebAudio tones (`js/sound.js`), no files. Seasons come from `Intl` with the Hebrew calendar (`js/seasons.js`), no date tables, no network; decoration only so contrast never changes.
+### D29 Family sharing without a server
+A design travels as `MYMAN-DESIGN:` + base64url JSON in any chat; the receiver re-validates with the normal sanitiser. A setup for a relative is the existing encrypted backup (people/groups/designs only), shared as text.
+### D30 Emergency
+`settings.emergency` = a person id (sanitised on read, ignored if the person is gone). `EmergencyWidget` -> `EmergencyActivity`: call, or open SMS/WhatsApp with the message already typed; Android's own app sends only when the person presses send. Location permission is optional and only the last known position is used (no tracking).
+### D31 Widget sizes and Drive
+Three receivers share one class (`MyManWidget`, `MyManWidgetSmall`, `MyManWidgetWide`); the first look of a new widget comes from `WidgetStyle.defaultsFor`. Drive backup uses `ACTION_CREATE_DOCUMENT` / `ACTION_OPEN_DOCUMENT` on the already-encrypted text, so no Google API, account or network permission is needed.

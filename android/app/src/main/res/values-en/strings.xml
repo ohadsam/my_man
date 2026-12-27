@@ -35,4 +35,19 @@
     <string name="car_notif_text">Tap to open driving mode</string>
     <string name="car_watch_channel">Watching for your car</string>
     <string name="car_watch_title">MyMan is waiting for your car</string>
+    <string name="widget_label_large">MyMan - Large</string>
+    <string name="widget_label_small">MyMan - Small</string>
+    <string name="widget_label_wide">MyMan - Wide</string>
+    <string name="widget_description_emergency">Emergency button: call and send my location to the person I chose</string>
+    <string name="emergency_label">🆘 Emergency</string>
+    <string name="emergency_choose">Choose a contact</string>
+    <string name="emergency_title">Emergency</string>
+    <string name="emergency_call">📞  Call %1$s</string>
+    <string name="emergency_sms">📍  Send my location by SMS</string>
+    <string name="emergency_wa">📍  Send my location on WhatsApp</string>
+    <string name="emergency_text_loc">I need help. My location: %s</string>
+    <string name="emergency_text_noloc">I need help. Please call me.</string>
+    <string name="emergency_cd">Emergency: call %1$s</string>
+    <string name="drive_again">↩  Again: %1$s, %2$s</string>
+    <string name="shortcut_long">%1$s</string>
 </resources>

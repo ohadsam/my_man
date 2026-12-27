@@ -7,8 +7,8 @@ const server = await serve('web', 8099);
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const AXE = readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
 let bad = 0; const fail = (m) => { console.error('✖', m); bad++; };
-const T = { he: { modeDark: 'כהה', accentViolet: 'סגול', modeAuto: 'לפי הטלפון', accentCoral: 'אלמוג', add: 'הוספת איש', save: 'שמירה', groups: 'קבוצות', family: 'משפחה', friends: 'חברים', work: 'עבודה', menu: 'תפריט', settings: 'הגדרות', wManager: 'ניהול ווידג׳טים', wSaveDesign: 'שמירה כעיצוב', wDesigns: 'עיצובים שמורים', gallery: 'גלריית דמויות ואנימציות', close: 'סגירה', needName: 'כתבו שם', newGroup: 'קבוצה חדשה', remove: 'הסרה', del: 'מחיקת הקבוצה' },
-            en: { modeDark: 'Dark', accentViolet: 'Violet', modeAuto: 'Follow phone', accentCoral: 'Coral', add: 'Add person', save: 'Save', groups: 'Groups', family: 'Family', friends: 'Friends', work: 'Work', menu: 'Menu', settings: 'Settings', wManager: 'Manage widgets', wSaveDesign: 'Save as design', wDesigns: 'Saved designs', gallery: 'Characters and animations gallery', close: 'Close', needName: 'Enter a name', newGroup: 'New group', remove: 'Remove', del: 'Delete group' } };
+const T = { he: { emergencyWho: 'איש קשר לחירום', textXl: 'ענק', textNormal: 'רגיל', soundLabel: 'צלילים עדינים בלחיצה', seasonLabel: 'ערכת עונה או חג', winter: 'חורף', seasonOff: 'כבוי', family: 'משפחה ושיתוף', modeDark: 'כהה', accentViolet: 'סגול', modeAuto: 'לפי הטלפון', accentCoral: 'אלמוג', add: 'הוספת איש', save: 'שמירה', groups: 'קבוצות', family: 'משפחה', friends: 'חברים', work: 'עבודה', menu: 'תפריט', settings: 'הגדרות', wManager: 'ניהול ווידג׳טים', wSaveDesign: 'שמירה כעיצוב', wDesigns: 'עיצובים שמורים', gallery: 'גלריית דמויות ואנימציות', close: 'סגירה', needName: 'כתבו שם', newGroup: 'קבוצה חדשה', remove: 'הסרה', del: 'מחיקת הקבוצה' },
+            en: { emergencyWho: 'Emergency contact', textXl: 'Extra large', textNormal: 'Normal', soundLabel: 'Soft tap sounds', seasonLabel: 'Season or holiday theme', winter: 'Winter', seasonOff: 'Off', family: 'Family and sharing', modeDark: 'Dark', accentViolet: 'Violet', modeAuto: 'Follow phone', accentCoral: 'Coral', add: 'Add person', save: 'Save', groups: 'Groups', family: 'Family', friends: 'Friends', work: 'Work', menu: 'Menu', settings: 'Settings', wManager: 'Manage widgets', wSaveDesign: 'Save as design', wDesigns: 'Saved designs', gallery: 'Characters and animations gallery', close: 'Close', needName: 'Enter a name', newGroup: 'New group', remove: 'Remove', del: 'Delete group' } };
 
 for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   const L = T[lang]; const at = (m) => `${lang}/${theme}: ${m}`;
@@ -17,6 +17,9 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   const page = await ctx.newPage(); const errs = [];
   page.on('console', (m) => m.type() === 'error' && errs.push(m.text())); page.on('pageerror', (e) => errs.push(String(e)));
   const shot = async (n) => { if (SHOTS) await page.screenshot({ path: `${SHOTS}/${lang}-${n}.png` }); };
+  // TalkBack: every control a person can reach has a spoken name (aria-label, label, text, title or placeholder)
+  const spoken = async (where) => { const bad = await page.evaluate(() => [...document.querySelectorAll('dialog[open] :is(button,[role=radio],[role=tab],input,select,textarea), main :is(button,[role=radio],[role=tab],input,select,textarea)')].filter((e) => !e.closest('[hidden]') && e.type !== 'hidden').filter((e) => !(e.getAttribute('aria-label') || e.labels?.[0]?.textContent || e.textContent || e.title || e.placeholder || '').trim()).map((e) => e.outerHTML.slice(0, 90)));
+    if (bad.length) fail(at(`unnamed controls at ${where}: ${bad.join(' | ')}`)); };
   const axe = async (where) => { await page.evaluate(AXE); const r = await page.evaluate(() => axe.run()); if (r.violations.length) fail(at(`axe at ${where}: ${r.violations.map((v) => v.id + ' ' + v.nodes.map((n) => n.target).join('|'))}`)); };
   const noScroll = async (where) => { if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fail(at(`horizontal scroll at 320px (${where})`)); };
   const tab = (name) => page.getByRole('tab', { name: new RegExp(name) });
@@ -58,6 +61,37 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   if ((await page.evaluate(() => document.documentElement.dataset.theme + '/' + document.documentElement.dataset.accent)) !== 'dark/violet') fail(at('look survives reload'));
   await page.getByRole('button', { name: L.settings, exact: true }).click(); await page.getByRole('radio', { name: L.modeAuto }).click(); await page.getByRole('radio', { name: L.accentCoral }).click();
   if ((await page.evaluate(() => document.documentElement.dataset.accent)) !== 'coral') fail(at('look reset'));
+  // text size scales everything without sideways scrolling; sound switch; season theme; TalkBack names
+  await spoken('settings'); await page.getByRole('radio', { name: L.textXl }).click();
+  if ((await page.evaluate(() => document.documentElement.dataset.text)) !== 'xlarge') fail(at('text size applies at once'));
+  if ((await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize))) < 21) fail(at('text size really grows'));
+  await axe('settings xlarge'); await noScroll('settings xlarge'); await shot('7b-settings-xlarge');
+  await page.getByRole('radio', { name: L.textNormal }).click();
+  const snd = page.getByLabel(L.soundLabel); await snd.uncheck(); if ((await page.evaluate(() => localStorage.getItem('myman.sound'))) !== '0') fail(at('sound switch off is stored')); await snd.check();
+  const emg = page.getByLabel(L.emergencyWho); await emg.selectOption({ index: 1 });
+  if (!(await page.evaluate(() => JSON.parse(localStorage.getItem('myman.state.v1')).settings.emergency))) fail(at('emergency contact is stored'));
+  await page.getByLabel(L.seasonLabel).selectOption('winter'); await page.waitForSelector('.person');
+  if ((await page.evaluate(() => document.documentElement.dataset.season)) !== 'winter' || (await page.locator('h1 .season[aria-hidden=true]').count()) !== 1) fail(at('season theme shows an emoji marked aria-hidden'));
+  await axe('home with season'); await spoken('home'); await shot('7c-home-winter');
+  await page.getByRole('button', { name: L.settings, exact: true }).click(); await page.getByLabel(L.seasonLabel).selectOption('off'); await page.waitForSelector('.person');
+  if ((await page.evaluate(() => document.documentElement.dataset.season)) !== undefined) fail(at('season off removes the theme'));
+  // quick dial: long-press (contextmenu) on the action chip lists every way to reach the person
+  await page.locator('.person .chip-btn').first().dispatchEvent('contextmenu');
+  if ((await page.locator('dialog[open] .choice.big').count()) < 2) fail(at('quick dial lists the ways to reach the person')); await axe('quick dial'); await spoken('quick dial'); await shot('7e-quickdial');
+  await page.getByRole('button', { name: L.close }).last().click();
+  // family and sharing: design code round trip + setup code (the share sheet is stubbed to capture the text)
+  await page.evaluate(() => { const k = 'myman.state.v1'; const st = JSON.parse(localStorage.getItem(k)); st.designs = [{ id: 'd-x', name: 'Test design', theme: 'sunset', size: 'large', pinned: '', title: 'Hi', mode: 'tabs', color: '#336699' }]; localStorage.setItem(k, JSON.stringify(st)); navigator.share = async (d) => { window.__shared = d.text; }; });
+  await page.reload(); await page.waitForSelector('.person'); await page.evaluate(() => { navigator.share = async (d) => { window.__shared = d.text; }; });
+  await page.getByRole('button', { name: L.settings, exact: true }).click(); await page.getByRole('button', { name: L.family }).click(); await spoken('family'); await axe('family'); await noScroll('family'); await shot('7d-family');
+  await page.locator('dialog[open] section').nth(1).getByRole('button').first().click(); await page.waitForTimeout(200);
+  const shared = await page.evaluate(() => window.__shared); if (!/MYMAN-DESIGN:[A-Za-z0-9_-]+/.test(shared ?? '')) fail(at('design share text has a code: ' + shared));
+  await page.locator('section.fam textarea').first().fill(shared); await page.locator('dialog[open] section').nth(1).getByRole('button').last().click();
+  if ((await page.evaluate(() => JSON.parse(localStorage.getItem('myman.state.v1')).designs.length)) !== 2) fail(at('imported design added'));
+  await page.locator('section.fam textarea').first().fill('garbage'); await page.locator('dialog[open] section').nth(1).getByRole('button').last().click();
+  if (!(await page.locator('dialog[open] .status.err').count())) fail(at('bad design text shows an error'));
+  await page.locator('dialog[open] section').nth(2).locator('input[type=password]').fill('secret1'); await page.locator('dialog[open] section').nth(2).getByRole('button').last().click(); await page.waitForTimeout(1500);
+  if (!/MYMAN1:/.test((await page.evaluate(() => window.__shared)) ?? '')) fail(at('setup share text has an encrypted code'));
+  await page.getByRole('button', { name: L.close }).last().click();
   // country code setting persists (Settings -> WhatsApp country code)
   const reg = page.locator('dialog input[inputmode=numeric]'); if ((await reg.inputValue()) !== '972') fail(at('default country code is 972'));
   for (let i = 0; i < 5 && (await page.evaluate(() => JSON.parse(localStorage.getItem('myman.state.v1') ?? '{}').settings?.region)) !== '44'; i++) { await reg.fill('+44'); await reg.dispatchEvent('change'); await page.waitForTimeout(150); }
@@ -143,7 +177,9 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
       pairedDevices: () => JSON.stringify({ granted: !!(window.__perm || {}).bluetooth, devices: (window.__perm || {}).bluetooth ? [{ a: 'AA:BB:CC:DD:EE:FF', n: 'Mazda BT' }, { a: '11:22:33:44:55:66', n: 'Headphones' }] : [] }),
       requestPermission: (n) => { window.__asked = [...(window.__asked || []), n]; window.__perm = { ...(window.__perm || {}), [n]: true }; return true; }, openAppSettings: () => { window.__phoneSettings = [...(window.__phoneSettings || []), 'app']; return true; }, openBatterySettings: () => { window.__phoneSettings = [...(window.__phoneSettings || []), 'battery']; return true; }, openNotificationSettings: () => true, openInstallSettings: () => true,
       lockStatus: () => JSON.stringify({ available: true, enabled: !!window.__lockOn }), setLock: (on) => { window.__lockOn = on; window.__lockCalls = (window.__lockCalls || 0) + 1; return true; },
-      permissions: () => JSON.stringify({ contacts: true, callLog: false, notifications: false, install: false, bluetooth: !!(window.__perm || {}).bluetooth, postNotifications: !!(window.__perm || {}).notifications, battery: false, carWatch: false }),
+      saveBackupFile: (t) => { window.__backupSaved = t; setTimeout(() => window.__myManEvent('backupSaved', true), 20); return true; },
+      pickBackupFile: () => { setTimeout(() => window.__myManEvent('backupFile', 'MYMAN1:abc='), 20); return true; },
+      permissions: () => JSON.stringify({ location: false, contacts: true, callLog: false, notifications: false, install: false, bluetooth: !!(window.__perm || {}).bluetooth, postNotifications: !!(window.__perm || {}).notifications, battery: false, carWatch: false }),
       pendingWidget: () => -1, canPinWidget: () => true, pinWidget: () => { window.__pinned = true; },
       widgets: () => JSON.stringify([{ id: 41, theme: 'dark', size: 'compact', pinned: '', title: '', mode: 'tabs', color: '', picture: !!window.__pic }, { id: 42, theme: 'auto', size: 'comfortable', pinned: '', title: 'Fam', mode: 'folders' }, { id: 43, theme: 'auto', size: 'comfortable', pinned: '', title: '', mode: 'tabs', color: '#2F6FED', picture: false }]),
       pickWidgetPicture: (id) => { window.__picAsked = id; return true; }, removeWidgetPicture: (id) => { window.__pic = false; return true; },
@@ -173,7 +209,13 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   if (await page.evaluate(() => localStorage.getItem('myman.state.v1'))) fail('native: state must NOT be in localStorage');
   // updates: check from settings -> banner -> install
   await page.getByRole('button', { name: 'הגדרות', exact: true }).click(); await axe('settings with updates'); await page.getByRole('button', { name: 'בדיקת עדכון' }).click();
-  await page.getByText('גרסה 0.8.0 זמינה').waitFor(); await page.getByRole('button', { name: 'סגירה' }).click();
+  await page.getByText('גרסה 0.8.0 זמינה').waitFor();
+  // backup to a file / Drive: save the encrypted text, load a file into the restore box
+  await page.locator('dialog input[type=password]').first().fill('secret1'); await page.getByRole('button', { name: 'יצירת גיבוי' }).click(); await page.getByRole('button', { name: 'שמירה בקובץ או בדרייב' }).click();
+  await page.getByText('הקובץ נשמר').waitFor(); if (!/^MYMAN1:/.test((await page.evaluate(() => window.__backupSaved)) ?? '')) fail('native: backup file gets the encrypted text');
+  await page.getByRole('button', { name: 'פתיחה מקובץ או מדרייב' }).click(); await page.getByText('הקובץ נטען').waitFor();
+  if ((await page.getByLabel('הדביקו כאן את טקסט הגיבוי').inputValue()) !== 'MYMAN1:abc=') fail('native: picked file text lands in the restore box');
+  await page.getByRole('button', { name: 'סגירה' }).click();
   await page.getByText('גרסה חדשה של MyMan זמינה').waitFor(); await axe('update banner'); await page.locator('.banner .btn').click();
   if (!(await page.evaluate(() => window.__installed))) fail('native: update banner calls installUpdate');
   // widget manager with real widgets: two cards, edit + save goes to the bridge, add-widget asks the launcher
@@ -186,7 +228,7 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   await page.evaluate(() => { window.__pic = true; window.__myManEvent('widgets', true); }); await page.locator('.wcard').nth(0).getByRole('button', { name: 'הסרת התמונה' }).click(); if (await page.evaluate(() => window.__pic)) fail('native: remove picture');
   await page.locator('.wcard').nth(2).locator('.own-color input[type=color]').fill('#00aa00'); await page.locator('.wcard').nth(2).getByRole('button', { name: 'שמירה בווידג׳ט' }).click();
   const savedColor = await page.evaluate(() => window.__saved.at(-1)); if (savedColor[0] !== 43 || JSON.parse(savedColor[1]).color !== '#00AA00') fail('native: own colour is sent to the widget ' + JSON.stringify(savedColor));
-  await axe('widget manager native'); await page.getByRole('button', { name: 'הוספת ווידג׳ט למסך הבית' }).click(); if (!(await page.evaluate(() => window.__pinned))) fail('native: add widget asks the launcher');
+  await axe('widget manager native'); await page.getByRole('button', { name: 'הוספת ווידג׳ט גדול' }).click(); if (!(await page.evaluate(() => window.__pinned))) fail('native: add widget asks the launcher');
   await page.getByRole('button', { name: 'סגירה' }).last().click(); await page.keyboard.press('Escape');
   // indicators: off by default, then on -> number badge + sparkle + per-kind line; hide for one person; permissions screen
   if ((await page.locator('.ind-line').count()) !== 0 || (await page.locator('.av .badge').count()) !== 0) fail('native: indicators are off by default');
@@ -199,6 +241,8 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   await page.waitForSelector('.person .ind-line'); const ind = await page.locator('.person .ind-line').first().textContent();
   if (!/2/.test(ind) || !/1/.test(ind) || !/3/.test(ind)) fail('native: per-kind counts shown: ' + ind);
   if ((await page.locator('.person .av .badge').first().textContent()) !== '6') fail('native: badge shows the total');
+  const mood = await page.evaluate(async () => { const st = JSON.parse(sessionStorage.getItem('mock.state')); const m = await import('./js/ui/avatar.js'); const id = st.people[0].id; const a = m.personAvatar({ id, avatar: 'barista-cat', ring: '', contactKey: '', phones: [] }); const q = m.personAvatar({ id, avatar: 'barista-cat', quiet: true, contactKey: '', phones: [] }); return [a.dataset.mood, a.querySelector('img.avatar').getAttribute('src'), q.dataset.mood ?? '']; });
+  if (mood[0] !== 'oh' || !mood[1].endsWith('expr/barista-cat-oh.webp') || mood[2] !== '') fail('native: a waiting message makes the character look surprised: ' + mood);
   if ((await page.locator('.person .sprite.ambient').count()) < 1) fail('native: sparkle effect runs on the avatar');
   await axe('list with indicators'); if (SHOTS) await page.screenshot({ path: `${SHOTS}/native-8b-indicators-list.png` });
   await page.locator('.person').first().getByRole('button', { name: /תפריט/ }).click(); await page.getByRole('switch', { name: 'להציג חיווי לאיש הזה' }).click();

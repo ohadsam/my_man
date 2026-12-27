@@ -13,12 +13,16 @@ import { run } from '../actions.js';
 import { getUpdate, onUpdate, installNow } from '../updates.js';
 import { burst } from '../motion.js';
 import { countsFor, totalOf, indicatorSettings, onIndicators } from '../indicators.js';
-import { personForm, personMenu, groupManager } from './dialogs.js';
+import { play } from '../sound.js';
+import { openFamily } from './family.js';
+import { activeSeason, SEASONS } from '../seasons.js';
+import { personForm, personMenu, groupManager, quickDial } from './dialogs.js';
 
 let active = null;
 let query = '';   // in-app search (people from every group); filters reset on reload, like the owner's rules say
 
 export function renderHome(root) {
+  const season = activeSeason(); if (season) document.documentElement.dataset.season = season; else delete document.documentElement.dataset.season;
   const draw = () => {
     const s = getState(); if (!s.groups.some((g) => g.id === active)) active = s.groups[0].id;
     const grouped = peopleIn(s, active); const list = query ? search(s, query) : grouped;
@@ -49,10 +53,10 @@ export function renderHome(root) {
     const tabbar = h('div', { class: 'tabbar' }, tabs, manage); tabbar.hidden = !!query;
     const hint = h('p', { class: 'hint', role: 'status' }, query && !list.length ? t('noResults') : ''); hint.hidden = !hint.textContent;
     setChildren(root, h('main', { class: 'home' },
-      h('header', { class: 'top' }, h('h1', {}, t('appName')), h('div', { class: 'row-end' }, fromContacts, add, drive, cog)),
+      h('header', { class: 'top' }, h('h1', {}, t('appName'), season ? h('span', { class: 'season', 'aria-hidden': 'true' }, SEASONS[season].emoji) : null), h('div', { class: 'row-end' }, fromContacts, add, drive, cog)),
       permBanner, box, tabbar,
       getUpdate().state === 'available' ? h('div', { class: 'banner', role: 'status' }, h('span', {}, `${t('updateBanner')} (${getUpdate().version})`), (() => { const b = h('button', { type: 'button', class: 'btn primary' }, t('installUpdate')); b.addEventListener('click', installNow); return b; })()) : null,
-      s.people.length === 0 ? h('p', { class: 'hint' }, t('empty')) : !query && list.length === 0 ? h('p', { class: 'hint' }, t('emptyGroup')) : null, hint, ul));
+      s.people.length === 0 ? h('div', {}, h('p', { class: 'hint' }, t('empty')), btn(t('haveSetup'), 'btn', openFamily)) : !query && list.length === 0 ? h('p', { class: 'hint' }, t('emptyGroup')) : null, hint, ul));
   };
   const indLine = (p) => {
     const c = countsFor(p.id); if (p.quiet || !indicatorSettings().enabled || totalOf(c) === 0) return null;
@@ -64,8 +68,10 @@ export function renderHome(root) {
     const burger = h('button', { type: 'button', class: 'icon-btn', 'aria-label': `${t('menu')}: ${p.name}`, 'aria-haspopup': 'dialog' }, icon('burger'));
     burger.addEventListener('click', () => personMenu(getState(), p));
     const go = h('button', { type: 'button', class: 'chip-btn', 'aria-label': `${t('a.' + p.action)}: ${p.name}` }, t('a.' + p.action));
-    go.addEventListener('click', () => run(p));
-    const li = h('li', { class: 'person', 'data-id': p.id }, handle, personAvatar(p),
+    const av = personAvatar(p);
+    go.addEventListener('contextmenu', (e) => { e.preventDefault(); quickDial(p); });     // long-press on Android
+    go.addEventListener('click', () => { play('pop'); av.play('happy'); run(p); });
+    const li = h('li', { class: 'person', 'data-id': p.id }, handle, av,
       h('div', { class: 'info' }, h('span', { class: 'pname' }, p.name), go), burger, indLine(p));
     handle.addEventListener('keydown', (e) => {                       // keyboard alternative to dragging
       const i = list.indexOf(p); const to = e.key === 'ArrowUp' ? i - 1 : e.key === 'ArrowDown' ? i + 1 : null;
@@ -78,7 +84,8 @@ export function renderHome(root) {
   };
   let belled = false;
   const ring = () => { const b = root.querySelector('.banner'); if (b && !belled) { belled = true; burst('bell-ring', b.querySelector('span') ?? b, 110); } };
-  subscribe(draw); onNativeEvent((n) => { if ((n === 'resume' || n === 'permissions') && root.isConnected) draw(); }); onUpdate(() => { draw(); ring(); }); onIndicators(draw); draw(); ring();
+  const seasonFx = () => { if (!season) return; try { if (sessionStorage.getItem('myman.seasonfx')) return; sessionStorage.setItem('myman.seasonfx', '1'); } catch { /* blocked: show it every load */ } const h1 = root.querySelector('h1'); if (h1) burst(SEASONS[season].effect, h1, 220); };
+  subscribe(draw); onNativeEvent((n) => { if ((n === 'resume' || n === 'permissions') && root.isConnected) draw(); }); onUpdate(() => { draw(); ring(); }); onIndicators(draw); draw(); ring(); seasonFx();
 }
 
 /** Pointer-based drag: over a row = reorder before/after it; over a tab = move to that group (end). */
