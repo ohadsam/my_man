@@ -19,6 +19,7 @@ export function personForm(state, person, defaults = {}) {
   return openDialog(person ? t('edit') : t('add'), (close) => {
     const name = h('input', { type: 'text', maxlength: 60, autocomplete: 'off', value: person?.name ?? '' });
     const phone = h('input', { type: 'tel', maxlength: 24, dir: 'ltr', autocomplete: 'off', value: person?.phones[0] ?? '' });
+    const bday = h('input', { type: 'date', value: person?.birthday ? '2000-' + person.birthday : '' });
     const email = h('input', { type: 'email', maxlength: 120, dir: 'ltr', autocomplete: 'off', value: person?.emails[0] ?? '' });
     const group = h('select', {}, state.groups.map((g) => h('option', { value: g.id }, groupName(g))));
     group.value = person?.group ?? defaults.group ?? state.groups[0].id;
@@ -50,11 +51,11 @@ export function personForm(state, person, defaults = {}) {
     }
     const err = h('p', { class: 'err', role: 'alert' });
     const form = h('form', { class: 'form' }, h('h2', {}, person ? t('edit') : t('add')),
-      field(t('name'), name), field(t('phone'), phone), field(t('email'), email), field(t('group'), group), h('p', { class: 'lbl' }, t('avatar')), preview, grid, h('p', { class: 'lbl' }, t('ring')), ringGrid, err,
+      field(t('name'), name), field(t('phone'), phone), field(t('email'), email), field(t('birthday'), bday), field(t('group'), group), h('p', { class: 'lbl' }, t('avatar')), preview, grid, h('p', { class: 'lbl' }, t('ring')), ringGrid, err,
       h('div', { class: 'row-end' }, button(t('cancel'), close, 'btn ghost'), h('button', { type: 'submit', class: 'btn primary' }, t('save'))));
     form.addEventListener('submit', (e) => {
       e.preventDefault(); if (!name.value.trim()) { err.textContent = t('needName'); name.focus(); return; }
-      const data = { name: name.value, phones: phone.value ? [phone.value] : [], emails: email.value ? [email.value] : [], group: group.value, avatar: avatar ?? person?.avatar, ring };
+      const data = { name: name.value, phones: phone.value ? [phone.value] : [], emails: email.value ? [email.value] : [], group: group.value, avatar: avatar ?? person?.avatar, ring, birthday: bday.value ? bday.value.slice(5) : '' };
       update((s) => (person ? updatePerson(s, person.id, { ...data, phones: merge(person.phones, data.phones), emails: merge(person.emails, data.emails) }) : addPerson(s, data)));
       close(); if (!person) burst('confetti-burst');
     });

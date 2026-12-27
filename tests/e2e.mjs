@@ -14,6 +14,7 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   const L = T[lang]; const at = (m) => `${lang}/${theme}: ${m}`;
   const ctx = await browser.newContext({ locale: lang, colorScheme: theme, viewport: { width: 320, height: 640 } });
   if (lang === 'en') await ctx.addInitScript(() => localStorage.setItem('myman.lang', 'en'));
+  await ctx.addInitScript(() => { if (!sessionStorage.getItem('e2e.welcome')) localStorage.setItem('myman.welcome', '1'); });
   const page = await ctx.newPage(); const errs = [];
   page.on('console', (m) => m.type() === 'error' && errs.push(m.text())); page.on('pageerror', (e) => errs.push(String(e)));
   const shot = async (n) => { if (SHOTS) await page.screenshot({ path: `${SHOTS}/${lang}-${n}.png` }); };
@@ -25,6 +26,11 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   const tab = (name) => page.getByRole('tab', { name: new RegExp(name) });
   const names = () => page.locator('.person .pname').allTextContents();
 
+  // first-run welcome: shown once while the list is empty, three steps, remembered afterwards
+  await page.goto('http://localhost:8099/'); await page.evaluate(() => { sessionStorage.setItem('e2e.welcome', '1'); localStorage.removeItem('myman.welcome'); }); await page.reload(); await page.waitForSelector('dialog[open] ol.steps');
+  if ((await page.locator('dialog[open] ol.steps li').count()) !== 3) fail(at('welcome has three steps')); await axe('welcome'); await spoken('welcome'); await shot('0-welcome');
+  await page.locator('dialog[open] .btn.primary').click(); await page.reload(); await page.waitForSelector('h1'); await page.waitForTimeout(500);
+  if (await page.locator('dialog[open]').count()) fail(at('welcome is not shown twice'));
   await page.goto('http://localhost:8099/'); await page.waitForSelector('h1');
   if ((await page.locator('.tab').count()) !== 3) fail(at('3 default groups'));
   await axe('empty home'); await noScroll('empty'); await shot('1-empty');
@@ -38,6 +44,12 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   await addP('Dana', '054 987 6543'); await addP('Avi', '052 111 2222');
   if ((await names()).length !== 3) fail(at(`3 people, got ${await names()}`));
   await axe('list'); await noScroll('list'); await shot('3-list');
+  // birthday today: banner with a greeting button + cake next to the name; cleared again afterwards
+  await page.evaluate(() => { const k = 'myman.state.v1'; const st = JSON.parse(localStorage.getItem(k)); const n = new Date(); st.people[0].birthday = String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); localStorage.setItem(k, JSON.stringify(st)); });
+  await page.reload(); await page.waitForSelector('.person');
+  if ((await page.locator('.bday-row').count()) !== 1 || (await page.locator('.person .bday[role=img]').count()) !== 1) fail(at('birthday banner and cake shown once'));
+  await axe('birthday banner'); await shot('3c-birthday');
+  await page.evaluate(() => { const k = 'myman.state.v1'; const st = JSON.parse(localStorage.getItem(k)); st.people[0].birthday = ''; localStorage.setItem(k, JSON.stringify(st)); }); await page.reload(); await page.waitForSelector('.person');
   await addP('Eli', '053 000 1111');                                          // 4 people -> the search box appears
   await page.locator('.find').fill('dan'); if ((await names()).join() !== 'Dana') fail(at(`search finds Dana only, got ${await names()}`));
   if (await page.locator('.tabbar').isVisible()) fail(at('tabs hidden while searching')); await shot('3d-search');
@@ -165,6 +177,7 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
 {
   const ctx = await browser.newContext({ locale: 'he', colorScheme: 'light', viewport: { width: 320, height: 640 } });
   await ctx.addInitScript(() => {
+    localStorage.setItem('myman.welcome', '1');
     const PX = 'data:image/gif;base64,R0lGODlhAQABAIAAAP8AAAAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==';
     let granted = sessionStorage.getItem('mock.granted') === '1';
     window.__opened = JSON.parse(sessionStorage.getItem('mock.opened') || '[]');
@@ -283,6 +296,15 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
 { // default language is Hebrew even on an English phone; English only when chosen in Settings
   const c = await browser.newContext({ locale: 'en-US', viewport: { width: 360, height: 640 } }); const pg = await c.newPage(); await pg.goto('http://localhost:8099/'); await pg.waitForSelector('h1');
   if ((await pg.evaluate(() => [document.documentElement.lang, document.documentElement.dir].join())) !== 'he,rtl') fail('default language is Hebrew/RTL on an English-locale phone'); await c.close();
+}
+{ // "what MyMan keeps": listed in plain words, two taps delete everything
+  const c = await browser.newContext({ locale: 'he', viewport: { width: 320, height: 640 } }); await c.addInitScript(() => localStorage.setItem('myman.welcome', '1')); const pg = await c.newPage();
+  await pg.goto('http://localhost:8099/'); await pg.waitForSelector('h1');
+  await pg.evaluate(async () => { const k = 'myman.state.v1'; const m = await import('./js/model.js'); const st = m.emptyState({ family: 'a', friends: 'b', work: 'c' }); st.people = [{ id: 'p1', name: 'Test', phones: ['0501234567'], emails: [], group: st.groups[0].id, action: 'call', avatar: 'cat' }]; localStorage.setItem(k, JSON.stringify(st)); }); await pg.reload(); await pg.waitForSelector('.person');
+  await pg.getByRole('button', { name: 'הגדרות', exact: true }).click(); await pg.getByRole('button', { name: 'מה נשמר אצלי' }).click();
+  await pg.evaluate(AXE); const r = await pg.evaluate(() => axe.run()); if (r.violations.length) fail('axe at privacy: ' + r.violations.map((v) => v.id));
+  const wipe = pg.locator('dialog[open] .btn.danger'); await wipe.click(); if ((await pg.evaluate(() => JSON.parse(localStorage.getItem('myman.state.v1')).people.length)) !== 1) fail('one tap does not delete');
+  await wipe.click(); await pg.waitForTimeout(200); if ((await pg.evaluate(() => JSON.parse(localStorage.getItem('myman.state.v1')).people.length)) !== 0) fail('second tap deletes everything'); await c.close();
 }
 await browser.close(); server.close();
 console.log(bad ? `${bad} e2e problem(s)` : 'e2e ok'); process.exit(bad ? 1 : 0);

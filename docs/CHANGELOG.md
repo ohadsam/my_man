@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.0
+- **Birthdays**: an optional birthday (day and month only) per person; on the day a banner offers a greeting button (WhatsApp when available) and a cake appears next to the name; banner also lists the next three days.
+- **What MyMan keeps** (Settings): a plain-words list of what is stored and what never happens, and a two-tap "delete all my data".
+- **First-run welcome**: three short steps, shown once while the list is empty.
+- Fix: the bell effect now only plays on the update banner, not on other banners.
+
 ## 0.16.0
 - **Text size** (Settings -> App look): normal / large / extra large; the whole app scales, no sideways scrolling.
 - **Soft sounds**: tiny synthesised tones on taps, poking a character and saving; one switch turns them off. No audio files.

@@ -26,3 +26,5 @@
 - **Widget sizes:** in Manage widgets choose Add a large / small / wide widget.
 - **Family and sharing:** Settings -> Family and sharing: send the app to a relative, share a widget design, or prepare a setup file for someone (password protected).
 - **Backup to Drive:** after Create backup press Save to a file or Drive and pick Google Drive in the phone's file list. To restore press Open from a file or Drive.
+- **Birthdays:** edit a person and set the birthday (day and month). On the day the app offers a greeting.
+- **What MyMan keeps:** Settings -> What MyMan keeps shows what is stored and lets you delete everything (tap twice).

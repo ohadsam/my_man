@@ -51,4 +51,8 @@ Status: [ ] planned · [~] in progress · [x] done · [!] limited (see note)
 - [~] R34 TalkBack support: spoken names for every control (tested in the browser; a real TalkBack session on a phone is still needed).
 - [~] R35 Backup to Google Drive: through the phone's file picker (no Google account or network code in MyMan).
 - [x] R36 Family and sharing: send the app, share/import a widget design, setup file for a relative.
+- [x] R37 (0.17.0) Birthdays per person with a greeting offer on the day.
+- [x] R38 (0.17.0) "What MyMan keeps" screen with delete-all.
+- [x] R39 (0.17.0) First-run welcome.
+- [ ] Not built, owner has not asked: action by time of day, "you have not spoken for X days" (needs the call log), third language, one-person and stacked widgets, store-wide what's-new page.
 

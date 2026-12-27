@@ -101,3 +101,4 @@ html[data-season=hanukkah] { --season:#1F5FBF; } html[data-season=purim] { --sea
 html[data-season=roshhashana] { --season:#C8412F; } html[data-season=sukkot] { --season:#1E7A4D; } html[data-season=newyear] { --season:#FFC857; }
 html[data-season=winter] { --season:#8DB8FF; } html[data-season=summer] { --season:#FFC857; }
 .mood-note { color:var(--muted); font-size:.85rem; }
+.bday-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; inline-size:100%; } ul.plain { margin:4px 0; padding-inline-start:20px; } ol.steps { padding-inline-start:22px; } ol.steps li { margin-block:8px; }
