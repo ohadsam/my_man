@@ -7,4 +7,4 @@
 | Art V2 final delivery | RECEIVED and integrated in 0.9.0 | - |
 | Fix the wordmark in the two logo lockups to read MyMan (capital M) | `docs/prompts/MYMAN_LOCKUP_FIX_PROMPT.md` | RECEIVED: lockup-light.png and lockup-dark.png (1000x300, transparent, MyMan) replaced in design/myMan-kit/02-logo/; SVG outlines were not delivered (not needed: the lockups are not used in the app yet) |
 | Animations for the remaining 12 characters (batch 2: mum-tote, dad-bbq, doctor-friend, pearl-mermaid, forest-elf, cloud-witch, planet-astronaut, duck-ninja, retro-pilot, bamboo-panda, owl-professor, flower-axolotl) | `docs/prompts/MYMAN_ANIM_BATCH2_PROMPT.md` + reference ZIP | DONE: all 12 delivered and integrated in 0.17.1 |
-| Face (layer) kits for the 12 characters animated in batch 2 (expressions on the card) | `docs/prompts/MYMAN_STAGE4_BATCH2_PROMPT.md` + reference ZIP | waiting for the owner to run it |
+| Face (layer) kits for the 12 characters animated in batch 2 (expressions on the card) | `docs/prompts/MYMAN_STAGE4_BATCH2_PROMPT.md` + reference ZIP | 04B (6 characters) integrated in 0.17.2; waiting for 04C (the other 6) |

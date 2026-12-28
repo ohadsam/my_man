@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.17.2
+- Face expressions (blink, smile, surprised "oh" when something waits) for six more characters: mum, dad, doctor-friend, mermaid, forest elf, cloud witch (12 of 24 now had them, now 18). New `scripts/add-expressions.py` brings in layer kits without rebuilding all art. The other six kits are still to come.
+
 ## 0.17.1
 - **All 24 characters are now animated** (idle, happy and tap): 12 new ones (mum with the tote, dad at the barbecue, doctor-friend, mermaid, forest elf, cloud witch, astronaut, duck ninja, retro pilot, panda, owl professor, axolotl). The new ones have no expression set or pick-me animation (the first 12 keep theirs). The art gallery copes with characters without expressions. Added `scripts/add-animation.py` to bring in animation packs without rebuilding everything.
 
