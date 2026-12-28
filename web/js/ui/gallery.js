@@ -12,7 +12,7 @@ export function openGallery() {
     root.append(h('h3', {}, t('galleryChars')));
     for (const id of Object.keys(ANIM)) {
       const av = personAvatar({ avatar: id, ring: '' }, { size: 96 });
-      const exprImg = h('img', { class: 'avatar', alt: '', width: 72, height: 72, src: `art/expr/${id}-neutral.webp` });
+      const exprImg = EXPR[id] ? h('img', { class: 'avatar', alt: '', width: 72, height: 72, src: `art/expr/${id}-neutral.webp` }) : null;
       const exprs = EXPR[id] ? h('div', { class: 'row exprs' }, exprImg, ...EXPR[id].map((s) => button(t('ex.' + s), 'btn', () => { exprImg.src = `art/expr/${id}-${s}.webp`; }))) : null;
       const states = ['happy', 'tap', ...(ANIM[id].pickme ? ['pickme'] : [])].map((s) => button(t('st.' + s), 'btn', () => av.play(s)));
       root.append(h('div', { class: 'gchar' }, av, h('div', { class: 'gbody' }, h('strong', {}, id.replaceAll('-', ' ')), h('div', { class: 'row' }, ...states), exprs)));

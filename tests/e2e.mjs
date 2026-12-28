@@ -157,7 +157,7 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   await page.waitForFunction(() => !document.querySelector('dialog textarea[readonly]').hidden); const backup = await page.locator('dialog textarea[readonly]').inputValue();
   if (!backup.startsWith('MYMAN1:') || backup.includes('Avi')) fail(at('backup text is encrypted'));
   await page.getByRole('button', { name: L.close }).click();
-  await page.evaluate(() => localStorage.clear()); await page.reload(); await page.waitForSelector('.tab'); if ((await page.locator('.person').count()) !== 0) fail(at('wiped'));
+  await page.evaluate(() => { localStorage.clear(); localStorage.setItem('myman.welcome', '1'); }); await page.reload(); await page.waitForSelector('.tab'); if ((await page.locator('.person').count()) !== 0) fail(at('wiped'));
   await page.getByRole('button', { name: SET, exact: true }).click();
   await page.locator('dialog textarea:not([readonly])').fill(backup); await page.locator('dialog input[type=password]').nth(1).fill('wrong-pw'); await page.locator('dialog .btn.primary').nth(1).click();
   await page.waitForFunction(() => document.querySelector('dialog .status.err')); await page.locator('dialog input[type=password]').nth(1).fill('secret1'); await page.locator('dialog .btn.primary').nth(1).click();

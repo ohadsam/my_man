@@ -59,3 +59,5 @@ A design travels as `MYMAN-DESIGN:` + base64url JSON in any chat; the receiver r
 `settings.emergency` = a person id (sanitised on read, ignored if the person is gone). `EmergencyWidget` -> `EmergencyActivity`: call, or open SMS/WhatsApp with the message already typed; Android's own app sends only when the person presses send. Location permission is optional and only the last known position is used (no tracking).
 ### D31 Widget sizes and Drive
 Three receivers share one class (`MyManWidget`, `MyManWidgetSmall`, `MyManWidgetWide`); the first look of a new widget comes from `WidgetStyle.defaultsFor`. Drive backup uses `ACTION_CREATE_DOCUMENT` / `ACTION_OPEN_DOCUMENT` on the already-encrypted text, so no Google API, account or network permission is needed.
+
+0.17.1 note: with all 24 characters animated, a list showing 24 different characters decodes about twice the art of the probe (about 40 MB worst case); the player only animates what is on screen.

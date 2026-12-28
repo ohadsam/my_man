@@ -55,4 +55,4 @@ Status: [ ] planned · [~] in progress · [x] done · [!] limited (see note)
 - [x] R38 (0.17.0) "What MyMan keeps" screen with delete-all.
 - [x] R39 (0.17.0) First-run welcome.
 - [ ] Not built, owner has not asked: action by time of day, "you have not spoken for X days" (needs the call log), third language, one-person and stacked widgets, store-wide what's-new page.
-
+- [x] R40 (0.17.1) The 12 static characters now have idle/happy/tap animations (all 24 animated). Their pick-me and expression sets were not requested.

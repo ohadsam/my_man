@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.17.1
-- Four more animated characters (idle, happy and tap): the mum with the tote bag, the dad at the barbecue, the doctor-friend and the mermaid. They have no expression set or pick-me animation. The art gallery copes with characters that have no expressions. Added `scripts/add-animation.py` to bring in the remaining animation packs one by one.
+- **All 24 characters are now animated** (idle, happy and tap): 12 new ones (mum with the tote, dad at the barbecue, doctor-friend, mermaid, forest elf, cloud witch, astronaut, duck ninja, retro pilot, panda, owl professor, axolotl). The new ones have no expression set or pick-me animation (the first 12 keep theirs). The art gallery copes with characters without expressions. Added `scripts/add-animation.py` to bring in animation packs without rebuilding everything.
 
 ## 0.17.0
 - **Birthdays**: an optional birthday (day and month only) per person; on the day a banner offers a greeting button (WhatsApp when available) and a cake appears next to the name; banner also lists the next three days.
