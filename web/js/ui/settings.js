@@ -3,7 +3,8 @@ import { h, button as btn, openDialog } from '../util.js';
 import { t } from '../i18n.js';
 import { native, onNativeEvent } from '../native.js';
 import { getState, setState, update } from '../store.js';
-import { setRegion, setEmergency } from '../model.js';
+import { setRegion, setEmergency, setQuietDays } from '../model.js';
+import { QUIET_OPTIONS } from '../lastSeen.js';
 import { motionOn, setMotion } from '../motion.js';
 import { openGallery } from './gallery.js';
 import { openWidgetManager } from './widgets.js';
@@ -87,6 +88,8 @@ export function settingsDialog() {
       h('p', { class: 'hint-s' }, t('animationsHint')), btn(t('gallery'), 'btn', () => openGallery()), btn(t('wManager'), 'btn', () => openWidgetManager()), (native ? btn(t('carsTitle'), 'btn', () => openCars()) : null), btn(t('familyTitle'), 'btn', () => openFamily()), btn(t('privacyTitle'), 'btn', () => openPrivacy()), btn(t('indTitle'), 'btn', () => openIndicators()), btn(t('permissions'), 'btn', () => openPermissions()),
       (() => { const sel = h('select', {}, h('option', { value: '' }, t('emergencyNone')), ...getState().people.map((p) => h('option', { value: p.id }, p.name))); sel.value = getState().settings?.emergency ?? ''; sel.addEventListener('change', () => update((st) => setEmergency(st, sel.value)));
         return h('div', {}, h('label', { class: 'field' }, h('span', {}, t('emergencyWho')), sel), h('p', { class: 'hint-s' }, t('emergencyHint'))); })(),
+      native ? (() => { const sel = h('select', {}, ...QUIET_OPTIONS.map((n) => h('option', { value: String(n) }, n ? t('quietDaysN').replace('{n}', String(n)) : t('quietOff')))); sel.value = String(getState().settings?.quietDays ?? 0); sel.addEventListener('change', () => update((st) => setQuietDays(st, sel.value)));
+        return h('div', {}, h('label', { class: 'field' }, h('span', {}, t('quietTitle')), sel), h('p', { class: 'hint-s' }, t('quietHint'))); })() : null,
       h('label', { class: 'field' }, h('span', {}, t('region')), (() => { const r = h('input', { type: 'text', inputmode: 'numeric', dir: 'ltr', maxlength: 4, autocomplete: 'off', value: getState().settings?.region ?? '972' });
         r.addEventListener('change', () => { update((s) => setRegion(s, r.value)); r.value = getState().settings.region; }); return r; })()), h('p', { class: 'hint-s' }, t('regionHint')),
       updates,

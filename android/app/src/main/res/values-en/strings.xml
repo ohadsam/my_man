@@ -50,4 +50,15 @@
     <string name="emergency_cd">Emergency: call %1$s</string>
     <string name="drive_again">↩  Again: %1$s, %2$s</string>
     <string name="shortcut_long">%1$s</string>
+    <string name="widget_label_one">MyMan - One person</string>
+    <string name="widget_label_missed">MyMan - Who waited</string>
+    <string name="widget_description_one">One contact: a big face and one tap</string>
+    <string name="widget_description_missed">Who called and was not answered: one tap to call back</string>
+    <string name="one_pick">Who is this widget for?</string>
+    <string name="one_none">Add people in MyMan first</string>
+    <string name="missed_title">Who waited for me</string>
+    <string name="missed_off">To see missed calls here, switch on call indicators in MyMan</string>
+    <string name="missed_none">Nobody is waiting for you 🙂</string>
+    <string name="missed_cd">%1$s: %2$d missed calls. Tap to call back</string>
+    <plurals name="missed_calls"><item quantity="one">%d call</item><item quantity="other">%d calls</item></plurals>
 </resources>

@@ -21,7 +21,8 @@ class ActionActivity : Activity() {
         val state = StateParser.parse(SecureStore(this).load())
         val person = state.people.firstOrNull { it.id == id }
         when (op) {
-            "run" -> { person?.let { open(it.action, it) }; finish() }
+            "run" -> { person?.let { open(ActionLogic.actionNow(it), it) }; finish() }
+            "callback" -> { person?.let { open("call", it) }; finish() }
             "toggle" -> { WidgetPrefs(this).toggleCollapsed(widgetId, id); MyManWidget.refresh(this, widgetId); finish() }
             "menu" -> if (person != null) showMenu(person) else finish()
             else -> finish()

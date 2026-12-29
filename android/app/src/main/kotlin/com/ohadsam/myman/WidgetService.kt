@@ -63,7 +63,7 @@ class WidgetService : RemoteViewsService() {
                 is Item.Row -> RemoteViews(ctx.packageName, if (compact) R.layout.widget_person_compact else R.layout.widget_person).apply {
                     val p = item.person
                     val c = counts[p.id]
-                    setTextViewText(R.id.name, p.name); setTextViewText(R.id.action, ActionLabels.label(ctx, p.action) + (c?.let { "  " + ActionLabels.counts(it) } ?: ""))
+                    setTextViewText(R.id.name, p.name); setTextViewText(R.id.action, ActionLabels.label(ctx, ActionLogic.actionNow(p)) + (c?.let { "  " + ActionLabels.counts(it) } ?: ""))
                     setViewVisibility(R.id.badge, if (c != null && showNumber) android.view.View.VISIBLE else android.view.View.GONE)
                     setViewVisibility(R.id.spark, if (c != null && showSparkle) android.view.View.VISIBLE else android.view.View.GONE)
                     if (c != null) { setTextViewText(R.id.badge, if (c.total > 99) "99+" else c.total.toString()); setContentDescription(R.id.avatar, ActionLabels.countsSpoken(ctx, c)) }

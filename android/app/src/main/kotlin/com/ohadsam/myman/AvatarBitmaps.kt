@@ -25,6 +25,14 @@ object AvatarBitmaps {
         return if (ring == null) round(src) else withRing(src, ring)
     }
 
+    /** One big round face for the one-person widget: the contact's photo when there is one, else the character in the given expression (neutral/blink/smile/oh), else the still picture. */
+    fun face(ctx: Context, p: Person, state: String, size: Int = 192): Bitmap? {
+        val photo = if (p.contactKey.isNotEmpty()) contactPhoto(ctx, p.contactKey) else null
+        val src = photo ?: (if (SAFE.matches(p.avatar) && state in FACES) asset(ctx, "art/expr/${p.avatar}-$state.webp", p.avatar) else null) ?: avatar(ctx, p.avatar) ?: return null
+        return round(src, size)
+    }
+    private val FACES = setOf("neutral", "blink", "smile", "oh")
+
     /** Photo or character inside the supplied profile ring: the picture fills the ring's clear hole (66% of the canvas), the ring sits on top. */
     private fun withRing(src: Bitmap, ring: Bitmap): Bitmap {
         val inner = round(src, (SIZE * 0.66f).toInt())

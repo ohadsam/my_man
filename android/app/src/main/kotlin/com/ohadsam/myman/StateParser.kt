@@ -7,6 +7,7 @@ data class Group(val id: String, val name: String, val color: String)
 data class Person(
     val id: String, val name: String, val group: String, val action: String, val avatar: String,
     val contactKey: String, val phones: List<String>, val emails: List<String>, val drive: Boolean = false, val ring: String = "", val quiet: Boolean = false, val region: String = ActionLinks.DEFAULT_REGION,
+    val morning: String = "", val evening: String = "",   // optional different action by time of day (see ActionLogic.actionAt)
 )
 data class AppState(val groups: List<Group>, val people: List<Person>, val cars: List<CarLogic.Car> = emptyList(), val emergencyId: String = "")
 
@@ -29,6 +30,7 @@ object StateParser {
                     id, name, it.optString("group").takeIf { g -> g in ids } ?: groups.firstOrNull()?.id ?: "",
                     it.optString("action", "call"), it.optString("avatar", "adult-neutral"), it.optString("contactKey"),
                     it.optJSONArray("phones").strings(), it.optJSONArray("emails").strings(), it.optBoolean("drive", false), it.optString("ring"), it.optBoolean("quiet", false), region,
+                    morning = it.optString("morning"), evening = it.optString("evening"),
                 )
             }
             val cars = root.optJSONArray("cars").objects().mapNotNull {

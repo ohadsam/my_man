@@ -79,6 +79,9 @@ export function personMenu(state, person) {
       const b = h('button', { type: 'button', class: 'choice', role: 'radio', 'aria-checked': String(a === person.action) }, icon('check'), h('span', {}, t('a.' + a)));
       b.addEventListener('click', () => { update((s) => updatePerson(s, person.id, { action: a })); close(); if (a !== person.action) burst('heart-burst'); }); return b;
     }));
+    const timed = (key) => { const sel = h('select', { 'aria-label': t('timed.' + key) }, h('option', { value: '' }, t('timedSame')), ...acts.map((a) => h('option', { value: a }, t('a.' + a))));
+      sel.value = person[key] ?? ''; sel.addEventListener('change', () => update((s) => updatePerson(s, person.id, { [key]: sel.value })));
+      return h('label', { class: 'field' }, h('span', {}, t('timed.' + key)), sel); };
     const groups = h('div', { class: 'choices' }, state.groups.filter((g) => g.id !== person.group).map((g) => {
       const b = h('button', { type: 'button', class: 'choice' }, h('span', { class: `dot c-${g.color}` }), h('span', {}, groupName(g)));
       b.addEventListener('click', () => { update((s) => movePerson(s, person.id, g.id)); close(); }); return b;
@@ -90,6 +93,7 @@ export function personMenu(state, person) {
     return h('div', { class: 'menu' }, h('h2', {}, person.name),
       h('p', { class: 'lbl' }, t('defaultAction')), actionList,
       state.groups.length > 1 ? [h('p', { class: 'lbl' }, t('moveTo')), groups] : null,
+      h('p', { class: 'lbl' }, t('timedTitle')), timed('morning'), timed('evening'), h('p', { class: 'hint-s' }, t('timedHint')),
       driveToggle, native ? quietToggle : null,
       h('div', { class: 'row-end' },
         button(t('edit'), () => { close(); personForm(state, person); }, 'btn', 'edit'),

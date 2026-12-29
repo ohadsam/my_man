@@ -50,4 +50,15 @@
     <string name="emergency_cd">חירום: חיוג ל%1$s</string>
     <string name="drive_again">↩  שוב: %1$s, %2$s</string>
     <string name="shortcut_long">%1$s</string>
+    <string name="widget_label_one">MyMan - איש אחד</string>
+    <string name="widget_label_missed">MyMan - מי חיכה לי</string>
+    <string name="widget_description_one">איש קשר אחד: פנים גדולות ולחיצה אחת</string>
+    <string name="widget_description_missed">מי התקשר ולא נענה: לחיצה אחת לחיוג חזרה</string>
+    <string name="one_pick">למי הווידג׳ט?</string>
+    <string name="one_none">קודם מוסיפים אנשים ב-MyMan</string>
+    <string name="missed_title">מי חיכה לי</string>
+    <string name="missed_off">כדי לראות כאן שיחות שלא נענו, מפעילים חיווי שיחות ב-MyMan</string>
+    <string name="missed_none">אף אחד לא חיכה לך 🙂</string>
+    <string name="missed_cd">%1$s: %2$d שיחות שלא נענו. לחיצה לחיוג חזרה</string>
+    <plurals name="missed_calls"><item quantity="one">%d שיחה</item><item quantity="two">%d שיחות</item><item quantity="other">%d שיחות</item></plurals>
 </resources>

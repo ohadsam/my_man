@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.18.0
+- **Who did I not speak with:** optional card on the home screen, "You have not spoken with Dana for 20 days", with one button for her action and "Later" (hides it for today). Settings -> Remind me who I have not spoken with: off / 7 / 14 / 30 days. Off by default; reads only the date of the last call from the call log (needs that permission).
+- **Action by time of day:** in a person's menu, "Action by time of day": a different action in the morning (5:00 to 12:00) and in the evening/night (18:00 to 5:00), e.g. WhatsApp in the morning, call in the evening. The action button, the widget and its tap follow it. Unset = the usual action.
+- **Two new widgets** (Manage widgets): *One person* (a big face, one tap; the character looks surprised when something waits for you, calm otherwise, or the contact's photo) and *Who waited for me* (up to three people with missed calls, one tap calls back; says how to switch it on when call indicators are off).
+- Docs: prompt for "pick me" animations of the 20 characters that have none (`docs/prompts/MYMAN_PICKME_PROMPT.md`).
+
 ## 0.17.4
 - Face expressions for the duck ninja too: **all 24 characters now have them** (blink, smile, surprised "oh").
 

@@ -119,6 +119,11 @@ class NativeBridge(private val activity: MainActivity, private val web: WebView)
         Indicators.snapshot(activity, people).forEach { (id, c) -> o.put(id, JSONObject().put("calls", c.calls).put("sms", c.sms).put("wa", c.wa)) }
         return o.toString()
     }
+    /** personId -> epoch ms of the last call with them (any kind), for the "not spoken for X days" card. Empty without the call-log permission. */
+    @JavascriptInterface fun lastContacts(): String {
+        val o = JSONObject(); Indicators.lastContacts(activity, StateParser.parse(SecureStore(activity).load()).people).forEach { (id, t) -> o.put(id, t) }
+        return o.toString()
+    }
     @JavascriptInterface fun clearIndicators() { Indicators.clear(activity); MyManWidget.refreshAll(activity) }
     /** Which permissions are granted: contacts, callLog, notifications (listener access), install (unknown apps), bluetooth, postNotifications, battery (free to run in the background) and carWatch (the car watcher is running). */
     @JavascriptInterface fun permissions(): String {
@@ -257,7 +262,7 @@ class NativeBridge(private val activity: MainActivity, private val web: WebView)
     /** Asks the launcher to add another widget (the person confirms in the system dialog). */
     @JavascriptInterface fun pinWidget(kind: String): Boolean {
         val mgr = android.appwidget.AppWidgetManager.getInstance(activity); if (!mgr.isRequestPinAppWidgetSupported) return false
-        val provider = MyManWidget.PROVIDERS[kind] ?: return false                // only the known sizes
+        val provider: Class<out android.appwidget.AppWidgetProvider> = MyManWidget.PROVIDERS[kind] ?: when (kind) { "person" -> PersonWidget::class.java; "missed" -> MissedWidget::class.java; else -> return false }   // only the known widgets
         activity.runOnUiThread { mgr.requestPinAppWidget(android.content.ComponentName(activity, provider), null, null) }; return true
     }
     /** The widget this launch is configuring (-1 = none); returned once. */

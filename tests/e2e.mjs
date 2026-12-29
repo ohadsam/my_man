@@ -127,9 +127,12 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   // burger: change default action, then move to another group
   await page.locator('.person').first().getByRole('button', { name: new RegExp(L.menu) }).click();
   await axe('burger menu'); await noScroll('burger'); await shot('4-menu');
+  await page.locator('dialog select').nth(0).selectOption({ index: 2 }); await page.locator('dialog select').nth(1).selectOption({ index: 2 });   // different action in the morning / evening
   await page.locator('dialog [role=radio]').nth(2).click();
   if ((await page.locator('.person .chip-btn').first().textContent()) === (lang === 'he' ? 'שיחה' : 'Call')) fail(at('default action not changed'));
   await page.locator('.person').first().getByRole('button', { name: new RegExp(L.menu) }).click();
+  if ((await page.locator('dialog select').nth(0).inputValue()) === '' || (await page.locator('dialog select').nth(1).inputValue()) === '') fail(at('morning/evening actions are kept'));
+  await page.locator('dialog select').nth(0).selectOption(''); await page.locator('dialog select').nth(1).selectOption('');
   await page.locator('dialog .choices').last().getByRole('button').first().click();   // move to first other group
   if ((await names()).length !== 2) fail(at('person moved away from the group'));
   await tab(L.friends).click(); if ((await names()).length !== 1) fail(at('person arrived in friends'));
@@ -204,6 +207,7 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
       hasContacts: () => granted, requestContacts: () => { granted = true; sessionStorage.setItem('mock.granted', '1'); setTimeout(() => window.__myManEvent('contacts', true), 20); },
       searchContacts: (q) => JSON.stringify([{ key: 'k1', name: 'Dana Mock', phones: ['0541112222'], emails: [] }, { key: 'k2', name: 'Eli Mock', phones: [], emails: ['e@x.io'] }].filter((c) => c.name.toLowerCase().includes(q.toLowerCase()))),
       contactPhoto: (k) => (k === 'k1' ? PX : ''),
+      lastContacts: () => { const st = JSON.parse(sessionStorage.getItem('mock.state') || '{"people":[]}'); return JSON.stringify(st.people[0] ? { [st.people[0].id]: Date.now() - 20 * 86400000 } : {}); },
     };
   });
   const page = await ctx.newPage(); const errs = []; page.on('console', (m) => m.type() === 'error' && errs.push(m.text())); page.on('pageerror', (e) => errs.push(String(e)));
@@ -287,6 +291,13 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   await page.getByRole('button', { name: 'מצב נהיגה' }).click(); if ((await page.evaluate(() => window.__driving)) !== 1) fail('native: driving button calls the bridge');
   await page.locator('.person').getByRole('button', { name: /תפריט/ }).click(); await axe('menu with driving switch'); await page.getByRole('switch', { name: 'הצגה במצב נהיגה' }).click();
   if (JSON.parse(await page.evaluate(() => sessionStorage.getItem('mock.state'))).people[0].drive !== true) fail('native: driving flag saved');
+  // "not spoken for X days": off by default, switched on in settings, shows the person who waited longest, "later" hides it for today
+  await page.evaluate(() => { const st = JSON.parse(sessionStorage.getItem('mock.state')); st.people[0].quiet = false; sessionStorage.setItem('mock.state', JSON.stringify(st)); window.__myManEvent('resume'); });   // earlier step muted this person
+  if ((await page.locator('.quiet-card').count()) !== 0) fail('native: quiet card is off by default');
+  await page.getByRole('button', { name: 'הגדרות', exact: true }).click(); await page.locator('dialog select').filter({ has: page.locator('option', { hasText: 'אחרי 14 ימים' }) }).selectOption({ label: 'אחרי 14 ימים' }); await page.keyboard.press('Escape');
+  await page.waitForSelector('.quiet-card'); if (!/Dana Mock/.test(await page.locator('.quiet-card').textContent()) || !/20 ימים/.test(await page.locator('.quiet-card').textContent())) fail('native: quiet card names the person and the days');
+  await axe('quiet card'); if (SHOTS) await page.screenshot({ path: `${SHOTS}/native-8c-quiet-card.png` });
+  await page.locator('.quiet-card').getByRole('button', { name: 'אחר כך' }).click(); if ((await page.locator('.quiet-card').count()) !== 0) fail('native: later hides the quiet card');
   // the widget changed the default action while the app was in the background -> 'resume' re-reads it
   await page.evaluate(() => { const st = JSON.parse(sessionStorage.getItem('mock.state')); st.people[0].action = 'sms'; sessionStorage.setItem('mock.state', JSON.stringify(st)); window.__myManEvent('resume', true); });
   if (!(await page.locator('.person .chip-btn').textContent()).includes('SMS')) fail('native: resume re-reads state changed by the widget');

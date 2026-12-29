@@ -1,5 +1,6 @@
 // Pure data model for people + groups: sanitising on read and immutable operations. No DOM, no storage.
 import { cleanBirthday } from './birthday.js';
+import { cleanQuietDays } from './lastSeen.js';
 import { AVATARS, LEGACY, FALLBACKS } from './avatarList.js';
 import { RINGS } from './artList.js';
 import { sanitizeCar, MAX_CARS } from './cars.js';
@@ -41,6 +42,8 @@ export function sanitizePerson(raw, groupIds) {
     drive: raw.drive === true,     // shown on the driving-mode screen
   };
   p.action = pickDefault(p, raw.action);
+  const timed = (v) => (availableActions(p).includes(v) ? v : '');   // optional different action in the morning / evening
+  p.morning = timed(raw.morning); p.evening = timed(raw.evening);
   return p;
 }
 export function sanitizeGroup(raw) {
@@ -50,12 +53,13 @@ export function sanitizeGroup(raw) {
 }
 
 export function emptyState(names = { family: 'Family', friends: 'Friends', work: 'Work' }) {
-  return { v: 1, groups: [{ id: 'g-family', name: names.family, color: 'coral' }, { id: 'g-friends', name: names.friends, color: 'violet' }, { id: 'g-work', name: names.work, color: 'teal' }], people: [], designs: [], cars: [], settings: { region: DEFAULT_REGION, emergency: '' } };
+  return { v: 1, groups: [{ id: 'g-family', name: names.family, color: 'coral' }, { id: 'g-friends', name: names.friends, color: 'violet' }, { id: 'g-work', name: names.work, color: 'teal' }], people: [], designs: [], cars: [], settings: { region: DEFAULT_REGION, emergency: '', quietDays: 0 } };
 }
 /** Country code (1-4 digits, no leading 0) that gets put in front of numbers starting with a single 0 when building WhatsApp links. */
 export const DEFAULT_REGION = '972';
 export const sanitizeRegion = (v) => { const d = String(v ?? '').replace(/\D/g, '').replace(/^0+/, '').slice(0, 4); return d || DEFAULT_REGION; };
 export const setEmergency = (s, id) => ({ ...s, settings: { ...s.settings, emergency: s.people.some((x) => x.id === id) ? id : '' } });
+export const setQuietDays = (s, v) => ({ ...s, settings: { ...s.settings, quietDays: cleanQuietDays(v) } });
 export const setRegion = (s, v) => ({ ...s, settings: { ...s.settings, region: sanitizeRegion(v) } });
 /** A saved widget look (preset). Same fields as one widget's settings; `pinned` must name an existing group, else ''. */
 export function sanitizeDesign(raw, groupIds) {
@@ -78,7 +82,7 @@ export function sanitize(raw, fallbackNames) {
   for (const r of (Array.isArray(raw.designs) ? raw.designs : []).slice(0, MAX_DESIGNS)) { const d = sanitizeDesign(r, ids); if (d && !dseen.has(d.id)) { dseen.add(d.id); designs.push(d); } }
   const cseen = new Set(); const cars = [];
   for (const r of (Array.isArray(raw.cars) ? raw.cars : []).slice(0, MAX_CARS)) { const c = sanitizeCar(r); if (c && !cseen.has(c.id)) { cseen.add(c.id); cars.push(c); } }
-  return { v: 1, groups, people, designs, cars, settings: { region: sanitizeRegion(raw.settings?.region), emergency: people.some((x) => x.id === raw.settings?.emergency) ? raw.settings.emergency : '' } };
+  return { v: 1, groups, people, designs, cars, settings: { region: sanitizeRegion(raw.settings?.region), emergency: people.some((x) => x.id === raw.settings?.emergency) ? raw.settings.emergency : '', quietDays: cleanQuietDays(raw.settings?.quietDays) } };
 }
 
 // ---- operations (all return a NEW state) ----

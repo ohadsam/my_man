@@ -14,6 +14,8 @@ import { getUpdate, onUpdate, installNow } from '../updates.js';
 import { burst } from '../motion.js';
 import { countsFor, totalOf, indicatorSettings, onIndicators } from '../indicators.js';
 import { play } from '../sound.js';
+import { actionAt } from '../timeAction.js';
+import { quietDue, readSkip, todayKey } from '../lastSeen.js';
 import { upcoming, daysUntil } from '../birthday.js';
 import { maybeWelcome } from './welcome.js';
 import { openFamily } from './family.js';
@@ -21,6 +23,10 @@ import { activeSeason, SEASONS } from '../seasons.js';
 import { personForm, personMenu, groupManager, quickDial } from './dialogs.js';
 
 let active = null;
+let quietLast = {};                      // personId -> last call time (phone only; read again whenever the app comes back)
+const skipRaw = () => { try { return localStorage.getItem('myman.quietSkip') ?? ''; } catch { return ''; } };
+let lastRead = 0;
+const readLast = (force) => { if (!native || !getState().settings?.quietDays || (!force && Date.now() - lastRead < 30000)) return; lastRead = Date.now(); try { quietLast = native.lastContacts(); } catch { quietLast = {}; } };
 let query = '';   // in-app search (people from every group); filters reset on reload, like the owner's rules say
 
 export function renderHome(root) {
@@ -51,6 +57,11 @@ export function renderHome(root) {
       return h('div', { class: 'bday-row' }, h('span', {}, `🎂 ${days === 0 ? t('birthdayToday') : t('birthdaySoon').replace('{n}', String(days))}: ${person.name}`),
         days === 0 ? btn(t('birthdayGreet'), 'btn primary', () => { play('happy'); run(person, wa); }) : null);
     })) : null;
+    readLast();
+    const due = native && getState().settings?.quietDays ? quietDue(s.people, quietLast, Date.now(), s.settings.quietDays, readSkip(skipRaw())) : null;
+    const quietCard = due ? h('div', { class: 'banner quiet-card', role: 'status' }, h('span', {}, t('quietMsg').replace('{name}', due.person.name).replace('{n}', String(due.days))),
+      h('div', { class: 'row-end' }, btn(t('a.' + actionAt(due.person)), 'btn primary', () => { play('pop'); run(due.person, actionAt(due.person)); }),
+        btn(t('quietLater'), 'btn ghost', () => { try { localStorage.setItem('myman.quietSkip', JSON.stringify({ day: todayKey(), id: due.person.id })); } catch { /* blocked: it shows again */ } draw(); }))) : null;
     const ul = h('div', { class: 'panel', id: 'panel', role: 'tabpanel', 'aria-labelledby': 'tab-' + active }, h('ul', { class: query ? 'people searching' : 'people' }, list.map((p) => row(p, list))));
     const box = s.people.length >= 4 ? h('input', { type: 'search', class: 'find', value: query, placeholder: t('findPeople'), 'aria-label': t('findPeople'), autocomplete: 'off', maxlength: 40 }) : null;
     box?.addEventListener('input', () => {                       // update only the list so the keyboard stays open
@@ -62,7 +73,7 @@ export function renderHome(root) {
     const hint = h('p', { class: 'hint', role: 'status' }, query && !list.length ? t('noResults') : ''); hint.hidden = !hint.textContent;
     setChildren(root, h('main', { class: 'home' },
       h('header', { class: 'top' }, h('h1', {}, t('appName'), season ? h('span', { class: 'season', 'aria-hidden': 'true' }, SEASONS[season].emoji) : null), h('div', { class: 'row-end' }, fromContacts, add, drive, cog)),
-      permBanner, bdBanner, box, tabbar,
+      permBanner, bdBanner, quietCard, box, tabbar,
       getUpdate().state === 'available' ? h('div', { class: 'banner update', role: 'status' }, h('span', {}, `${t('updateBanner')} (${getUpdate().version})`), (() => { const b = h('button', { type: 'button', class: 'btn primary' }, t('installUpdate')); b.addEventListener('click', installNow); return b; })()) : null,
       s.people.length === 0 ? h('div', {}, h('p', { class: 'hint' }, t('empty')), btn(t('haveSetup'), 'btn', openFamily)) : !query && list.length === 0 ? h('p', { class: 'hint' }, t('emptyGroup')) : null, hint, ul));
   };
@@ -75,10 +86,11 @@ export function renderHome(root) {
     const handle = h('button', { type: 'button', class: 'handle', 'aria-label': `${t('drag')}: ${p.name}`, title: t('drag') }, icon('drag'));
     const burger = h('button', { type: 'button', class: 'icon-btn', 'aria-label': `${t('menu')}: ${p.name}`, 'aria-haspopup': 'dialog' }, icon('burger'));
     burger.addEventListener('click', () => personMenu(getState(), p));
-    const go = h('button', { type: 'button', class: 'chip-btn', 'aria-label': `${t('a.' + p.action)}: ${p.name}` }, t('a.' + p.action));
+    const act = actionAt(p);
+    const go = h('button', { type: 'button', class: 'chip-btn', 'aria-label': `${t('a.' + act)}: ${p.name}` }, t('a.' + act));
     const av = personAvatar(p);
     go.addEventListener('contextmenu', (e) => { e.preventDefault(); quickDial(p); });     // long-press on Android
-    go.addEventListener('click', () => { play('pop'); av.play('happy'); run(p); });
+    go.addEventListener('click', () => { play('pop'); av.play('happy'); run(p, act); });
     const li = h('li', { class: 'person', 'data-id': p.id }, handle, av,
       h('div', { class: 'info' }, h('span', { class: 'pname' }, p.name, daysUntil(p.birthday) === 0 ? h('span', { class: 'bday', role: 'img', 'aria-label': t('birthdayToday') }, ' 🎂') : null), go), burger, indLine(p));
     handle.addEventListener('keydown', (e) => {                       // keyboard alternative to dragging
@@ -93,7 +105,7 @@ export function renderHome(root) {
   let belled = false;
   const ring = () => { const b = root.querySelector('.banner.update'); if (b && !belled) { belled = true; burst('bell-ring', b.querySelector('span') ?? b, 110); } };
   const seasonFx = () => { if (!season) return; try { if (sessionStorage.getItem('myman.seasonfx')) return; sessionStorage.setItem('myman.seasonfx', '1'); } catch { /* blocked: show it every load */ } const h1 = root.querySelector('h1'); if (h1) burst(SEASONS[season].effect, h1, 220); };
-  subscribe(draw); onNativeEvent((n) => { if ((n === 'resume' || n === 'permissions') && root.isConnected) draw(); }); onUpdate(() => { draw(); ring(); }); onIndicators(draw); draw(); ring(); seasonFx(); setTimeout(maybeWelcome, 300);
+  subscribe(draw); onNativeEvent((n) => { if ((n === 'resume' || n === 'permissions') && root.isConnected) { readLast(true); draw(); } }); onUpdate(() => { draw(); ring(); }); onIndicators(draw); draw(); ring(); seasonFx(); setTimeout(maybeWelcome, 300);
 }
 
 /** Pointer-based drag: over a row = reorder before/after it; over a tab = move to that group (end). */

@@ -38,6 +38,18 @@ object Indicators {
         return out.filterValues { it.total > 0 }
     }
 
+    /** When each person was last called or called us (newest call of any kind). Only dates are read; numbers never leave this function. Needs READ_CALL_LOG. */
+    fun lastContacts(ctx: Context, people: List<Person>): Map<String, Long> {
+        if (!hasCallLog(ctx)) return emptyMap()
+        return try {
+            val rows = ArrayList<Pair<String?, Long>>()
+            ctx.contentResolver.query(CallLog.Calls.CONTENT_URI, arrayOf(CallLog.Calls.NUMBER, CallLog.Calls.DATE), null, null, "${CallLog.Calls.DATE} DESC LIMIT 600")?.use { c ->
+                while (c.moveToNext()) rows.add(c.getString(0) to c.getLong(1))
+            }
+            IndicatorLogic.lastContacts(rows, people.filter { !it.quiet })
+        } catch (e: Exception) { emptyMap() }
+    }
+
     private fun missedCalls(ctx: Context, people: List<Person>): Map<String, Int> = try {
         val counts = HashMap<String, Int>()
         ctx.contentResolver.query(CallLog.Calls.CONTENT_URI, arrayOf(CallLog.Calls.NUMBER), "${CallLog.Calls.TYPE}=? AND ${CallLog.Calls.NEW}=1",

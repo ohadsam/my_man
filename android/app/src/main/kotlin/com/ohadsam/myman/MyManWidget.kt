@@ -11,7 +11,7 @@ import android.widget.RemoteViews
 
 /** The home-screen widget: header (open app, tabs/folders switch), optional tab row, and a scrolling list of people. */
 open class MyManWidget : AppWidgetProvider() {
-    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) { ids.forEach { update(context, manager, it) } }
+    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) { ids.forEach { refresh(context, it) } }   // refresh also re-reads the list, so time-of-day labels follow the clock
 
     override fun onDeleted(context: Context, ids: IntArray) { val prefs = WidgetPrefs(context); ids.forEach { prefs.forget(it); WidgetImages.delete(context, it) } }
 
@@ -35,7 +35,7 @@ open class MyManWidget : AppWidgetProvider() {
         private val TAB_IDS = intArrayOf(R.id.tab0, R.id.tab1, R.id.tab2, R.id.tab3, R.id.tab4)
 
         /** Re-reads the data and redraws every widget (called after the app saved or an action changed the state). */
-        fun refreshAll(context: Context) { allIds(context).forEach { refresh(context, it) } }
+        fun refreshAll(context: Context) { allIds(context).forEach { refresh(context, it) }; PersonWidget.refreshAll(context); MissedWidget.refreshAll(context) }
 
         /** The three sizes offered in the widget picker share all their code; only the first look differs (see WidgetStyle.defaultsFor). */
         val PROVIDERS: Map<String, Class<out MyManWidget>> = mapOf(WidgetStyle.KIND_LARGE to MyManWidget::class.java, WidgetStyle.KIND_SMALL to MyManWidgetSmall::class.java, WidgetStyle.KIND_WIDE to MyManWidgetWide::class.java)

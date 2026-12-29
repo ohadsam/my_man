@@ -18,6 +18,7 @@ export const native = raw && {
   setIndicatorSettings: (o) => raw.setIndicatorSettings(JSON.stringify(o)),
   indicators: () => json(raw.indicators(), {}),
   clearIndicators: () => raw.clearIndicators(),
+  lastContacts: () => json(raw.lastContacts(), {}),
   permissions: () => json(raw.permissions(), {}),
   requestCallLog: () => raw.requestCallLog(),
   openNotificationAccess: () => raw.openNotificationAccess(),

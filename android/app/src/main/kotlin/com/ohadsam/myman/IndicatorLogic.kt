@@ -38,6 +38,20 @@ object IndicatorLogic {
         return people.firstOrNull { normName(it.name) == n }
     }
 
+    /** The face a one-person widget shows: surprised when something waits (and the person is not muted), else calm. Same rule as the app (mood.js). */
+    fun faceFor(total: Int, quiet: Boolean): String = if (!quiet && total > 0) "oh" else "neutral"
+
+    /** Up to [max] people with missed calls, most missed first (ties keep the saved order). Muted people are left out. */
+    fun missedList(people: List<Person>, counts: Map<String, Counts>, max: Int = 3): List<Pair<Person, Int>> =
+        people.filter { !it.quiet }.mapNotNull { p -> counts[p.id]?.calls?.takeIf { it > 0 }?.let { p to it } }.sortedByDescending { it.second }.take(max)
+
+    /** Date of the newest call (any kind) per person, from call-log rows given newest first; people never called are absent. */
+    fun lastContacts(rows: List<Pair<String?, Long>>, people: List<Person>): Map<String, Long> {
+        val out = LinkedHashMap<String, Long>()
+        for ((number, date) in rows) { val p = matchNumber(people, number) ?: continue; if (p.id !in out) out[p.id] = date }
+        return out
+    }
+
     /** Person for a call-log number. */
     fun matchNumber(people: List<Person>, number: String?): Person? {
         val d = last9(number); if (d.isEmpty()) return null
