@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.17.4
+- Face expressions for the duck ninja too: **all 24 characters now have them** (blink, smile, surprised "oh").
+
 ## 0.17.3
 - Face expressions for five more characters: astronaut, retro pilot, panda, owl professor and axolotl. 23 of 24 characters now have them; only the duck ninja does not (two of its face pieces were missing from ChatGPT's delivery, so it keeps its still picture and animations). The panda has no raised brows (none exist in its kit).
 
