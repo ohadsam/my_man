@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.17.3
+- Face expressions for five more characters: astronaut, retro pilot, panda, owl professor and axolotl. 23 of 24 characters now have them; only the duck ninja does not (two of its face pieces were missing from ChatGPT's delivery, so it keeps its still picture and animations). The panda has no raised brows (none exist in its kit).
+
 ## 0.17.2
 - Face expressions (blink, smile, surprised "oh" when something waits) for six more characters: mum, dad, doctor-friend, mermaid, forest elf, cloud witch (12 of 24 now had them, now 18). New `scripts/add-expressions.py` brings in layer kits without rebuilding all art. The other six kits are still to come.
 
