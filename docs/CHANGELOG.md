@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.18.1
+- "Pick me" animations for eight more characters: grandpa, teen painter, dragonfly fairy, dragon cub, camera alien, backpack inventor, shell otter, golden retriever (12 of 24 now have one; steps 3 to 5 for the other 12 are still to come). Their first and last frames are pixel-identical to the idle ends (checked against the original delivery). The teen painter's four strips were re-cropped with a slightly wider frame (same drawings, same size) so her raised-brush pose is not cut off. New `scripts/add-pickme.py`.
+
 ## 0.18.0
 - **Who did I not speak with:** optional card on the home screen, "You have not spoken with Dana for 20 days", with one button for her action and "Later" (hides it for today). Settings -> Remind me who I have not spoken with: off / 7 / 14 / 30 days. Off by default; reads only the date of the last call from the call log (needs that permission).
 - **Action by time of day:** in a person's menu, "Action by time of day": a different action in the morning (5:00 to 12:00) and in the evening/night (18:00 to 5:00), e.g. WhatsApp in the morning, call in the evening. The action button, the widget and its tap follow it. Unset = the usual action.
