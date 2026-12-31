@@ -73,7 +73,7 @@ export function openWidgetManager(focusId = -1) {
       setChildren(root, h('h2', {}, t('wManager')), h('p', { class: 'hint-s' }, native ? t('wHint') : t('wNoNative')),
         ...(native && list.length === 0 ? [h('p', { class: 'hint' }, t('wNone'))] : []),
         ...cards,
-        native?.canPinWidget() ? h('div', { class: 'row-end' }, ...['large', 'small', 'wide', 'person', 'missed'].map((k) => btn(t('wAdd.' + k), 'btn', () => native.pinWidget(k)))) : null,
+        native?.canPinWidget() ? h('div', { class: 'row-end' }, ...['large', 'small', 'wide', 'person', 'missed', 'stack'].map((k) => btn(t('wAdd.' + k), 'btn', () => native.pinWidget(k)))) : null,
         own.length ? h('div', {}, h('h3', {}, t('wDesigns')), ...own.map((d) => h('div', { class: 'row' }, h('span', {}, `${d.name} · ${t('wt.' + d.theme)}`), btn(t('remove'), 'btn ghost', () => { update((s) => removeDesign(s, d.id)); render(); })))) : null,
         h('div', { class: 'row-end' }, btn(t('close'), 'btn', close)));
       if (focusId >= 0) root.querySelector('.wcard')?.scrollIntoView?.();

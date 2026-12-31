@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.19.0
+- **Stack widget** (Manage widgets -> Add a stack widget): a stack of faces you swipe through, everyone or one folder (up to 20 people); the face shows the character's expression (surprised when something waits) or the contact's photo, one tap runs that person's action for the time of day.
+
 ## 0.18.2
 - "Pick me" animations for the last twelve characters: **all 24 characters now have one** (idle, happy, tap, pick me, and a face set). Checked against the delivery: 176 files match their SHA-256, and the first and last frame of every strip are pixel-identical to the idle ends (0 differing pixels in all 12). No existing animation was changed this time.
 

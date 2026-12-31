@@ -54,7 +54,18 @@ class WidgetRobolectricTest {
     private fun rows(id: Int): List<View> { val f = factory(id); return (0 until f.count).map { apply(f.getViewAt(it)) } }
 
     @Test fun everyLayoutInflates() {
-        listOf(R.layout.widget, R.layout.widget_person, R.layout.widget_person_compact, R.layout.widget_group).forEach { assertNotNull(apply(android.widget.RemoteViews(ctx.packageName, it))) }
+        listOf(R.layout.widget, R.layout.widget_person, R.layout.widget_person_compact, R.layout.widget_group, R.layout.widget_one, R.layout.widget_missed, R.layout.widget_stack, R.layout.widget_stack_item).forEach { assertNotNull(apply(android.widget.RemoteViews(ctx.packageName, it))) }
+    }
+
+    @Test fun stackWidgetShowsEveryoneOrOneFolderWithNames() {
+        val svc = org.robolectric.Robolectric.buildService(StackService::class.java).create().get()
+        fun names(widgetId: Int): List<String> {
+            val f = svc.onGetViewFactory(Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId)); f.onDataSetChanged()
+            return (0 until f.count).flatMap { texts(apply(f.getViewAt(it))) }.filter { it == "משה כהן" || it == "Dana" || it == "Boss" }
+        }
+        StackWidget.choose(ctx, 5, ""); assertEquals(listOf("משה כהן", "Dana", "Boss"), names(5))
+        StackWidget.choose(ctx, 6, "wrk"); assertEquals(listOf("Boss"), names(6))
+        StackWidget.draw(ctx, mgr, 5)   // the provider itself draws without errors
     }
 
     @Test fun everyLookSizeAndModeDraws() {

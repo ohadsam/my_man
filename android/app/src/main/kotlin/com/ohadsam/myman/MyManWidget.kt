@@ -35,7 +35,7 @@ open class MyManWidget : AppWidgetProvider() {
         private val TAB_IDS = intArrayOf(R.id.tab0, R.id.tab1, R.id.tab2, R.id.tab3, R.id.tab4)
 
         /** Re-reads the data and redraws every widget (called after the app saved or an action changed the state). */
-        fun refreshAll(context: Context) { allIds(context).forEach { refresh(context, it) }; PersonWidget.refreshAll(context); MissedWidget.refreshAll(context) }
+        fun refreshAll(context: Context) { allIds(context).forEach { refresh(context, it) }; PersonWidget.refreshAll(context); MissedWidget.refreshAll(context); StackWidget.refreshAll(context) }
 
         /** The three sizes offered in the widget picker share all their code; only the first look differs (see WidgetStyle.defaultsFor). */
         val PROVIDERS: Map<String, Class<out MyManWidget>> = mapOf(WidgetStyle.KIND_LARGE to MyManWidget::class.java, WidgetStyle.KIND_SMALL to MyManWidgetSmall::class.java, WidgetStyle.KIND_WIDE to MyManWidgetWide::class.java)

@@ -18,6 +18,12 @@ class OneAndMissedLogicTest {
     }
     @Test fun anActionThePersonCannotDoIsIgnored() { assertEquals("call", ActionLogic.actionAt(p("a", "0501234567", morning = "email"), 8)) }
 
+    @Test fun stackShowsEveryoneOrOneFolderCapped() {
+        val ppl = (1..25).map { Person("p$it", "n$it", if (it % 2 == 0) "even" else "odd", "call", "cat", "", listOf("050"), emptyList()) }
+        assertEquals(20, ActionLogic.stackPeople(ppl, "").size); assertEquals("p1", ActionLogic.stackPeople(ppl, "").first().id)
+        assertEquals(13, ActionLogic.stackPeople(ppl, "odd").size)   // 13 odd people, all shown
+        assertTrue(ActionLogic.stackPeople(ppl, "nope").isEmpty())
+    }
     @Test fun faceIsSurprisedOnlyWhenSomethingWaitsAndNotMuted() {
         assertEquals("oh", IndicatorLogic.faceFor(2, false)); assertEquals("neutral", IndicatorLogic.faceFor(0, false)); assertEquals("neutral", IndicatorLogic.faceFor(5, true))
     }

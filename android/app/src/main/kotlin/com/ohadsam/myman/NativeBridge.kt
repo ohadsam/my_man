@@ -262,7 +262,7 @@ class NativeBridge(private val activity: MainActivity, private val web: WebView)
     /** Asks the launcher to add another widget (the person confirms in the system dialog). */
     @JavascriptInterface fun pinWidget(kind: String): Boolean {
         val mgr = android.appwidget.AppWidgetManager.getInstance(activity); if (!mgr.isRequestPinAppWidgetSupported) return false
-        val provider: Class<out android.appwidget.AppWidgetProvider> = MyManWidget.PROVIDERS[kind] ?: when (kind) { "person" -> PersonWidget::class.java; "missed" -> MissedWidget::class.java; else -> return false }   // only the known widgets
+        val provider: Class<out android.appwidget.AppWidgetProvider> = MyManWidget.PROVIDERS[kind] ?: when (kind) { "person" -> PersonWidget::class.java; "missed" -> MissedWidget::class.java; "stack" -> StackWidget::class.java; else -> return false }   // only the known widgets
         activity.runOnUiThread { mgr.requestPinAppWidget(android.content.ComponentName(activity, provider), null, null) }; return true
     }
     /** The widget this launch is configuring (-1 = none); returned once. */

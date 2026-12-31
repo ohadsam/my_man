@@ -50,6 +50,14 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_missed"/>
         </receiver>
+        <receiver android:name=".StackWidget" android:exported="true" android:label="@string/widget_label_stack">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_stack"/>
+        </receiver>
+        <activity android:name=".StackWidgetConfigActivity" android:exported="true" android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/></intent-filter>
+        </activity>
+        <service android:name=".StackService" android:permission="android.permission.BIND_REMOTEVIEWS" android:exported="false"/>
         <receiver android:name=".EmergencyWidget" android:exported="true" android:label="@string/emergency_label">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_emergency"/>
