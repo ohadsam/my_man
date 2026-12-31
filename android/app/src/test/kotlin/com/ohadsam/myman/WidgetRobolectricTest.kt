@@ -65,7 +65,8 @@ class WidgetRobolectricTest {
         }
         StackWidget.choose(ctx, 5, ""); assertEquals(listOf("משה כהן", "Dana", "Boss"), names(5))
         StackWidget.choose(ctx, 6, "wrk"); assertEquals(listOf("Boss"), names(6))
-        StackWidget.draw(ctx, mgr, 5)   // the provider itself draws without errors
+        val id = shadowOf(mgr).createWidget(StackWidget::class.java, R.layout.widget_stack); StackWidget.draw(ctx, mgr, id)   // the provider itself draws without errors
+        assertNotNull(shadowOf(mgr).getViewFor(id))
     }
 
     @Test fun everyLookSizeAndModeDraws() {
