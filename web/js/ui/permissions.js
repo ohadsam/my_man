@@ -30,7 +30,7 @@ function rows(p) {
   return [
     permRow(t('permContacts'), t('permContactsWhy'), p.contacts, ask('contacts'), app),
     permRow(t('permCallLog'), t('permCallLogWhy'), p.callLog, ask('callLog'), app),
-    permRow(t('permNotif'), t('permNotifWhy'), p.notifications, button(t('permOpen'), 'btn', () => native.openNotificationAccess()), () => native.openNotificationAccess()),
+    ...(p.messages === false ? [] : [permRow(t('permNotif'), t('permNotifWhy'), p.notifications, button(t('permOpen'), 'btn', () => native.openNotificationAccess()), () => native.openNotificationAccess())]),
     permRow(t('permBluetooth'), t('permBluetoothWhy'), p.bluetooth, ask('bluetooth'), app),
     permRow(t('permPostNotif'), t('permPostNotifWhy'), p.postNotifications, ask('notifications'), () => native.openNotificationSettings()),
     permRow(t('permLocation'), t('permLocationWhy'), p.location, ask('location'), app),

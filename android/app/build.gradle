@@ -18,6 +18,7 @@ android {
     buildTypes {
         debug { signingConfig signingConfigs.shared }
         release { signingConfig signingConfigs.shared; minifyEnabled false }
+        full { initWith release; signingConfig signingConfigs.shared; matchingFallbacks = ['release'] }   // + notification access (message counts); see src/full/AndroidManifest.xml
     }
     sourceSets { main { assets.srcDirs = ['../../web'] } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }

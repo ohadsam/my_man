@@ -30,3 +30,6 @@
 - **Backup to Drive:** after Create backup press Save to a file or Drive and pick Google Drive in the phone's file list. To restore press Open from a file or Drive.
 - **Birthdays:** edit a person and set the birthday (day and month). On the day the app offers a greeting.
 - **What MyMan keeps:** Settings -> What MyMan keeps shows what is stored and lets you delete everything (tap twice).
+
+## Installing: "blocked by Play Protect"
+The normal `myman.apk` is built to pass Play Protect (it counts missed calls only). If you still see a block, tap **More details -> Install anyway**. SMS and WhatsApp counts need the separate full build `myman-full.apk` from the same download page; Google may warn about it because it asks for notification access.

@@ -55,6 +55,7 @@ Status: [ ] planned · [~] in progress · [x] done · [!] limited (see note)
 - [x] R38 (0.17.0) "What MyMan keeps" screen with delete-all.
 - [x] R39 (0.17.0) First-run welcome.
 - [x] R42 (0.18.0) Card "not spoken for X days" (opt-in, call-log dates only). R43 Action by time of day (morning/evening per person). R44 One-person widget with the character's expression/photo. R45 "Who waited for me" widget (missed callers, tap = call back). R46 Pick-me animations for the 20 characters without one: all 20 done (0.18.1 and 0.18.2): every one of the 24 characters has a pick-me. R47 Owner asked to skip a third language.
+- [x] R50 (0.19.1) APK installable despite Play Protect: standard build without notification access, separate full build.
 - [x] R48 (0.19.0) Stack widget. R49 Store-wide "what's new" page: already exists in the store since its 1.5.50 (`#/news`, every app's notes newest first + one-tap WhatsApp to the family); this ledger had wrongly listed it as not built.
 - [ ] Not built: R17 Truecaller (no public API; owner agreed to skip).
 - [x] R40 (0.17.1) The 12 static characters now have idle/happy/tap animations (all 24 animated). Their pick-me and expression sets were not requested.

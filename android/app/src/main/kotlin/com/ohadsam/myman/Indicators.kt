@@ -25,6 +25,8 @@ object Indicators {
     private const val FLAG_GROUP_SUMMARY = 0x200   // Notification.FLAG_GROUP_SUMMARY
 
     fun hasCallLog(ctx: Context) = ctx.checkSelfPermission(Manifest.permission.READ_CALL_LOG) == PackageManager.PERMISSION_GRANTED
+    /** True only in the full build (the notification listener is declared there). The standard build counts missed calls only. */
+    fun hasMessageCounts(ctx: Context) = try { ctx.packageManager.getServiceInfo(android.content.ComponentName(ctx, NotificationWatcher::class.java), 0); true } catch (e: Exception) { false }
     fun hasNotificationAccess(ctx: Context) = android.provider.Settings.Secure.getString(ctx.contentResolver, "enabled_notification_listeners")?.contains(ctx.packageName) == true
 
     /** Counts for every person that has any, honouring the switches. Cheap enough for a widget refresh (one call-log query + a small prefs read). */

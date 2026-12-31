@@ -195,7 +195,7 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
       lockStatus: () => JSON.stringify({ available: true, enabled: !!window.__lockOn }), setLock: (on) => { window.__lockOn = on; window.__lockCalls = (window.__lockCalls || 0) + 1; return true; },
       saveBackupFile: (t) => { window.__backupSaved = t; setTimeout(() => window.__myManEvent('backupSaved', true), 20); return true; },
       pickBackupFile: () => { setTimeout(() => window.__myManEvent('backupFile', 'MYMAN1:abc='), 20); return true; },
-      permissions: () => JSON.stringify({ location: false, contacts: true, callLog: false, notifications: false, install: false, bluetooth: !!(window.__perm || {}).bluetooth, postNotifications: !!(window.__perm || {}).notifications, battery: false, carWatch: false }),
+      permissions: () => JSON.stringify({ messages: !window.__lite, location: false, contacts: true, callLog: false, notifications: false, install: false, bluetooth: !!(window.__perm || {}).bluetooth, postNotifications: !!(window.__perm || {}).notifications, battery: false, carWatch: false }),
       pendingWidget: () => -1, canPinWidget: () => true, pinWidget: () => { window.__pinned = true; },
       widgets: () => JSON.stringify([{ id: 41, theme: 'dark', size: 'compact', pinned: '', title: '', mode: 'tabs', color: '', picture: !!window.__pic }, { id: 42, theme: 'auto', size: 'comfortable', pinned: '', title: 'Fam', mode: 'folders' }, { id: 43, theme: 'auto', size: 'comfortable', pinned: '', title: '', mode: 'tabs', color: '#2F6FED', picture: false }]),
       pickWidgetPicture: (id) => { window.__picAsked = id; return true; }, removeWidgetPicture: (id) => { window.__pic = false; return true; },
@@ -207,6 +207,7 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
       hasContacts: () => granted, requestContacts: () => { granted = true; sessionStorage.setItem('mock.granted', '1'); setTimeout(() => window.__myManEvent('contacts', true), 20); },
       searchContacts: (q) => JSON.stringify([{ key: 'k1', name: 'Dana Mock', phones: ['0541112222'], emails: [] }, { key: 'k2', name: 'Eli Mock', phones: [], emails: ['e@x.io'] }].filter((c) => c.name.toLowerCase().includes(q.toLowerCase()))),
       contactPhoto: (k) => (k === 'k1' ? PX : ''),
+      hasMessageCounts: () => !window.__lite,
       lastContacts: () => { const st = JSON.parse(sessionStorage.getItem('mock.state') || '{"people":[]}'); return JSON.stringify(st.people[0] ? { [st.people[0].id]: Date.now() - 20 * 86400000 } : {}); },
     };
   });
@@ -298,6 +299,11 @@ for (const [lang, theme] of [['he', 'light'], ['en', 'dark']]) {
   await page.waitForSelector('.quiet-card'); if (!/Dana Mock/.test(await page.locator('.quiet-card').textContent()) || !/20 ימים/.test(await page.locator('.quiet-card').textContent())) fail('native: quiet card names the person and the days');
   await axe('quiet card'); if (SHOTS) await page.screenshot({ path: `${SHOTS}/native-8c-quiet-card.png` });
   await page.locator('.quiet-card').getByRole('button', { name: 'אחר כך' }).click(); if ((await page.locator('.quiet-card').count()) !== 0) fail('native: later hides the quiet card');
+  // the standard (downloadable) build has no notification listener: message options and the notification-access row are replaced by a hint
+  await page.evaluate(() => { window.__lite = true; }); await page.getByRole('button', { name: 'הגדרות', exact: true }).click(); await page.getByRole('button', { name: 'חיווי שיחות והודעות' }).click();
+  await page.locator('dialog').last().locator('input[type=checkbox]').first().check();
+  { const txt = await page.locator('dialog').last().textContent(); const boxes = await page.locator('dialog').last().locator('input[type=checkbox]').count(); if (!txt.includes('הגרסה המלאה') || boxes !== 4) fail('native: standard build shows the "full build" hint and no notification-access row ' + boxes + ' ' + txt.slice(0, 200)); }
+  await page.keyboard.press('Escape'); await page.evaluate(() => { window.__lite = false; });
   // the widget changed the default action while the app was in the background -> 'resume' re-reads it
   await page.evaluate(() => { const st = JSON.parse(sessionStorage.getItem('mock.state')); st.people[0].action = 'sms'; sessionStorage.setItem('mock.state', JSON.stringify(st)); window.__myManEvent('resume', true); });
   if (!(await page.locator('.person .chip-btn').textContent()).includes('SMS')) fail('native: resume re-reads state changed by the widget');

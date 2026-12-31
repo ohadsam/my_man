@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only the "full" build (myman-full.apk): message counts need notification access. Google Play Protect blocks downloaded apps that ask for it, so the standard build leaves it out. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Notification access (special access the person grants in system settings): counts WhatsApp/SMS messages per person. Never reads message text. -->
+        <service android:name=".NotificationWatcher" android:exported="true" android:label="@string/app_name" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter><action android:name="android.service.notification.NotificationListenerService"/></intent-filter>
+        </service>
+    </application>
+</manifest>

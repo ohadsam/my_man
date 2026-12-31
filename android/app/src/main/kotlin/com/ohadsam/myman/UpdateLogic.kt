@@ -18,7 +18,7 @@ object UpdateLogic {
     }
 
     /** Accepts only assets served from this app's own GitHub releases. */
-    fun parseRelease(json: String): UpdateInfo? = try {
+    fun parseRelease(json: String, apkName: String = "myman.apk"): UpdateInfo? = try {
         val root = JSONObject(json)
         val version = parseVersion(root.optString("name"))?.joinToString(".")
         val assets = root.optJSONArray("assets")
@@ -27,7 +27,7 @@ object UpdateLogic {
             val a = assets.optJSONObject(i) ?: continue
             val url = a.optString("browser_download_url")
             if (!url.startsWith(ALLOWED_PREFIX)) continue
-            when (a.optString("name")) { "myman.apk" -> apk = url; "myman.apk.sha256" -> sha = url }
+            when (a.optString("name")) { apkName -> apk = url; "$apkName.sha256" -> sha = url }
         }
         if (version == null || apk.isEmpty() || sha.isEmpty()) null else UpdateInfo(version, apk, sha)
     } catch (e: Exception) { null }

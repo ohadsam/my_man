@@ -70,10 +70,6 @@
             <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/></intent-filter>
         </receiver>
         <receiver android:name=".InstallResultReceiver" android:exported="false"/>
-        <!-- Notification access (special access the person grants in system settings): counts WhatsApp/SMS messages per person. Never reads message text. -->
-        <service android:name=".NotificationWatcher" android:exported="true" android:label="@string/app_name" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
-            <intent-filter><action android:name="android.service.notification.NotificationListenerService"/></intent-filter>
-        </service>
         <service android:name=".WidgetService" android:exported="false" android:permission="android.permission.BIND_REMOTEVIEWS"/>
         <activity android:name=".WidgetConfigActivity" android:exported="true" android:excludeFromRecents="true" android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar">

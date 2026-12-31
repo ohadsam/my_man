@@ -20,7 +20,7 @@ class Updater(private val ctx: Context) {
 
     /** Latest release info, or null when it cannot be read. */
     fun fetchLatest(): UpdateInfo? = try {
-        UpdateLogic.parseRelease(get("https://api.github.com/repos/ohadsam/my_man/releases/latest", 200_000).toString(Charsets.UTF_8))
+        UpdateLogic.parseRelease(get("https://api.github.com/repos/ohadsam/my_man/releases/latest", 200_000).toString(Charsets.UTF_8), if (Indicators.hasMessageCounts(ctx)) "myman-full.apk" else "myman.apk")
     } catch (e: Exception) { null }
 
     fun download(info: UpdateInfo, onProgress: (Int) -> Unit): File {

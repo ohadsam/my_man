@@ -19,6 +19,7 @@ class UpdateLogicTest {
     @Test fun readsAReleaseFromOurRepoOnly() {
         val info = UpdateLogic.parseRelease(release()); assertNotNull(info); assertEquals("0.7.0", info!!.version); assertEquals(ok + "myman.apk", info.apkUrl)
         assertNull(UpdateLogic.parseRelease(release(apk = "https://evil.example/myman.apk")))
+        assertNull(UpdateLogic.parseRelease(release()  , "myman-full.apk"))   // the full build only follows its own file
         assertNull(UpdateLogic.parseRelease(release(sha = "http://github.com/ohadsam/my_man/releases/download/x/myman.apk.sha256")))
         assertNull(UpdateLogic.parseRelease(release(name = "no version here"))); assertNull(UpdateLogic.parseRelease("not json")); assertNull(UpdateLogic.parseRelease("{}"))
     }

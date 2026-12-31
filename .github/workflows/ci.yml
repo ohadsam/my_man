@@ -74,13 +74,15 @@ jobs:
       - name: Show lint report on failure
         if: failure()
         run: cat android/app/build/reports/lint-results-debug.txt || true
-      - name: Build release APK
-        run: gradle -p android assembleRelease --stacktrace --no-daemon
+      - name: Build APKs (standard + full)
+        run: gradle -p android assembleRelease assembleFull --stacktrace --no-daemon
       - name: Collect APK
         run: |
           mkdir -p dist
           cp android/app/build/outputs/apk/release/app-release.apk dist/myman.apk
           sha256sum dist/myman.apk | tee dist/myman.apk.sha256
+          cp android/app/build/outputs/apk/full/app-full.apk dist/myman-full.apk
+          sha256sum dist/myman-full.apk | tee dist/myman-full.apk.sha256
       - uses: actions/upload-artifact@v4
         with:
           name: myman-apk
@@ -108,7 +110,7 @@ jobs:
           TAG="build-${GITHUB_RUN_NUMBER}"
           awk -v v="## $VERSION" '$0==v{f=1;next} /^## /{f=0} f' docs/CHANGELOG.md > notes.md
           [ -s notes.md ] || echo "my_man $VERSION" > notes.md
-          gh release create "$TAG" dist/myman.apk dist/myman.apk.sha256 \
+          gh release create "$TAG" dist/myman.apk dist/myman.apk.sha256 dist/myman-full.apk dist/myman-full.apk.sha256 \
             --title "v$VERSION (build ${GITHUB_RUN_NUMBER})" --notes-file notes.md --target "$GITHUB_SHA" --latest
           # keep the release list tidy: newest 10 stay
           gh release list --limit 100 --json tagName --jq '.[10:][].tagName' | while read -r old; do

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.19.1
+- **Fix: Google Play Protect blocked the install** ("app blocked to protect the device"). The standard `myman.apk` no longer declares notification access (the thing Play Protect objects to). It counts missed calls only; the SMS/WhatsApp message counts are in a separate **full** build `myman-full.apk` (same release), which follows its own updates. In the standard build Settings shows a short hint instead of the message options.
+
 ## 0.19.0
 - **Stack widget** (Manage widgets -> Add a stack widget): a stack of faces you swipe through, everyone or one folder (up to 20 people); the face shows the character's expression (surprised when something waits) or the contact's photo, one tap runs that person's action for the time of day.
 

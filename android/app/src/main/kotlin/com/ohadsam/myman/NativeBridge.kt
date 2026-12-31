@@ -129,7 +129,7 @@ class NativeBridge(private val activity: MainActivity, private val web: WebView)
     @JavascriptInterface fun permissions(): String {
         fun granted(p: String) = activity.checkSelfPermission(p) == PackageManager.PERMISSION_GRANTED
         val pm = activity.getSystemService(android.content.Context.POWER_SERVICE) as android.os.PowerManager
-        return JSONObject().put("contacts", granted(Manifest.permission.READ_CONTACTS)).put("callLog", Indicators.hasCallLog(activity)).put("notifications", Indicators.hasNotificationAccess(activity))
+        return JSONObject().put("contacts", granted(Manifest.permission.READ_CONTACTS)).put("callLog", Indicators.hasCallLog(activity)).put("messages", Indicators.hasMessageCounts(activity)).put("notifications", Indicators.hasNotificationAccess(activity))
             .put("install", activity.packageManager.canRequestPackageInstalls()).put("bluetooth", btGranted())
             .put("postNotifications", Build.VERSION.SDK_INT < 33 || granted(Manifest.permission.POST_NOTIFICATIONS))
             .put("location", granted(Manifest.permission.ACCESS_COARSE_LOCATION) || granted(Manifest.permission.ACCESS_FINE_LOCATION)).put("battery", pm.isIgnoringBatteryOptimizations(activity.packageName)).put("carWatch", CarWatch.running(activity)).toString()

@@ -17,8 +17,8 @@ export function openIndicators() {
         check('enabled', t('indEnable')),
         h('fieldset', { class: 'ind-set', disabled: !s.enabled }, h('legend', {}, t('indWhat')),
           check('calls', t('indCallsOpt')), permRow(t('permCallLog'), t('permCallLogWhy'), p.callLog, btn(t('permAllow'), 'btn', () => native.requestCallLog())),
-          check('sms', t('indSmsOpt')), check('wa', t('indWaOpt')),
-          permRow(t('permNotif'), t('permNotifWhy'), p.notifications, btn(t('permOpen'), 'btn', () => native.openNotificationAccess())),
+          ...(p.messages === false ? [h('p', { class: 'hint-s' }, t('indLite'))] : [check('sms', t('indSmsOpt')), check('wa', t('indWaOpt')),
+            permRow(t('permNotif'), t('permNotifWhy'), p.notifications, btn(t('permOpen'), 'btn', () => native.openNotificationAccess()))]),
           h('p', { class: 'lbl' }, t('indHow')), check('number', t('indNumber')), check('sparkle', t('indSparkle'))),
         h('p', { class: 'hint-s' }, t('indPerPerson')),
         h('div', { class: 'row-end' }, btn(t('indClear'), 'btn ghost', () => { clearIndicators(); draw(); }), btn(t('close'), 'btn', close)));
