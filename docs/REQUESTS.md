@@ -54,7 +54,7 @@ Status: [ ] planned · [~] in progress · [x] done · [!] limited (see note)
 - [x] R37 (0.17.0) Birthdays per person with a greeting offer on the day.
 - [x] R38 (0.17.0) "What MyMan keeps" screen with delete-all.
 - [x] R39 (0.17.0) First-run welcome.
-- [x] R42 (0.18.0) Card "not spoken for X days" (opt-in, call-log dates only). R43 Action by time of day (morning/evening per person). R44 One-person widget with the character's expression/photo. R45 "Who waited for me" widget (missed callers, tap = call back). R46 Pick-me animations for the 20 characters without one: steps 1-2 (8 characters) done in 0.18.1, steps 3-5 (12) waiting for the owner. R47 Owner asked to skip a third language.
+- [x] R42 (0.18.0) Card "not spoken for X days" (opt-in, call-log dates only). R43 Action by time of day (morning/evening per person). R44 One-person widget with the character's expression/photo. R45 "Who waited for me" widget (missed callers, tap = call back). R46 Pick-me animations for the 20 characters without one: all 20 done (0.18.1 and 0.18.2): every one of the 24 characters has a pick-me. R47 Owner asked to skip a third language.
 - [ ] Not built, owner has not asked: stacked widgets, store-wide what's-new page.
 - [x] R40 (0.17.1) The 12 static characters now have idle/happy/tap animations (all 24 animated). Their pick-me and expression sets were not requested.
 - [x] R41 (0.17.3) Face expressions for the 12 characters animated in batch 2: all 12 done (duck-ninja completed in 0.17.4).

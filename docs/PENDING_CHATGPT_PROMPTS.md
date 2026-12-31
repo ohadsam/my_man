@@ -9,4 +9,4 @@
 | Animations for the remaining 12 characters (batch 2: mum-tote, dad-bbq, doctor-friend, pearl-mermaid, forest-elf, cloud-witch, planet-astronaut, duck-ninja, retro-pilot, bamboo-panda, owl-professor, flower-axolotl) | `docs/prompts/MYMAN_ANIM_BATCH2_PROMPT.md` + reference ZIP | DONE: all 12 delivered and integrated in 0.17.1 |
 | Face (layer) kits for the 12 characters animated in batch 2 (expressions on the card) | `docs/prompts/MYMAN_STAGE4_BATCH2_PROMPT.md` + reference ZIP | 04B and 04C integrated (0.17.2, 0.17.3); only duck-ninja still lacks mouth-oh and brows-raised (optional ask) |
 | duck-ninja missing face pieces (mouth-oh, brows-raised) | `docs/prompts/MYMAN_DUCK_NINJA_FACE_PROMPT.md` | DONE: integrated in 0.17.4 |
-| Pick-me animations for the 20 characters without one | `docs/prompts/MYMAN_PICKME_PROMPT.md` + reference ZIP | steps 1-2 integrated in 0.18.1; steps 3-5: `docs/prompts/MYMAN_PICKME_STEPS345_PROMPT.md` + reference ZIP, waiting for the owner |
+| Pick-me animations for the 20 characters without one | `docs/prompts/MYMAN_PICKME_PROMPT.md` + reference ZIP | DONE: all steps integrated (0.18.1, 0.18.2) |

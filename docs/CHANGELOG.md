@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.18.2
+- "Pick me" animations for the last twelve characters: **all 24 characters now have one** (idle, happy, tap, pick me, and a face set). Checked against the delivery: 176 files match their SHA-256, and the first and last frame of every strip are pixel-identical to the idle ends (0 differing pixels in all 12). No existing animation was changed this time.
+
 ## 0.18.1
 - "Pick me" animations for eight more characters: grandpa, teen painter, dragonfly fairy, dragon cub, camera alien, backpack inventor, shell otter, golden retriever (12 of 24 now have one; steps 3 to 5 for the other 12 are still to come). Their first and last frames are pixel-identical to the idle ends (checked against the original delivery). The teen painter's four strips were re-cropped with a slightly wider frame (same drawings, same size) so her raised-brush pose is not cut off. New `scripts/add-pickme.py`.
 
