@@ -82,6 +82,7 @@ class UiJourneyTest {
 
     @Test fun everyScreenOpensFromTheBottomBarAndSearchWorks() {
         launch().use { s -> val a = current(s); waitFor(a, "document.querySelector('.bottomnav')", "the app shell")
+            js(a, "localStorage.setItem('myman.welcome','1'); document.querySelectorAll('dialog[open]').forEach(function(d){d.close()})")   // a fresh install shows the first-run welcome sheet
             for (r in listOf("widgets", "settings", "people")) { js(a, "document.querySelector('.nav-item[data-route=$r]').click()"); waitFor(a, "document.querySelector('#screen[data-route=$r]')", "screen $r"); shot("04-$r") }
             js(a, "document.querySelector('.appbar-btn').click()"); waitFor(a, "document.querySelector('dialog[open] input[type=search]')", "the search sheet"); shot("05-search")
             assertEquals("true", js(a, "window.__myManBack()")); waitFor(a, "!document.querySelector('dialog[open] input[type=search]')", "back closes the search sheet") }
