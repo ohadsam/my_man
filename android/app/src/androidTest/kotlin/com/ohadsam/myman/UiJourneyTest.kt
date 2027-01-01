@@ -11,7 +11,6 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.UiDevice
-import java.io.File
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import org.junit.Assert.assertEquals
@@ -21,7 +20,7 @@ import org.junit.runner.RunWith
 
 /**
  * Runs on a real emulator in CI (.github/workflows/ui-tests.yml): the installed app, its real WebView and the launcher-facing parts.
- * Screenshots go to the test's own storage folder and are uploaded as the "ui-screenshots" artifact.
+ * Screenshots are taken with screencap into /sdcard/Download/myman-journey; the workflow pulls them and uploads the "ui-screenshots" artifact.
  */
 @RunWith(AndroidJUnit4::class)
 class UiJourneyTest {
@@ -45,8 +44,8 @@ class UiJourneyTest {
         throw AssertionError("timed out waiting for: $what")
     }
     private fun shot(name: String) {
-        val dir = File(ctx.getExternalFilesDir(null), "journey").apply { mkdirs() }
-        device.takeScreenshot(File(dir, "$name.png"))
+        device.executeShellCommand("mkdir -p /sdcard/Download/myman-journey")
+        device.executeShellCommand("screencap -p /sdcard/Download/myman-journey/$name.png")      // as the shell user, so the file can be pulled after the app is uninstalled
     }
     private fun launch(route: String? = null): ActivityScenario<MainActivity> {
         val i = Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); if (route != null) i.putExtra(MainActivity.EXTRA_ROUTE, route)

@@ -35,12 +35,15 @@ jobs:
           api-level: 34
           arch: x86_64
           profile: pixel_6
-          script: gradle -p android :app:connectedDebugAndroidTest --stacktrace
+          script: |
+            gradle -p android :app:connectedDebugAndroidTest --stacktrace || touch /tmp/ui-failed
+            mkdir -p shots && adb pull /sdcard/Download/myman-journey shots/ || true
+            test ! -f /tmp/ui-failed
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ui-screenshots
-          path: android/app/build/outputs/connected_android_test_additional_output/
+          path: shots/
           if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         if: always()
