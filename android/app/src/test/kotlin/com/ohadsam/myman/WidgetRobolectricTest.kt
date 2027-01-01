@@ -12,6 +12,7 @@ import javax.crypto.KeyGenerator
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -67,6 +68,18 @@ class WidgetRobolectricTest {
         StackWidget.choose(ctx, 6, "wrk"); assertEquals(listOf("Boss"), names(6))
         val id = shadowOf(mgr).createWidget(StackWidget::class.java, R.layout.widget_stack); StackWidget.draw(ctx, mgr, id)   // the provider itself draws without errors
         assertNotNull(shadowOf(mgr).getViewFor(id))
+    }
+
+    @Test fun addingAWidgetAsksTheLauncherAndRemembersTheLookOnce() {
+        assertEquals("unsupported", WidgetPinning.request(ctx, "large", "{}"))                       // a launcher that cannot be asked
+        shadowOf(mgr).setRequestPinAppWidgetSupported(true)
+        assertEquals("error", WidgetPinning.request(ctx, "nonsense", "{}"))
+        assertEquals("requested", WidgetPinning.request(ctx, "wide", "{\"theme\":\"ocean\",\"evil\":1}"))
+        assertEquals("", WidgetPinning.takePending(ctx, "large"))                                      // another kind does not get it
+        assertEquals("{\"theme\":\"ocean\"}", WidgetPinning.takePending(ctx, "wide"))
+        assertEquals("", WidgetPinning.takePending(ctx, "wide"))                                       // applied once
+        PinLogic.KINDS.forEach { assertNotNull(it, WidgetPinning.providerFor(it)) }; assertNull(WidgetPinning.providerFor("x"))
+        assertEquals(0, WidgetPinning.totalCount(ctx))
     }
 
     @Test fun everyLookSizeAndModeDraws() {

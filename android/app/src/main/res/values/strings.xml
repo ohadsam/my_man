@@ -66,4 +66,8 @@
     <string name="stack_pick">מי יופיע בערימה?</string>
     <string name="stack_all">כולם</string>
     <string name="stack_empty">אין עדיין אנשים. לחיצה פותחת את MyMan</string>
+    <string name="shortcut_widgets_short">ווידג\'טים</string>
+    <string name="shortcut_widgets_long">הוספת ווידג\'ט למסך הבית</string>
+    <string name="shortcut_add_short">הוספת איש</string>
+    <string name="shortcut_add_long">הוספת איש חדש</string>
 </resources>

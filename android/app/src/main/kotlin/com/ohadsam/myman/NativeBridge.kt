@@ -215,11 +215,7 @@ class NativeBridge(private val activity: MainActivity, private val web: WebView)
     /** Saves one widget's look. Only ids of existing widgets are accepted; every field is validated by WidgetStyle.sanitize. */
     @JavascriptInterface fun saveWidget(id: Int, json: String): Boolean {
         if (json.length > 2_000 || id !in widgetIds()) return false
-        return try {
-            val o = JSONObject(json); val groups = StateParser.parse(store.load()).groups.map { it.id }.toSet()
-            WidgetPrefs(activity).setConfig(id, WidgetStyle.sanitize(o.optString("theme"), o.optString("size"), o.optString("pinned"), o.optString("title"), o.optString("mode"), groups, o.optString("color")))
-            MyManWidget.refresh(activity, id); true
-        } catch (e: Exception) { false }
+        return WidgetPinning.applyConfig(activity, id, json)
     }
 
     // ---- backup to a file (the system file picker lists Google Drive when it is installed; MyMan has no Google account or network code of its own) ----
@@ -259,12 +255,24 @@ class NativeBridge(private val activity: MainActivity, private val web: WebView)
     }
 
     @JavascriptInterface fun canPinWidget(): Boolean = android.appwidget.AppWidgetManager.getInstance(activity).isRequestPinAppWidgetSupported
-    /** Asks the launcher to add another widget (the person confirms in the system dialog). */
-    @JavascriptInterface fun pinWidget(kind: String): Boolean {
-        val mgr = android.appwidget.AppWidgetManager.getInstance(activity); if (!mgr.isRequestPinAppWidgetSupported) return false
-        val provider: Class<out android.appwidget.AppWidgetProvider> = MyManWidget.PROVIDERS[kind] ?: when (kind) { "person" -> PersonWidget::class.java; "missed" -> MissedWidget::class.java; "stack" -> StackWidget::class.java; else -> return false }   // only the known widgets
-        activity.runOnUiThread { mgr.requestPinAppWidget(android.content.ComponentName(activity, provider), null, null) }; return true
+    /**
+     * Asks the launcher to add another widget (the person confirms in the system dialog) and remembers the look chosen in the app for it.
+     * Returns "requested", "unsupported" or "error"; the page then watches widgetCount() and the 'widgetPinned' event.
+     */
+    @JavascriptInterface fun pinWidget(kind: String, cfgJson: String): String {
+        if (!PinLogic.isKind(kind)) return "error"
+        var result = "error"; val latch = java.util.concurrent.CountDownLatch(1)
+        activity.runOnUiThread { try { result = WidgetPinning.request(activity, kind, cfgJson) } finally { latch.countDown() } }
+        latch.await(3, java.util.concurrent.TimeUnit.SECONDS); return result
     }
+    /** How many MyMan widgets (of any kind) are on the home screen now. */
+    @JavascriptInterface fun widgetCount(): Int = WidgetPinning.totalCount(activity)
+    /** Where this launch wants to go ("widgets", "add", ""): set by the launcher shortcuts; returned once. */
+    @JavascriptInterface fun launchRoute(): String { val v = activity.pendingRoute; activity.pendingRoute = ""; return v }
+    /** Tells the page something happened (name + a JSON value). */
+    fun emitEvent(name: String, valueJson: String) { web.post { web.evaluateJavascript("window.__myManEvent&&window.__myManEvent(" + JSONObject.quote(name) + "," + valueJson + ")", null) } }
+    /** Back button: the page closes its top sheet or goes to the People screen; true = handled. */
+    fun askBack(onResult: (Boolean) -> Unit) { web.post { web.evaluateJavascript("window.__myManBack?window.__myManBack():false") { onResult(it == "true") } } }
     /** The widget this launch is configuring (-1 = none); returned once. */
     @JavascriptInterface fun pendingWidget(): Int { val v = activity.pendingWidget; activity.pendingWidget = -1; return v }
 

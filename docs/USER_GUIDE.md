@@ -1,4 +1,6 @@
 # User guide (MyMan)
+- **Getting around (0.20):** the bar at the bottom has **People**, **Widgets** and **Settings**. The magnifier at the top searches people, groups and every setting. On People, the buttons under the title choose the view (tabs / all groups / columns), the sort, compact size and groups. In "all groups" tap a group's name to fold it; in "columns" drag a person by the dotted handle to another column.
+- **Add a widget (0.20):** Widgets -> choose a kind (you see it at its real size) -> pick look, size, group, title -> "Add to home screen" -> confirm in the phone's dialog. If nothing appears, open "How to add it by hand" (long-press the home screen -> Widgets -> MyMan). Long-pressing the MyMan icon also offers "Widgets" and "Add person".
 - **Add a person:** "Add person" -> name, phone/e-mail, group, avatar -> Save.
 - **Groups:** tabs under the title (Family, Friends, Work). The folder button manages groups: add, rename, colour, reorder, delete (people are never deleted with a group).
 - **Reorder / move:** hold the dotted handle and drag a person up/down, or onto another group's tab. With a keyboard: focus the handle and press the arrow keys.

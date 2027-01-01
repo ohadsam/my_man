@@ -45,6 +45,7 @@ open class MyManWidget : AppWidgetProvider() {
         }
         /** Which size a provider class is (unknown or missing = large). Pure, so it can be tested without a launcher. */
         fun kindForClass(className: String?): String = PROVIDERS.entries.firstOrNull { it.value.name == className }?.key ?: WidgetStyle.KIND_LARGE
+        fun kindOfId(context: Context, id: Int): String = kindOf(AppWidgetManager.getInstance(context), id)
         private fun kindOf(manager: AppWidgetManager, id: Int): String = kindForClass(manager.getAppWidgetInfo(id)?.provider?.className)
 
         fun refresh(context: Context, id: Int) {

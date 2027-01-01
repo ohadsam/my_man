@@ -5,6 +5,8 @@ Two parts, one APK, package `com.ohadsam.myman` .
 - **Management UI** - vanilla-JS PWA in `web/` inside a WebView (asset loader, CSP 'self', no network) + one `NativeBridge`.
 - **Store** - JSON in app-private storage, encrypted with Android Keystore (AES-GCM). Avatars/photos stay on device.
 
+- D20 (0.20.0) Shell: `app.js` owns a hash router (`#/people|widgets|settings`), the bottom bar and the back hook `window.__myManBack`; screens are `mountPeople/mountWidgets/mountSettings`, each returns a disposer. `destinations.js` is the single registry behind Settings rows and global search (a test fails if a destination lacks a title, subtitle or search keywords in either language). View choices live in `viewPrefs.js` (localStorage `myman.ui`, sanitised on read, per device). Widget previews (`widgetPreview.js`) are an HTML approximation of the RemoteViews layouts at the real cell size; the look rules are shared with Kotlin (`widgets.test.js` keeps the readable-text table identical).
+- D21 (0.20.0) Pinning: `native.pinWidget(kind, look)` -> `WidgetPinning.request` (launcher dialog, `PendingIntent` to `WidgetPinnedReceiver`) stores the look once (10-minute window, cleaned to the look fields only); `WidgetConfigActivity`/the receiver apply it to the new id, then the page hears `widgetPinned` (and re-counts `widgetCount()`). `MainActivity` is `singleTop`; launcher shortcuts pass `route` read once via `launchRoute()`; back is asked of the page first.
 ## Decisions / honest limits
 - D1 Widget cannot be a WebView -> native Kotlin.
 - D2 Contacts: READ_CONTACTS (runtime, explained). Photos from ContactsContract.

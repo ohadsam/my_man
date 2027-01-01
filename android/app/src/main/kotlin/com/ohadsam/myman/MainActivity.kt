@@ -24,11 +24,15 @@ class MainActivity : Activity() {
     private var web: WebView? = null
     /** Widget id this launch is configuring (from WidgetConfigActivity), or -1; handed to the web UI once. */
     var pendingWidget = -1
+    /** "widgets" / "add" when a launcher shortcut opened the app (returned once to the page). */
+    var pendingRoute = ""
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         pendingWidget = intent.getIntExtra(EXTRA_WIDGET, -1)
+        pendingRoute = intent.getStringExtra(EXTRA_ROUTE) ?: ""
+        instance = java.lang.ref.WeakReference(this)
         lock = AppLock(this)
         val loader = WebViewAssetLoader.Builder()
             .setDomain("appassets.androidplatform.net")
@@ -53,6 +57,17 @@ class MainActivity : Activity() {
         bridge?.autoCheckIfDue()
         web.loadUrl("https://appassets.androidplatform.net/index.html")
     }
+
+    /** Already open and a shortcut / widget-added screen asks for us again. */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent); setIntent(intent)
+        val w = intent.getIntExtra(EXTRA_WIDGET, -1); if (w >= 0) { pendingWidget = w; notifyEvent("route", "\"widgets\"") }
+        val r = intent.getStringExtra(EXTRA_ROUTE) ?: ""; if (r.isNotEmpty()) notifyEvent("route", org.json.JSONObject.quote(r))
+    }
+    fun notifyEvent(name: String, valueJson: String) { bridge?.emitEvent(name, valueJson) }
+    @Suppress("DEPRECATION")
+    override fun onBackPressed() { val b = bridge; if (b == null) super.onBackPressed() else b.askBack { handled -> if (!handled) runOnUiThread { super.onBackPressed() } } }
+    override fun onDestroy() { if (instance?.get() === this) instance = null; super.onDestroy() }
 
     override fun onResume() { super.onResume(); syncSecureFlag(); CarWatch.sync(this); if (lock.mustAsk()) showCover(); bridge?.onResume() }
     /** While the lock is on, the recent-apps picture and screenshots show nothing of the app. */
@@ -87,5 +102,5 @@ class MainActivity : Activity() {
         if (requestCode == NativeBridge.REQ_CONTACTS) bridge?.onPermissionResult(grantResults.firstOrNull() == android.content.pm.PackageManager.PERMISSION_GRANTED)
     }
 
-    companion object { const val EXTRA_WIDGET = "widgetId"; const val REQ_UNLOCK = 31; const val REQ_LOCK_ENABLE = 32; const val REQ_PICTURE = 33; const val REQ_BACKUP_SAVE = 34; const val REQ_BACKUP_OPEN = 35 }
+    companion object { var instance: java.lang.ref.WeakReference<MainActivity>? = null; const val EXTRA_ROUTE = "route"; const val EXTRA_WIDGET = "widgetId"; const val REQ_UNLOCK = 31; const val REQ_LOCK_ENABLE = 32; const val REQ_PICTURE = 33; const val REQ_BACKUP_SAVE = 34; const val REQ_BACKUP_OPEN = 35 }
 }

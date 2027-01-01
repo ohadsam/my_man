@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Long-press the app icon: these appear next to the launcher's own "Widgets" entry. The page reads "route" once (native.launchRoute()). -->
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="widgets" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/shortcut_widgets_short" android:shortcutLongLabel="@string/shortcut_widgets_long">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.ohadsam.myman" android:targetClass="com.ohadsam.myman.MainActivity"><extra android:name="route" android:value="widgets"/></intent>
+    </shortcut>
+    <shortcut android:shortcutId="add" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/shortcut_add_short" android:shortcutLongLabel="@string/shortcut_add_long">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.ohadsam.myman" android:targetClass="com.ohadsam.myman.MainActivity"><extra android:name="route" android:value="add"/></intent>
+    </shortcut>
     <shortcut android:shortcutId="driving" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/driving_title" android:shortcutLongLabel="@string/driving_title">
         <intent android:action="android.intent.action.VIEW" android:targetPackage="com.ohadsam.myman" android:targetClass="com.ohadsam.myman.DrivingActivity"/>
     </shortcut>

@@ -72,9 +72,16 @@ export function quickDial(person) {
   })), h('div', { class: 'row-end' }, button(t('close'), close, 'btn ghost'))));
 }
 
+const ACTION_ICON = { call: 'phone', whatsapp: 'chat', whatsappCall: 'phone', whatsappVideo: 'video', sms: 'sms', email: 'mail' };
+/** A titled, collapsible block of a sheet (closed by default; the summary line tells the current choice). */
+const acc = (title, current, body, open = false) => h('details', { class: 'acc', open: open ? true : null }, h('summary', {}, h('span', { class: 'acc-t' }, title), current ? h('span', { class: 'acc-v' }, current) : null, h('span', { class: 'acc-c' }, icon('down'))), h('div', { class: 'acc-b' }, body));
+
+/** Menu of one person: reach them now (big buttons), then settings grouped in collapsible blocks, then edit / remove. Each choice applies immediately. */
 export function personMenu(state, person) {
   return openDialog(person.name, (close) => {
     const acts = availableActions(person);
+    const now = h('div', { class: 'quick-row', role: 'group', 'aria-label': t('reachNow') }, acts.map((a) => {
+      const b = h('button', { type: 'button', class: 'quick' }, h('span', { class: 'quick-ic' }, icon(ACTION_ICON[a] ?? 'phone')), h('span', {}, t('a.' + a))); b.addEventListener('click', () => { close(); run(person, a); }); return b; }));
     const actionList = h('div', { class: 'choices', role: 'radiogroup', 'aria-label': t('defaultAction') }, acts.map((a) => {
       const b = h('button', { type: 'button', class: 'choice', role: 'radio', 'aria-checked': String(a === person.action) }, icon('check'), h('span', {}, t('a.' + a)));
       b.addEventListener('click', () => { update((s) => updatePerson(s, person.id, { action: a })); close(); if (a !== person.action) burst('heart-burst'); }); return b;
@@ -90,11 +97,13 @@ export function personMenu(state, person) {
     driveToggle.addEventListener('click', () => { update((s) => updatePerson(s, person.id, { drive: !person.drive })); close(); });
     const quietToggle = h('button', { type: 'button', class: 'choice', role: 'switch', 'aria-checked': String(!person.quiet) }, icon('check'), h('span', {}, t('indShowFor')));
     quietToggle.addEventListener('click', () => { update((s) => updatePerson(s, person.id, { quiet: !person.quiet })); close(); });
-    return h('div', { class: 'menu' }, h('h2', {}, person.name),
-      h('p', { class: 'lbl' }, t('defaultAction')), actionList,
-      state.groups.length > 1 ? [h('p', { class: 'lbl' }, t('moveTo')), groups] : null,
-      h('p', { class: 'lbl' }, t('timedTitle')), timed('morning'), timed('evening'), h('p', { class: 'hint-s' }, t('timedHint')),
-      driveToggle, native ? quietToggle : null,
+    const grp = state.groups.find((g) => g.id === person.group);
+    return h('div', { class: 'menu person-menu' }, h('div', { class: 'pm-head' }, personAvatar(person, { motion: false }), h('div', {}, h('h2', {}, person.name), h('span', { class: 'hint-s' }, grp ? groupName(grp) : ''))),
+      h('p', { class: 'lbl' }, t('reachNow')), now,
+      acc(t('defaultAction'), t('a.' + person.action), actionList),
+      acc(t('timedTitle'), [person.morning, person.evening].some(Boolean) ? t('timedOn') : t('timedSame'), [timed('morning'), timed('evening'), h('p', { class: 'hint-s' }, t('timedHint'))]),
+      state.groups.length > 1 ? acc(t('moveTo'), grp ? groupName(grp) : '', groups) : null,
+      acc(t('pmShow'), null, [driveToggle, native ? quietToggle : null]),
       h('div', { class: 'row-end' },
         button(t('edit'), () => { close(); personForm(state, person); }, 'btn', 'edit'),
         button(t('remove'), () => { update((s) => removePerson(s, person.id)); close(); }, 'btn danger', 'trash'),

@@ -66,4 +66,8 @@
     <string name="stack_pick">Who is in the stack?</string>
     <string name="stack_all">Everyone</string>
     <string name="stack_empty">No people yet. Tap to open MyMan</string>
+    <string name="shortcut_widgets_short">Widgets</string>
+    <string name="shortcut_widgets_long">Add a widget to the home screen</string>
+    <string name="shortcut_add_short">Add person</string>
+    <string name="shortcut_add_long">Add a new person</string>
 </resources>

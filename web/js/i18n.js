@@ -95,6 +95,8 @@ export const STRINGS = {
     'c.coral': 'Coral', 'c.violet': 'Violet', 'c.teal': 'Teal', 'c.amber': 'Amber', 'c.green': 'Green', 'c.ink': 'Dark',
   },
 };
+import { NAV_HE, NAV_EN } from './i18nNav.js';
+Object.assign(STRINGS.he, NAV_HE); Object.assign(STRINGS.en, NAV_EN);
 /** Hebrew is the default on every phone; English only when the person chose it in Settings (stored per device). */
 const saved = (() => { try { return globalThis.localStorage?.getItem('myman.lang'); } catch { return null; } })();
 export const LANG = saved === 'en' ? 'en' : 'he';
