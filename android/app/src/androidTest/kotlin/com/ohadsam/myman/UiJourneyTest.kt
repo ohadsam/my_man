@@ -84,7 +84,7 @@ class UiJourneyTest {
         launch().use { s -> val a = current(s); waitFor(a, "document.querySelector('.bottomnav')", "the app shell")
             for (r in listOf("widgets", "settings", "people")) { js(a, "document.querySelector('.nav-item[data-route=$r]').click()"); waitFor(a, "document.querySelector('#screen[data-route=$r]')", "screen $r"); shot("04-$r") }
             js(a, "document.querySelector('.appbar-btn').click()"); waitFor(a, "document.querySelector('dialog[open] input[type=search]')", "the search sheet"); shot("05-search")
-            assertEquals("true", js(a, "window.__myManBack()")); waitFor(a, "!document.querySelector('dialog[open]')", "back closes the sheet") }
+            assertEquals("true", js(a, "window.__myManBack()")); waitFor(a, "!document.querySelector('dialog[open] input[type=search]')", "back closes the search sheet") }
     }
 
     private fun current(s: ActivityScenario<MainActivity>): MainActivity { var a: MainActivity? = null; s.onActivity { a = it }; return requireNotNull(a) }

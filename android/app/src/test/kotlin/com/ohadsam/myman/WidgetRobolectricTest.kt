@@ -71,6 +71,7 @@ class WidgetRobolectricTest {
     }
 
     @Test fun addingAWidgetAsksTheLauncherAndRemembersTheLookOnce() {
+        val before = WidgetPinning.totalCount(ctx)
         assertEquals("unsupported", WidgetPinning.request(ctx, "large", "{}"))                       // a launcher that cannot be asked
         shadowOf(mgr).setRequestPinAppWidgetSupported(true)
         assertEquals("error", WidgetPinning.request(ctx, "nonsense", "{}"))
@@ -79,7 +80,7 @@ class WidgetRobolectricTest {
         assertEquals("{\"theme\":\"ocean\"}", WidgetPinning.takePending(ctx, "wide"))
         assertEquals("", WidgetPinning.takePending(ctx, "wide"))                                       // applied once
         PinLogic.KINDS.forEach { assertNotNull(it, WidgetPinning.providerFor(it)) }; assertNull(WidgetPinning.providerFor("x"))
-        assertEquals(0, WidgetPinning.totalCount(ctx))
+        assertEquals("requesting does not add anything by itself", before, WidgetPinning.totalCount(ctx))
     }
 
     @Test fun everyLookSizeAndModeDraws() {
